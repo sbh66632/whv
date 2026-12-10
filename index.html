@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>南半球打工路书:澳新 WHV、攒钱与 PR</title>
+<title>出国打工路书:聚焦澳新打工度假</title>
 <style>
 :root{color-scheme:light;--bg:#f3f7f4;--card:#fff;--ink:#14312a;--mute:#52685f;--line:#cbdad2;--main:#0f5c48;--sun:#ffcf3f}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1b17;--card:#162721;--ink:#e6f1ec;--mute:#9fb6ac;--line:#2d443b;--main:#6fd0ae;--sun:#8a6d0c}}
@@ -29,8 +29,10 @@ pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);bor
 .top{position:fixed;right:12px;bottom:12px;background:var(--sun);color:var(--ink);border-radius:20px;padding:4px 14px;text-decoration:none}
 nav{justify-content:flex-start!important}
 .quest{background:linear-gradient(135deg,var(--card),var(--bg));border:2px solid var(--main);border-radius:16px;padding:4px 18px 8px}.quest label{display:block;padding:4px 0}.quest input{width:auto}progress{width:100%;height:16px;accent-color:var(--main)}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}#cards button{text-align:center;padding:12px;background:var(--card);border-radius:14px}#cards b{display:block;font-size:20px}#cards span{font-size:40px}#cards button[aria-pressed=true]{background:var(--sun)}
+.filter.active{background:var(--sun)}#search{margin-bottom:12px}
 </style></head><body>
-<nav><a href="#visa">签证</a><a href="#job">工作</a><a href="#specified">续签</a><a href="#cost">房租</a><a href="#food">吃饭</a><a href="#move">交通</a><a href="#land">落地</a><a href="#save">算账</a><a href="#tax">报税保险</a><a href="#cv">简历</a><a href="#pr">PR</a><a href="#faq">问答</a><a href="#official">官网</a><a href="#life">避坑</a></nav>
+<nav><a href="#countries">🌏 国家</a><a href="#visa">签证</a><a href="#job">工作</a><a href="#specified">续签</a><a href="#cost">房租</a><a href="#food">吃饭</a><a href="#move">交通</a><a href="#land">落地</a><a href="#save">算账</a><a href="#tax">报税保险</a><a href="#cv">简历</a><a href="#pr">PR</a><a href="#faq">问答</a><a href="#official">官网</a><a href="#life">避坑</a></nav>
 <main>
 <svg class="pic" viewBox="0 0 800 180" role="img" aria-label="海岸公路风景插图"><rect width="800" height="180" fill="#bfe6ee"/><circle cx="660" cy="45" r="28" fill="#ffcf3f"/><path d="M0 130L170 40L330 130L470 65L650 130Z" fill="#5f9e84"/><rect y="120" width="800" height="60" fill="#0f5c48"/><path d="M360 180L395 120H410L480 180Z" fill="#6b7c75"/></svg>
 
@@ -39,6 +41,11 @@ nav{justify-content:flex-start!important}
 <div class="warn"><b>2026 年 11 月 28 日起的大变化(澳洲)</b><br>二签、三签改为抽签,二签的指定工作从 3 个月提高到 4 个月,三签仍为 6 个月。做满工时也不保证续签。2027 年 2 月 28 日前递交且符合旧条件的申请按旧规则处理。<br><small>资料整理于 2026-12-10,递交前请到移民局官网复核。</small></div>
 
 <section class="quest"><h3>🧭 你的出发闯关</h3><p>不用一次想清楚所有事,先过眼前这一关。做完就点亮。</p><label><input type="checkbox" class="q"> 🛂 第 1 关:办好护照</label><label><input type="checkbox" class="q"> 🗣️ 第 2 关:考到英语成绩</label><label><input type="checkbox" class="q"> 💰 第 3 关:存够启动资金</label><label><input type="checkbox" class="q"> 📮 第 4 关:抽签或抢到名额</label><label><input type="checkbox" class="q"> ✈️ 第 5 关:拿签证,订机票</label><progress id="bar" max="5" value="0"></progress><p id="cheer" role="status"></p></section>
+<h2 id="countries">选一个目的地</h2><p>点卡片看签证、费用、生活和安全。带 ※ 的内容未经官方页面核实。资料日期 2026-12-10。</p><p><button type="button" class="filter active" data-category="all" aria-pressed="true">全部</button>
+<button type="button" class="filter" data-category="anz" aria-pressed="false">🌟 澳新 WHV 专区</button>
+<button type="button" class="filter" data-category="other" aria-pressed="false">🌍 探索其他国家</button></p>
+<input id="search" type="search" placeholder="搜索国家或关键词,如:抽签、机会卡" aria-label="搜索国家或关键词">
+<div id="cards"></div><div id="detail" aria-live="polite"></div>
 <h2 id="visa">怎么拿到 WHV</h2>
 <div class="scroll"><table>
 <tr><th></th><th>澳洲 462</th><th>新西兰 WHV</th></tr>
@@ -95,9 +102,7 @@ nav{justify-content:flex-start!important}
 <details><summary>中国胃怎么安排</summary><ul><li>带一个饭盒,周末备好几天的菜</li><li>常用:米、面、鸡蛋、鸡腿、冻蔬菜</li><li>合租前问清厨房能不能炒菜</li><li>肉蛋奶和种子等不要随意带入境,带了必须申报</li></ul></details>
 <h2 id="move">交通:地铁、公交、自行车、汽车</h2>
 <svg class="pic" viewBox="0 0 800 180" role="img" aria-label="公交车和自行车插图"><rect width="800" height="180" fill="#bfe6ee"/><rect y="150" width="800" height="30" fill="#6b7c75"/><rect x="130" y="55" width="270" height="90" rx="16" fill="#0f5c48"/><rect x="150" y="70" width="45" height="32" rx="4" fill="#fff"/><rect x="210" y="70" width="45" height="32" rx="4" fill="#fff"/><rect x="270" y="70" width="45" height="32" rx="4" fill="#fff"/><rect x="330" y="70" width="45" height="32" rx="4" fill="#fff"/><circle cx="185" cy="145" r="18" fill="#14312a"/><circle cx="345" cy="145" r="18" fill="#14312a"/><g fill="none" stroke="#14312a" stroke-width="6"><circle cx="540" cy="132" r="28"/><circle cx="640" cy="132" r="28"/><path d="M540 132L575 85H620L640 132L585 132L575 85M620 85L610 68H630"/></g></svg>
-<div class="scroll"><table><tr><th>城市</th><th>公共交通怎么付</th></tr><tr><td>悉尼</td><td>Opal 卡或直接刷银行卡、手机</td></tr><tr><td>墨尔本</td><td>以 Myki 卡为主</td></tr><tr><td>布里斯班</td><td>go card 或刷银行卡,票价低(单程 0.5 澳元)</td></tr><tr><td>珀斯 / 阿德莱德</td><td>SmartRider / metroCARD</td></tr><tr><td>惠灵顿</td><td>210–310 纽币</td><td>城市紧凑,风大,岗位较少</td></tr>
-<tr><td>基督城</td><td>175–250 纽币</td><td>房租较低,建筑和农业机会</td></tr>
-<tr><td>奥克兰</td><td>AT HOP 卡或刷银行卡</td></tr><tr><td>惠灵顿</td><td>Snapper 卡为主</td></tr></table></div>
+<div class="scroll"><table><tr><th>城市</th><th>公共交通怎么付</th></tr><tr><td>悉尼</td><td>Opal 卡或直接刷银行卡、手机</td></tr><tr><td>墨尔本</td><td>以 Myki 卡为主</td></tr><tr><td>布里斯班</td><td>go card 或刷银行卡,票价低(单程 0.5 澳元)</td></tr><tr><td>珀斯 / 阿德莱德</td><td>SmartRider / metroCARD</td></tr><tr><td>奥克兰</td><td>AT HOP 卡或刷银行卡</td></tr><tr><td>惠灵顿</td><td>Snapper 卡为主</td></tr></table></div>
 <details><summary>地铁、火车、公交</summary><ul><li>上下车通常都要拍卡,漏拍可能多扣费</li><li>公交一般要招手才停</li><li>周末和夜间班次少,上夜班先查末班车</li><li>逃票罚款重</li><li>用 Google 地图或当地交通 App 查路线</li></ul></details>
 <details><summary>自行车和电动滑板车</summary><ul><li>澳新骑自行车必须戴头盔</li><li>夜间要装前后灯</li><li>电动车和滑板车的规定各地不同,买前先查</li><li>二手车要确认不是赃物,停车上好锁</li></ul></details>
 <details><summary>开车</summary><ul><li>靠左行驶,环岛让右方来车</li><li>带中国驾照原件和认可的英文翻译件</li><li>澳洲各州规定不同,新西兰海外驾照一般可用 12 个月</li><li>澳洲查注册(rego)和强制险,新西兰查 WOF 和 rego</li><li>买二手车前查欠款记录并做车检</li><li>建议至少买第三者财产险</li><li>超速和酒驾处罚很重</li></ul></details>
@@ -211,4 +216,21 @@ let d=[];try{d=JSON.parse(localStorage.getItem('whv-q'))||[]}catch(e){}
 function draw(){const n=q.filter(c=>c.checked).length;document.getElementById('bar').value=n;document.getElementById('cheer').textContent=msg[n]}
 q.forEach((c,i)=>{c.checked=!!d[i];c.onchange=()=>{try{localStorage.setItem('whv-q',JSON.stringify(q.map(x=>x.checked)))}catch(e){}draw()}});draw()})();
 </script>
+<script>
+const visas=[{"flag": "🇦🇺", "name": "澳大利亚", "tag": "有打工度假(抽签)", "alert": "", "link": "#visa", "rows": [["打工度假", "462 签证,每年 5000 个名额"], ["旅游签证", "访客签证另行申请,不能打工"], ["工作签证", "雇主担保、技术类签证,见下方 PR 一节"], ["年龄", "打工度假 18–30 岁"], ["费用", "抽签 25 澳元,首签约 840 澳元"], ["住和收入", "合租每周约 150–450 澳元;最低时薪 26.44"], ["吃", "超市做饭最省"], ["交通", "刷卡公交,靠左行驶"], ["人文", "直接、守时"], ["治安和紧急", "报警急救 000"], ["常见问题", "二签怎么办:看“续签”一节"]], "category": "anz"}, {"flag": "🇳🇿", "name": "新西兰", "tag": "有打工度假(抢名额)", "alert": "", "link": "#visa", "rows": [["打工度假", "每年 1000 个名额"], ["旅游签证", "访客签证另行申请,不能打工"], ["工作签证", "认证雇主工作签证等"], ["年龄", "打工度假 18–30 岁"], ["费用", "770 纽币起"], ["住和收入", "合租每周约 175–380 纽币;最低时薪 23.95※"], ["吃", "超市做饭最省"], ["交通", "城市公交,偏远地区常需开车"], ["人文", "随和,尊重毛利文化"], ["治安和紧急", "报警急救 111"], ["常见问题", "能延签吗:园艺和葡萄业满 3 个月可能延 3 个月"]], "category": "anz"}, {"flag": "🇯🇵", "name": "日本", "tag": "大陆护照无打工度假", "alert": "⚠️ 中国外交部和驻日使领馆提醒中国公民近期避免前往日本。出行前务必查看最新提醒。", "link": "https://www.mfa.gov.cn/wjbzwfwpt/kzx/aqtx/zwqw/202603/t20260326_11881693.html", "rows": [["打工度假", "不对中国大陆护照开放"], ["旅游签证", "个人旅游须经指定旅行社递交;单次停留 15 或 30 天,多次签对收入资产要求更高"], ["工作签证", "技术·人文知识·国际业务(一般需相关学历或经验);特定技能(技能考试加日语,餐饮类 2026-04 起暂停新接收※)。都需雇主"], ["年龄", "旅游无打工度假式年龄限制;工作一般 18 岁以上"], ["费用", "单次 715 元,两次或多次 1430 元,旅行社服务费另付;离境税 3000 日元"], ["住和收入", "东京单间月租约 6–10 万日元※;时薪按都道府县不同"], ["吃", "便利店、超市晚间折扣、牛丼和定食店"], ["交通", "Suica、PASMO 等交通卡;末班车较早"], ["人文", "垃圾分类;车内少打电话;一般不给小费"], ["治安和紧急", "报警 110,急救火警 119;地震时远离海边"], ["常见问题", "能边旅游边打工吗:不能。换工作要先确认在留资格范围"]], "category": "other"}, {"flag": "🇰🇷", "name": "韩国", "tag": "大陆护照无打工度假", "alert": "", "link": "https://www.visa.go.kr/", "rows": [["打工度假", "不对中国大陆护照开放"], ["旅游签证", "个人去首尔、釜山要签证;指定旅行社 3 人以上团体可免签 15 天(据报道延至 2027 年底※);直飞济州免签 30 天,不能去本土"], ["工作签证", "E-7 专业人才(需雇主,看学历和经验);D-10 求职签证(有积分或学历条件)※"], ["年龄", "旅游无打工度假式年龄限制;工作一般 18 岁以上"], ["费用", "个人单次短期签证约 40 美元加服务费※"], ["住和收入", "首尔单间月租约 50–90 万韩元,另有押金※;2026 年最低时薪 10320 韩元※"], ["吃", "紫菜包饭、食堂、便利店;小菜常可续"], ["交通", "T-money 交通卡;地图用 Naver 或 Kakao"], ["人文", "对长辈用敬语;一般不给小费"], ["治安和紧急", "报警 112,急救火警 119;夜间注意醉酒纠纷"], ["常见问题", "济州能转首尔吗:免签身份不能;旅游能打工吗:不能"]], "category": "other"}, {"flag": "🇨🇦", "name": "加拿大", "tag": "大陆护照无打工度假", "alert": "", "link": "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec/eligibility/eligibility-by-country.html", "category": "other", "rows": [["打工度假", "IEC 项目不含中国大陆护照※"], ["旅游签证", "访客签证,不能打工"], ["工作签证", "多数需雇主录用,常见路径要先过劳工市场评估(LMIA)※"], ["年龄", "工作一般 18 岁以上"], ["费用", "访客签证 100 加元,指纹费 85 加元※"], ["住和收入", "房租和最低工资各省不同"], ["吃", "超市做饭最省"], ["交通", "大城市有公交,郊区常需开车;靠右行驶"], ["人文", "礼貌排队,尊重多元文化"], ["治安和紧急", "报警急救 911"], ["常见问题", "旅游能打工吗:不能"]]}, {"flag": "🇩🇪", "name": "德国", "tag": "机会卡(求职)", "alert": "", "link": "https://china.diplo.de/blob/1341664/1fd70022c8f1768ac9e30fc9e242e56f/pdf-merkblatt-natvisum-arbeitsplatzsuche-data.pdf", "category": "other", "rows": [["打工度假", "不对中国大陆护照开放※"], ["旅游签证", "申根签证,不能打工"], ["工作签证", "机会卡:认可学历或积分达 6 分,另需语言、资金和保险;求职期每周最多兼职 20 小时。工作签证、欧盟蓝卡需雇主"], ["年龄", "看签证类别;机会卡积分与年龄有关"], ["费用", "国家签证费约 75 欧元,另备生活资金※"], ["住和收入", "慕尼黑等大城市房租高、房源紧"], ["吃", "超市自炊;周日多数商店关门"], ["交通", "公共交通发达;靠右行驶"], ["人文", "守时,注意安静时段"], ["治安和紧急", "报警 110,急救火警 112"], ["常见问题", "不会德语行吗:部分岗位可用英语,多数工作和生活需要德语"]]}];
+(()=>{const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+const cards=document.getElementById('cards'),box=document.getElementById('detail'),search=document.getElementById('search'),filters=[...document.querySelectorAll('.filter')];
+let category='all',current=visas[0];
+function show(d){current=d;[...cards.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.name===d.name));
+box.replaceChildren(el('h3',d.flag+' '+d.name));if(d.alert)box.append(el('p',d.alert,'warn'));
+d.rows.forEach(([k,v])=>{const p=el('p');p.append(el('b',k+':'),v);box.append(p)});
+const a=el('a',d.link[0]=='#'?'查看详细章节':'查看相关官方页面');a.href=d.link;box.append(a)}
+function render(){const q=search.value.trim().toLowerCase();
+const list=visas.filter(d=>(category==='all'||d.category===category)&&(d.name+d.tag+d.alert+d.rows.flat().join(' ')).toLowerCase().includes(q));
+cards.replaceChildren(...list.map(d=>{const b=el('button');b.type='button';b.dataset.name=d.name;b.append(el('span',d.flag),el('b',d.name),el('small',d.tag));b.onclick=()=>show(d);return b}));
+if(list.length)show(list.includes(current)?current:list[0]);else box.replaceChildren(el('p','没有匹配的国家,换个关键词试试。'))}
+filters.forEach(f=>f.onclick=()=>{category=f.dataset.category;filters.forEach(x=>{x.classList.toggle('active',x===f);x.setAttribute('aria-pressed',x===f)});render()});
+search.oninput=render;render()})();
+</script>
+</body></html>
 </body></html>
