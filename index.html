@@ -9,7 +9,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system
 nav{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:18px;overflow-x:auto;padding:10px 16px;white-space:nowrap}
 a{color:var(--main)}nav a{text-decoration:none}
 main{max-width:860px;margin:auto;padding:0 16px 48px}
-h1{font-size:clamp(28px,7vw,46px);line-height:1.25;margin:40px 0 8px}
+h1{font-size:clamp(28px,7vw,46px);line-height:1.25;margin:20px 0 8px}
 h2{margin:48px 0 12px;border-left:8px solid var(--sun);padding-left:10px;scroll-margin-top:60px}
 .warn{border:2px solid var(--sun);background:var(--card);padding:14px 16px;border-radius:10px}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:520px;background:var(--card)}
@@ -17,33 +17,46 @@ td,th{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-ali
 ol.route{list-style:none;padding:0 0 0 20px;border-left:3px dashed var(--main)}ol.route li{margin:0 0 14px}
 details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0}summary{cursor:pointer;font-weight:600}
 .calc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-input{width:100%;padding:8px;font-size:16px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+button{font:inherit;padding:6px 16px;border:2px solid var(--main);border-radius:8px;background:none;color:var(--ink);cursor:pointer}button[aria-pressed=true]{background:var(--sun)}#quiz label,#list label{display:block}#quiz input,#list input{width:auto}
+input,select{width:100%;padding:8px;font-size:16px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px}
 output{grid-column:1/-1;font-size:20px;font-weight:700;color:var(--main)}
 small{color:var(--mute)}
+nav{justify-content:safe center;gap:6px!important;border:0!important;box-shadow:0 1px 8px #0002}
+nav a{padding:2px 12px;border-radius:20px}nav a:hover{background:var(--sun)}
+.pic{display:block;width:100%;height:auto;border-radius:16px;margin:16px 0}
+h2{scroll-margin-top:70px}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+.top{position:fixed;right:12px;bottom:12px;background:var(--sun);color:var(--ink);border-radius:20px;padding:4px 14px;text-decoration:none}
+nav{justify-content:flex-start!important}
+.quest{background:linear-gradient(135deg,var(--card),var(--bg));border:2px solid var(--main);border-radius:16px;padding:4px 18px 8px}.quest label{display:block;padding:4px 0}.quest input{width:auto}progress{width:100%;height:16px;accent-color:var(--main)}
 </style></head><body>
-<nav><a href="#visa">拿签证</a><a href="#job">工作与安全</a><a href="#cost">房租生活</a><a href="#save">攒钱计算</a><a href="#pr">PR 路线</a><a href="#life">人文避坑</a></nav>
+<nav><a href="#visa">签证</a><a href="#job">工作</a><a href="#specified">续签</a><a href="#cost">房租</a><a href="#food">吃饭</a><a href="#move">交通</a><a href="#land">落地</a><a href="#save">算账</a><a href="#tax">报税保险</a><a href="#cv">简历</a><a href="#pr">PR</a><a href="#faq">问答</a><a href="#official">官网</a><a href="#life">避坑</a></nav>
 <main>
-<h1>去澳新打工,先算清楚这三笔账:签证、存款、身份</h1>
+<svg class="pic" viewBox="0 0 800 180" role="img" aria-label="海岸公路风景插图"><rect width="800" height="180" fill="#bfe6ee"/><circle cx="660" cy="45" r="28" fill="#ffcf3f"/><path d="M0 130L170 40L330 130L470 65L650 130Z" fill="#5f9e84"/><rect y="120" width="800" height="60" fill="#0f5c48"/><path d="M360 180L395 120H410L480 180Z" fill="#6b7c75"/></svg>
+
+<h1>去澳新打工,换一种活法之前,先把路看清楚</h1>
 <p>给普通人的路书。WHV 是一张打工度假签证,<b>它本身不通向 PR</b>。想留下,要从落地前就开始准备职业和英语。</p>
 <div class="warn"><b>2026 年 11 月 28 日起的大变化(澳洲)</b><br>二签、三签改为抽签,二签的指定工作从 3 个月提高到 4 个月,三签仍为 6 个月。做满工时也不保证续签。2027 年 2 月 28 日前递交且符合旧条件的申请按旧规则处理。<br><small>资料整理于 2026-12-10,递交前请到移民局官网复核。</small></div>
 
+<section class="quest"><h3>🧭 你的出发闯关</h3><p>不用一次想清楚所有事,先过眼前这一关。做完就点亮。</p><label><input type="checkbox" class="q"> 🛂 第 1 关:办好护照</label><label><input type="checkbox" class="q"> 🗣️ 第 2 关:考到英语成绩</label><label><input type="checkbox" class="q"> 💰 第 3 关:存够启动资金</label><label><input type="checkbox" class="q"> 📮 第 4 关:抽签或抢到名额</label><label><input type="checkbox" class="q"> ✈️ 第 5 关:拿签证,订机票</label><progress id="bar" max="5" value="0"></progress><p id="cheer" role="status"></p></section>
 <h2 id="visa">怎么拿到 WHV</h2>
 <div class="scroll"><table>
 <tr><th></th><th>澳洲 462</th><th>新西兰 WHV</th></tr>
 <tr><td>年龄</td><td>18–30 岁</td><td>18–30 岁</td></tr>
 <tr><td>名额</td><td>2026-27 年度 5000 个,抽签</td><td>每年 1000 个,先到先得,常常几分钟抢完</td></tr>
 <tr><td>英语</td><td>雅思 4.5 或同等</td><td>雅思 5.5 或同等</td></tr>
-<tr><td>其他</td><td>通常需大专及以上学历或读完两年本科;存款约 5000 澳元</td><td>存款至少 4200 纽币;须在中国境内申请</td></tr>
-<tr><td>费用</td><td>抽签 25 澳元,签证约 840 澳元</td><td>以官网为准</td></tr>
+<tr><td>其他</td><td>通常需大专及以上学历或读完两年本科;存款约 5000 澳元</td><td>高中及以上学历;存款至少 4200 纽币;全程医疗保险;须在中国境内申请</td></tr>
+<tr><td>在当地的限制</td><td>同一雇主一般最多 6 个月;学习最多 4 个月</td><td>同一雇主最多 6 个月;学习最多 6 个月</td></tr>
+<tr><td>费用</td><td>抽签 25 澳元,签证约 840 澳元</td><td>770 纽币起</td></tr>
 </table></div>
-<ol class="route">
-<li><b>现在:</b>办护照,考英语,存启动资金(建议 4–6 万元人民币,含机票和两个月生活费)。</li>
-<li><b>澳洲抽签:</b>2026-27 年度登记已于 2026 年 6 月 25 日关闭。下一轮时间以官网公布为准,每人每年度只能登记一次。</li>
-<li><b>中签后:</b>28 天内在澳洲境外递交,学历、英语、存款材料要提前备好。</li>
-<li><b>新西兰:</b>盯紧官网开放日,账号和资料提前填好。</li>
-</ol>
-<p><small>官网:immi.homeaffairs.gov.au(澳)、immigration.govt.nz(新)。不要花钱买“包中签”,抽签无法包。</small></p>
-
+<h3>资格自测、材料清单和步骤</h3>
+<p><button id="au">澳大利亚</button> <button id="nz">新西兰</button></p>
+<p class="warn" id="status"></p>
+<label>年龄 <input id="age" type="number" style="width:6em"></label><div id="quiz"></div>
+<p><button id="go">测一测</button></p><p id="result" role="status"></p>
+<details open><summary>材料清单 <span id="progress"></span></summary><div id="list"></div></details>
+<ol class="route" id="steps"></ol><p id="links"></p>
+<p><small>带 ※ 的内容尚未对照官网核实。清单勾选只保存在你自己的浏览器里。</small></p>
 <h2 id="job">工作、收入与人身安全</h2>
 <div class="scroll"><table>
 <tr><th>岗位</th><th>特点</th><th>主要风险</th></tr>
@@ -56,6 +69,12 @@ small{color:var(--mute)}
 <p>澳洲法定最低时薪 26.44 澳元,临时工(casual)至少 33.05 澳元(2026-07-01 起)。462 的指定工作还限定地区和行业,<b>入职前核对邮编</b>。</p>
 <details><summary>找工和治安的底线</summary>不交押金换工作;不交出护照;要书面合同和工资单;夜班结伴,不搭陌生人车;报警电话澳洲 000、新西兰 111;被欠薪找 Fair Work Ombudsman(澳)或 Employment New Zealand。</details>
 
+<p>新西兰成人最低时薪 23.95 纽币※(2026-04 起)。打工度假签证为同一雇主最多工作 6 个月。</p>
+<h2 id="specified">澳洲续签:新规和指定工作</h2>
+<div class="scroll"><table><tr><th>时间</th><th>怎么办</th></tr><tr><td>2026-12-01 起</td><td>二签、三签可以登记抽签,没做完指定工作也能先登记</td></tr><tr><td>2027-01 中旬</td><td>计划进行第一轮邀请</td></tr><tr><td>2027-02-28 前</td><td>做满旧要求(二签 3 个月、三签 6 个月)并递交,可直接申请</td></tr><tr><td>2027-03-01 起</td><td>须登记、中签、收到邀请;二签 120 天,三签 179 天</td></tr></table></div>
+<details><summary>哪些工作可能算(须同时符合地区和内容)</summary><ul><li>种植和畜牧</li><li>渔业和珍珠养殖</li><li>林业</li><li>建筑</li><li>北部或偏远地区的旅游酒店</li><li>官方认定的灾后恢复</li></ul></details>
+<details><summary>开工前和面试时问清</summary><ul><li>工作地址和邮编是否合格</li><li>雇主名称和 ABN</li><li>时薪还是计件</li><li>每周大概几小时</li><li>住宿和交通怎么扣费</li><li>是否给合同和工资单</li></ul></details>
+<details><summary>从第一天就存好的材料(续签和 PR 都用得上)</summary><ul><li>合同和岗位说明</li><li>工资单和银行入账</li><li>排班和工时记录</li><li>税务记录</li><li>推荐信</li><li>签证批签信</li></ul></details>
 <h2 id="cost">城市房租与生活成本</h2>
 <div class="scroll"><table>
 <tr><th>地区</th><th>合租单间(每周)</th><th>找工和生活</th></tr>
@@ -63,23 +82,54 @@ small{color:var(--mute)}
 <tr><td>墨尔本</td><td>250–380 澳元</td><td>文化活动多,竞争大</td></tr>
 <tr><td>布里斯班、珀斯</td><td>250–380 澳元</td><td>通勤多靠车</td></tr>
 <tr><td>澳洲偏远镇</td><td>150–280 澳元</td><td>攒钱快,娱乐少,需要车</td></tr>
+<tr><td>惠灵顿</td><td>210–310 纽币</td><td>城市紧凑,风大,岗位较少</td></tr>
+<tr><td>基督城</td><td>175–250 纽币</td><td>房租较低,建筑和农业机会</td></tr>
 <tr><td>奥克兰</td><td>220–350 纽币</td><td>岗位集中,生活费偏高</td></tr>
 </table></div>
 <p><small>房租为经验性粗略估算,非官方统计,请以当地租房平台实时价格为准。伙食自己做饭约每周 80–150,交通和手机约 50–120。看房前不转账。</small></p>
 
-<h2 id="save">算算你能攒多少(澳洲)</h2>
-<div class="calc">
-<label>时薪(澳元)<input id="w" type="number" value="33"></label>
-<label>每周工时<input id="h" type="number" value="38"></label>
-<label>一年实际开工周数<input id="n" type="number" value="40"></label>
-<label>每周房租<input id="r" type="number" value="250"></label>
-<label>每周其他开销<input id="o" type="number" value="220"></label>
-<label>汇率(1 澳元=人民币)<input id="x" type="number" value="4.7" step="0.1"></label>
-<output id="out" aria-live="polite"></output>
-<small style="grid-column:1/-1">税按打工度假者税率简化计算:45000 澳元以内 15%,超出部分到 135000 为 30%。开销按 52 周算。不含机票、买车、养老金退税。汇率请自行更新。</small>
+<h2 id="food">吃饭:去哪买、花多少</h2>
+<svg class="pic" viewBox="0 0 800 180" role="img" aria-label="一碗饭和蔬果插图"><rect width="800" height="180" fill="#bfe6ee"/><rect y="130" width="800" height="50" fill="#d9b98a"/><path d="M270 80H470Q460 150 370 150Q280 150 270 80Z" fill="#0f5c48"/><ellipse cx="370" cy="80" rx="100" ry="22" fill="#fff"/><circle cx="340" cy="70" r="16" fill="#e4572e"/><circle cx="390" cy="68" r="18" fill="#4c9a2a"/><circle cx="540" cy="120" r="30" fill="#ff9f1c"/><circle cx="600" cy="125" r="24" fill="#e4572e"/><ellipse cx="180" cy="125" rx="50" ry="20" fill="#ffcf3f"/></svg>
+<div class="scroll"><table><tr><th>吃法</th><th>大约花费(当地币)</th><th>说明</th></tr><tr><td>自己做饭</td><td>每周 80–150</td><td>最省钱</td></tr><tr><td>带饭加偶尔外食</td><td>每周 130–220</td><td>多数人可行</td></tr><tr><td>经常外食</td><td>每周 250 以上</td><td>很难攒钱</td></tr><tr><td>一顿简餐</td><td>15–25</td><td>大城市市中心更贵</td></tr></table></div>
+<details><summary>超市和省钱办法</summary><ul><li>澳洲:Coles、Woolworths、Aldi</li><li>新西兰:PAK’nSAVE、Woolworths、New World</li><li>亚洲超市买调料和米面</li><li>看每周特价,临期肉菜会打折</li><li>买超市自有品牌</li></ul></details>
+<details><summary>中国胃怎么安排</summary><ul><li>带一个饭盒,周末备好几天的菜</li><li>常用:米、面、鸡蛋、鸡腿、冻蔬菜</li><li>合租前问清厨房能不能炒菜</li><li>肉蛋奶和种子等不要随意带入境,带了必须申报</li></ul></details>
+<h2 id="move">交通:地铁、公交、自行车、汽车</h2>
+<svg class="pic" viewBox="0 0 800 180" role="img" aria-label="公交车和自行车插图"><rect width="800" height="180" fill="#bfe6ee"/><rect y="150" width="800" height="30" fill="#6b7c75"/><rect x="130" y="55" width="270" height="90" rx="16" fill="#0f5c48"/><rect x="150" y="70" width="45" height="32" rx="4" fill="#fff"/><rect x="210" y="70" width="45" height="32" rx="4" fill="#fff"/><rect x="270" y="70" width="45" height="32" rx="4" fill="#fff"/><rect x="330" y="70" width="45" height="32" rx="4" fill="#fff"/><circle cx="185" cy="145" r="18" fill="#14312a"/><circle cx="345" cy="145" r="18" fill="#14312a"/><g fill="none" stroke="#14312a" stroke-width="6"><circle cx="540" cy="132" r="28"/><circle cx="640" cy="132" r="28"/><path d="M540 132L575 85H620L640 132L585 132L575 85M620 85L610 68H630"/></g></svg>
+<div class="scroll"><table><tr><th>城市</th><th>公共交通怎么付</th></tr><tr><td>悉尼</td><td>Opal 卡或直接刷银行卡、手机</td></tr><tr><td>墨尔本</td><td>以 Myki 卡为主</td></tr><tr><td>布里斯班</td><td>go card 或刷银行卡,票价低(单程 0.5 澳元)</td></tr><tr><td>珀斯 / 阿德莱德</td><td>SmartRider / metroCARD</td></tr><tr><td>惠灵顿</td><td>210–310 纽币</td><td>城市紧凑,风大,岗位较少</td></tr>
+<tr><td>基督城</td><td>175–250 纽币</td><td>房租较低,建筑和农业机会</td></tr>
+<tr><td>奥克兰</td><td>AT HOP 卡或刷银行卡</td></tr><tr><td>惠灵顿</td><td>Snapper 卡为主</td></tr></table></div>
+<details><summary>地铁、火车、公交</summary><ul><li>上下车通常都要拍卡,漏拍可能多扣费</li><li>公交一般要招手才停</li><li>周末和夜间班次少,上夜班先查末班车</li><li>逃票罚款重</li><li>用 Google 地图或当地交通 App 查路线</li></ul></details>
+<details><summary>自行车和电动滑板车</summary><ul><li>澳新骑自行车必须戴头盔</li><li>夜间要装前后灯</li><li>电动车和滑板车的规定各地不同,买前先查</li><li>二手车要确认不是赃物,停车上好锁</li></ul></details>
+<details><summary>开车</summary><ul><li>靠左行驶,环岛让右方来车</li><li>带中国驾照原件和认可的英文翻译件</li><li>澳洲各州规定不同,新西兰海外驾照一般可用 12 个月</li><li>澳洲查注册(rego)和强制险,新西兰查 WOF 和 rego</li><li>买二手车前查欠款记录并做车检</li><li>建议至少买第三者财产险</li><li>超速和酒驾处罚很重</li></ul></details>
+<details><summary>长途出行</summary><ul><li>国内航班提早订更便宜</li><li>长途大巴:澳洲 Greyhound,新西兰 InterCity</li><li>偏远农场常没有公交,接工前问清怎么上班、车费多少</li></ul></details>
+<h2 id="land">落地后要办的事和求职</h2>
+<div class="scroll"><table><tr><th>事项</th><th>澳洲</th><th>新西兰</th></tr><tr><td>税号</td><td>TFN</td><td>IRD 号</td></tr><tr><td>手机卡</td><td>Telstra、Optus、Vodafone</td><td>Spark、One NZ、2degrees</td></tr><tr><td>找工作</td><td>Seek、Backpacker Job Board</td><td>Seek、Trade Me Jobs、PickNZ</td></tr><tr><td>找房</td><td>Flatmates、Gumtree</td><td>Trade Me</td></tr><tr><td>常见证件</td><td>建筑白卡、卖酒 RSA</td><td>卖酒场所按雇主要求</td></tr></table></div>
+<details><summary>第一周清单</summary><ul><li>开手机卡和银行账户</li><li>申请税号</li><li>澳洲选好养老金(super)账户</li><li>买医疗保险</li><li>准备一页英文简历和推荐人</li><li>存好紧急电话和住址</li></ul></details>
+<details><summary>租房流程</summary><ul><li>先实地或视频看房</li><li>问清押金、账单、最短租期和退租通知</li><li>要收据和书面约定</li><li>入住时拍照留证</li></ul></details>
+<details><summary>季节和行李</summary><ul><li>南半球季节和中国相反</li><li>带防晒、防雨外套、保暖层和耐脏的工作鞋</li><li>常用药带说明并按规定申报</li><li>插头是八字扁脚,和国标接近但建议带转换头</li></ul></details>
+<h2 id="save">落地要花多少,每月能存多少</h2>
+<div class="calc"><label>国家<select id="c"><option value="au" selected>澳大利亚</option><option value="nz">新西兰</option></select></label><label>地区<select id="city"><option value="0">大城市</option><option value="1" selected>二线城镇</option><option value="2">偏远/农业区</option></select></label><label>住宿<select id="house"><option value="share" selected>合租单间</option><option value="hostel">青旅/短租</option><option value="boss">雇主提供</option></select></label><label>交通<select id="tr"><option value="pt" selected>公共交通</option><option value="walk">步行/自行车</option><option value="car">开车(不含买车款)</option></select></label><label>工作<select id="work"><option value="farm">农场/果园</option><option value="meat" selected>肉厂/工厂</option><option value="build">建筑/技工</option><option value="serve">餐饮/零售</option></select></label><label>税前时薪(当地币)<input id="w" type="number" min="0" step="any" value="31"></label><label>每周工时<input id="h" type="number" min="0" step="any" value="40"></label><label>一年开工周数<input id="n" type="number" min="0" step="any" value="40"></label><label>汇率(换人民币)<input id="x" type="number" min="0" step="any" value="4.7"></label><label>出发时存款(元)<input id="money" type="number" min="0" step="any" value="40000"></label><label>机票(元)<input id="fly" type="number" min="0" step="any" value="3000"></label><label>签证、保险等(元)<input id="fee" type="number" min="0" step="any" value="8000"></label>
+<label>我想攒到(元)<input id="goal" type="number" min="0" value="100000"></label>
+<output id="out" aria-live="polite" style="white-space:pre-line"></output>
+<small style="grid-column:1/-1">均为粗略估算,房租、时薪、汇率请按实时行情修改。税按打工度假者(澳)或一般个税加 ACC(新)简化计算;开销按全年计,未含养老金退税和买车款。</small>
 </div>
-<p>参考:偏远地区稳定全职且包住的人攒得最快;城市里打零工、空窗期长的人,一年可能所剩无几。</p>
-
+<h2 id="tax">报税、养老金、保险和权益</h2>
+<div class="scroll"><table><tr><th>事项</th><th>澳洲</th><th>新西兰</th></tr><tr><td>财年</td><td>7 月 1 日至次年 6 月 30 日</td><td>4 月 1 日至次年 3 月 31 日</td></tr><tr><td>报税</td><td>自己报一般在 10 月 31 日前;提前离境可咨询提前申报</td><td>很多人由税局自动核算,离境前查 myIR</td></tr><tr><td>养老金</td><td>离境且签证失效后可申请 DASP 退还,打工度假者扣税 65%</td><td>KiwiSaver 一般不适用于临时签证</td></tr><tr><td>保险</td><td>自费购买,看清是否保工伤以外的意外和急诊</td><td>签证要求全程医疗保险</td></tr></table></div>
+<details><summary>工作权益</summary><ul><li>要工资单,核对时薪、工时和扣款</li><li>自己每天记工时</li><li>试工也应依法付薪,长时间“免费试工”要拒绝</li><li>让你办 ABN 按承包人干普通雇员的活,要警惕</li><li>受伤立即告知雇主、就医并留记录</li></ul></details>
+<details><summary>常见骗局</summary><ul><li>先交钱包工作或包续签</li><li>没看房就要押金</li><li>冒充移民局或税局催款</li><li>高薪招人帮忙收款转账(可能是洗钱)</li><li>扣护照</li></ul></details>
+<h2 id="cv">英文简历和求职常用句</h2>
+<pre>Name / Phone / Email / Suburb
+Visa: Work and Holiday (full work rights, conditions apply)
+Availability: Immediately, weekends and nights OK
+Experience: Job title, company, dates, 2 duties
+Skills: e.g. forklift licence, White Card, RSA (只写真有的)
+Referees: Available on request</pre>
+<div class="scroll"><table><tr><th>想说</th><th>英文</th></tr><tr><td>你们招人吗</td><td>Are you hiring at the moment?</td></tr><tr><td>我马上能上班</td><td>I can start immediately.</td></tr><tr><td>时薪和工时是多少</td><td>What is the hourly rate and how many hours?</td></tr><tr><td>能给工资单吗</td><td>Will I get payslips?</td></tr><tr><td>我没听懂,请再说一次</td><td>Sorry, could you say that again?</td></tr></table></div>
+<h2 id="faq">常见问题</h2>
+<details><summary>没有工作经验能去吗</summary><ul><li>能申请,但找工会慢一些,备用金要多留。</li></ul></details>
+<details><summary>英语不好怎么办</summary><ul><li>先达到签证门槛</li><li>到了当地多练工作用语,英语决定你能做什么岗位和能否走技术移民。</li></ul></details>
+<details><summary>新西兰能延签吗</summary><ul><li>在园艺和葡萄种植业做满 3 个月,可能可以申请再留 3 个月,以官网条件为准。</li></ul></details>
+<details><summary>打工度假结束后怎么办</summary><ul><li>离境回国</li><li>或在条件符合时申请二签抽签、雇主担保、学生签证等。到期前至少几个月就开始准备。</li></ul></details>
 <h2 id="pr">拿 PR:现实路线和难度</h2>
 <p>没有官方的“成功率”,下面的难度是定性判断,取决于年龄、英语、职业和经验。</p>
 <div class="scroll"><table>
@@ -101,13 +151,64 @@ small{color:var(--mute)}
 <h2 id="life">人文与常见坑</h2>
 <details><summary>职场和社交</summary>直接沟通、守时、下班界限清楚。听不懂就问,别硬点头。多交本地和各国朋友,只待在中文圈英语很难进步。</details>
 <details><summary>开车和户外</summary>左侧行驶;长途防疲劳和野生动物;海边只在红黄旗之间游泳;紫外线很强,必须防晒。</details>
+<details><summary>其他提醒</summary>一般不强制给小费;入境检疫严格,食品要申报;车内别留贵重物品;在新西兰请尊重毛利文化。中国外交部领保热线 +86-10-12308。</details>
 <details><summary>钱和身份</summary>办税号和银行账户;保留每张工资单作为续签证据;离境后养老金可申请退还,但打工度假者税率很高;签证到期前确认下一步,绝不黑下来。</details>
 <p class="warn">本站是一般信息,不构成移民法律意见。个案请咨询澳洲 MARA 注册代理或新西兰持牌移民顾问,并先在官方名册核实其资质。</p>
+<h2 id="official">官方链接</h2><ul><li><a href="https://immi.homeaffairs.gov.au/what-we-do/whm-program/latest-news/new-registration-and-invitation-process-for-second-and-third-whms" target="_blank" rel="noopener">澳洲续签新规</a></li><li><a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-462/second-work-holiday-462" target="_blank" rel="noopener">澳洲 462 二签</a></li><li><a href="https://immi.homeaffairs.gov.au/what-we-do/whm-program/latest-news" target="_blank" rel="noopener">澳洲打工度假最新公告</a></li><li><a href="https://www.fairwork.gov.au/" target="_blank" rel="noopener">澳洲劳动权益</a></li><li><a href="https://www.immigration.govt.nz/visas/china-working-holiday-visa/" target="_blank" rel="noopener">新西兰中国打工度假</a></li><li><a href="https://www.employment.govt.nz/" target="_blank" rel="noopener">新西兰劳动权益</a></li></ul>
+<a class="top" href="#">回顶部</a>
 </main>
 <script>
 const $=i=>document.getElementById(i),v=i=>Math.max(0,+$(i).value||0);
-function calc(){const g=v('w')*v('h')*Math.min(v('n'),52),t=Math.min(g,45000)*.15+Math.max(g-45000,0)*.3,s=g-t-(v('r')+v('o'))*52,f=n=>Math.round(n).toLocaleString();
-$('out').textContent=(s<0?'一年缺口约 ':'一年可攒约 ')+f(Math.abs(s))+' 澳元(约 '+f(Math.abs(s)*v('x'))+' 元人民币)'}
+// 周房租[合租,青旅,雇主] 月伙食 月交通[公交,步行,开车]
+const D={au:[[[330,420,180],520,[160,20,520]],[[230,300,140],450,[70,15,450]],[[180,260,100],420,[40,10,480]]],
+nz:[[[270,350,160],430,[200,15,450]],[[220,280,130],380,[90,12,400]],[[180,240,100],360,[50,10,420]]]};
+const J={au:{farm:[30,38],meat:[31,40],build:[38,40],serve:[30,32]},nz:{farm:[25,40],meat:[26,40],build:[29,40],serve:[25,32]}};
+function tax(g,c){const bands=c=='au'?[[45000,.15],[135000,.3],[190000,.37],[1e12,.45]]:[[15600,.105],[53500,.175],[78100,.3],[180000,.33],[1e12,.39]];
+let t=0,low=0;for(const[top,r]of bands){t+=Math.max(0,Math.min(g,top)-low)*r;low=top}return c=='au'?t:t+g*.017}
+function calc(){const c=$('c').value,[rent,food,trans]=D[c][$('city').value],x=v('x')||1,f=n=>Math.round(n).toLocaleString();
+const month=rent[{share:0,hostel:1,boss:2}[$('house').value]]*52/12+food+trans[{pt:0,walk:1,car:2}[$('tr').value]];
+const g=v('w')*v('h')*Math.min(v('n'),52),save=((g-tax(g,c))/12-month)*x;
+const start=v('fly')+v('fee')+(month+350)*x,left=v('money')-v('fly')-v('fee')-350*x;
+$('out').textContent='落地启动成本:约 '+f(start)+' 元\n'+(save<0?'平均每月倒贴:约 ':'平均每月可存:约 ')+f(Math.abs(save))+' 元\n'+
+(left<0?'存款不够支付出发和安顿费用':'完全没收入时,存款约可撑 '+(left/(month*x)).toFixed(1)+' 个月')+
+(left<month*x*2?'\n提醒:备用金不足两个月,建议多存再出发':'')+(save>0&&v('goal')?'\n🎯 按这个速度,约 '+Math.ceil(v('goal')/save)+' 个月能攒到目标':'\n🎯 先让每月结余变成正数,再谈目标')}
+function preset(){const[w,h]=J[$('c').value][$('work').value];$('w').value=w;$('h').value=h}
+$('c').onchange=()=>{$('x').value=$('c').value=='au'?4.7:4.1;preset();calc()};
+$('work').onchange=()=>{preset();calc()};
+['city','house','tr'].forEach(i=>$(i).onchange=calc);
 document.querySelectorAll('input').forEach(e=>e.oninput=calc);calc();
+</script>
+<script>
+(()=>{const D={
+au:{status:"2026–27 年度抽签登记已于 2026-06-25 截止。已登记的人请在 ImmiAccount 查看结果。",
+quiz:["大专及以上学历,或读完两年本科※","有 12 个月内的英语成绩","有约 5000 澳元生活费和返程机票钱※","从没持 417 或 462 签证入境过澳洲※","不带受抚养子女,递签时在澳洲境外※"],
+list:["中国护照","居民身份证(抽签用)","学历证明","英语成绩","存款证明","体检和无犯罪记录(按要求)"],
+steps:["在 ImmiAccount 登记抽签(25 澳元)","中签后 28 天内递交","缴签证费(约 840 澳元)","按通知体检、补材料"],
+link:"https://immi.homeaffairs.gov.au/Visa-subsite/Pages/work/462-working-and-holiday-first.aspx"},
+nz:{status:"目前已关闭。每年 1000 个名额,下次开放日期请看官网。",
+quiz:["高中及以上学历(至少 3 年全日制)","能提供 2 年内的认可英语成绩","有至少 4200 纽币生活费,另有离境机票钱","从没获批过新西兰打工度假签证","通常住在中国,申请时人在中国","能购买覆盖全程的医疗保险"],
+list:["中国护照(有效期超过签证到期日至少 3 个月)","补充表 INZ 1027","高中及以上学历证明和教育部认证报告(附英文翻译)","英语成绩","资金证明","医疗保险","胸片或体检、无犯罪记录(按要求)","居住证明","离境机票或机票钱证明"],
+steps:["提前备好材料","开放时在线用英文申请并缴费(770 纽币起)","按通知补材料","获批后 12 个月内入境"],
+link:"https://www.immigration.govt.nz/visas/china-working-holiday-visa/"}};
+const $=i=>document.getElementById(i),el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
+let k="au",done={};try{done=JSON.parse(localStorage.getItem("whv"))||{}}catch(e){}
+const box=t=>{const l=document.createElement("label"),c=document.createElement("input");c.type="checkbox";l.append(c," "+t);return l};
+function show(n){k=n;const d=D[k];["au","nz"].forEach(x=>$(x).setAttribute("aria-pressed",x===k));
+$("status").textContent=d.status;$("result").textContent="";$("quiz").replaceChildren(...d.quiz.map(box));
+const count=()=>$("progress").textContent="("+d.list.filter(m=>done[k+m]).length+"/"+d.list.length+")";
+$("list").replaceChildren(...d.list.map(m=>{const l=box(m),c=l.firstChild;c.checked=!!done[k+m];c.onchange=()=>{done[k+m]=c.checked;try{localStorage.setItem("whv",JSON.stringify(done))}catch(e){}count()};return l}));count();
+$("steps").replaceChildren(...d.steps.map(x=>el("li",x)));
+const a=el("a","打开官方签证页面");a.href=d.link;a.target="_blank";a.rel="noopener";$("links").replaceChildren(a)}
+$("go").onclick=()=>{const a=+$("age").value;if(!a){$("result").textContent="请先填年龄。";return}
+const miss=[...$("quiz").children].filter(l=>!l.firstChild.checked).map(l=>l.textContent.trim());
+if(a<18||a>30)miss.unshift("年龄须为 18–30 岁");
+$("result").textContent=miss.length?"还不满足或待确认:"+miss.join(";"):"基本条件符合,最终由移民局审核。"};
+$("au").onclick=()=>show("au");$("nz").onclick=()=>show("nz");show("au")})();
+</script>
+<script>
+(()=>{const q=[...document.querySelectorAll('.q')],msg=['每个出发的人,都是从第一关开始的。','开了个好头!','两关到手,继续。','过半了,目标看得见了。','只差最后一步!','准备就绪,出发前再核对一遍官网。🎉'];
+let d=[];try{d=JSON.parse(localStorage.getItem('whv-q'))||[]}catch(e){}
+function draw(){const n=q.filter(c=>c.checked).length;document.getElementById('bar').value=n;document.getElementById('cheer').textContent=msg[n]}
+q.forEach((c,i)=>{c.checked=!!d[i];c.onchange=()=>{try{localStorage.setItem('whv-q',JSON.stringify(q.map(x=>x.checked)))}catch(e){}draw()}});draw()})();
 </script>
 </body></html>
