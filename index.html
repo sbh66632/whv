@@ -64,7 +64,332 @@ details{background:var(--card);border:1px solid var(--line);border-radius:10px;p
 .klook-cta{display:flex;flex-direction:column;gap:3px;margin:18px 0 22px;padding:18px 22px;border-radius:16px;text-decoration:none;color:#fff;background:linear-gradient(115deg,#e85b35,#f08a28 55%,#e7ad25);box-shadow:0 10px 24px #c85a2b35;border:2px solid #fff7;transition:transform .15s,box-shadow .15s}.klook-cta:hover{transform:translateY(-2px);box-shadow:0 14px 28px #c85a2b45;background:linear-gradient(115deg,#d94b27,#e9781b 55%,#d99b12)}.klook-cta-kicker{font-size:12px;font-weight:700;letter-spacing:1px;opacity:.95}.klook-cta strong{font-size:clamp(19px,3.4vw,26px);line-height:1.35}.klook-cta-sub{font-size:13px;opacity:.95}.trip-illustration{display:block;width:100%;height:145px;background:#e5f2f5}.trip-image-actions{display:flex;gap:8px;flex-wrap:wrap;padding:0 10px 10px}.trip-image-actions a{font-size:12px;border:1px solid var(--line);border-radius:7px;padding:4px 8px;text-decoration:none;background:var(--card)}.trip-image-credit{line-height:1.5}
 </style>
 </head>
-<body>
+
+<section class="survival-box" id="travel-survival-box">
+  <style>
+    .survival-box {
+      --ink: #263247;
+      --muted: #788397;
+      --accent: #ff704d;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 18px 14px;
+      box-sizing: border-box;
+    }
+
+    .survival-box * { box-sizing: border-box; }
+
+    .survival-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .survival-header h2 {
+      font-size: clamp(23px, 5vw, 30px);
+      line-height: 1.35;
+      margin: 0 0 9px;
+      font-weight: 850;
+      letter-spacing: -.5px;
+    }
+
+    .survival-header p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .survival-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+
+    .survival-card {
+      position: relative;
+      background: #fff;
+      border: 1px solid #edf0f4;
+      border-radius: 19px;
+      padding: 19px 17px 17px;
+      box-shadow: 0 5px 20px rgba(37, 52, 76, .065);
+      overflow: hidden;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .survival-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 26px rgba(37, 52, 76, .11);
+    }
+
+    .survival-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background: var(--card-color, #ff8a65);
+    }
+
+    .survival-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 7px;
+    }
+
+    .survival-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .survival-tag {
+      flex-shrink: 0;
+      padding: 5px 10px;
+      border-radius: 30px;
+      background: var(--tag-bg, #fff0e9);
+      color: var(--tag-color, #e65d37);
+      font-size: 11px;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+
+    .survival-desc {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0 0 14px;
+      line-height: 1.6;
+    }
+
+    .survival-main-btn {
+      display: flex;
+      width: 100%;
+      min-height: 51px;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: var(--btn-bg, linear-gradient(110deg,#ff7957,#ff9b54));
+      color: #fff !important;
+      text-decoration: none !important;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.45;
+      box-shadow: 0 5px 13px rgba(255, 112, 77, .2);
+      transition: transform .18s ease, filter .18s ease;
+      animation: survivalPulse 3s ease-in-out infinite;
+    }
+
+    .survival-main-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+    }
+
+    .survival-main-btn:active {
+      transform: scale(.98);
+    }
+
+    @keyframes survivalPulse {
+      0%, 100% { box-shadow: 0 5px 13px rgba(255,112,77,.18); }
+      50% { box-shadow: 0 6px 19px rgba(255,112,77,.31); }
+    }
+
+    .survival-alt {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 15px;
+      margin-top: 13px;
+      padding-top: 11px;
+      border-top: 1px dashed #e9edf2;
+    }
+
+    .survival-alt a {
+      color: #788397;
+      font-size: 12px;
+      line-height: 1.6;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .survival-alt a:hover {
+      color: #e66b4c;
+    }
+
+    .survival-footnote {
+      color: #9aa3b2;
+      font-size: 11px;
+      line-height: 1.6;
+      text-align: center;
+      margin: 18px 4px 0;
+    }
+
+    @media (min-width: 650px) {
+      .survival-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .survival-card { padding: 21px 19px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .survival-main-btn { animation: none; }
+      .survival-card, .survival-main-btn { transition: none; }
+    }
+  </style>
+
+  <header class="survival-header">
+    <h2>🌍 出国必备：旅行者生存百宝箱</h2>
+    <p>机票、住宿、流量、接送机到当地玩乐，一站式搞定出国大小事。</p>
+  </header>
+
+  <div class="survival-grid">
+
+    <!-- 1 机票 -->
+    <article class="survival-card" style="--card-color:#ff7957;--tag-bg:#fff0e9;--tag-color:#e65d37;">
+      <div class="survival-top">
+        <h3 class="survival-title">✈️ 机票：搞定说走就走的底气</h3>
+        <span class="survival-tag">🔥 省钱必看</span>
+      </div>
+      <p class="survival-desc">别急着下单，先比比价，争取把路费省下来。</p>
+      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#ff704d,#ffad50)"
+         href="https://aviasales.tpx.lt/PhHugGnq" target="_blank" rel="noopener noreferrer">
+        ✈️ 挖一挖全网最低价机票
+      </a>
+      <div class="survival-alt">
+        <a href="https://intui.tpx.lt/59UVtl4X" target="_blank" rel="noopener noreferrer">查查特价包机/小众航线</a>
+      </div>
+    </article>
+
+    <!-- 2 住宿 -->
+    <article class="survival-card" style="--card-color:#e8a34d;--tag-bg:#fff5df;--tag-color:#a66b1d;">
+      <div class="survival-top">
+        <h3 class="survival-title">🏨 住宿：今晚睡个好觉</h3>
+        <span class="survival-tag">🛏️ 盲盒避坑</span>
+      </div>
+      <p class="survival-desc">高性价比酒店和民宿，提前预订更从容。</p>
+      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#e6a044,#f2bd62)"
+         href="https://klook.tpx.lt/5uLJYDBG" target="_blank" rel="noopener noreferrer">
+        🏨 帮我找个性价比最高的窝
+      </a>
+      <div class="survival-alt">
+        <a href="https://economybookings.tpx.lt/JgHvejh9" target="_blank" rel="noopener noreferrer">打工人经济型住宿</a>
+      </div>
+    </article>
+
+    <!-- 3 流量卡 -->
+    <article class="survival-card" style="--card-color:#42b9a1;--tag-bg:#e6faf5;--tag-color:#168b75;">
+      <div class="survival-top">
+        <h3 class="survival-title">📱 流量卡：落地不失联</h3>
+        <span class="survival-tag">🎁 新人羊毛</span>
+      </div>
+      <p class="survival-desc">落地就能联网，报平安、查地图、发朋友圈。</p>
+      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#26ad96,#50c9b0)"
+         href="https://yesim.tpx.lt/EUoODoz5" target="_blank" rel="noopener noreferrer">
+        📱 领 20% 羊毛券，买全球 eSIM
+      </a>
+      <div class="survival-alt">
+        <a href="https://airalo.tpx.lt/YoRs3j51" target="_blank" rel="noopener noreferrer">Airalo 全球大牌卡</a>
+        <a href="https://saily.tpx.lt/B0TiVyPY" target="_blank" rel="noopener noreferrer">Saily 轻量流量卡</a>
+        <a href="https://drimsim.tpx.lt/C5i53OEB" target="_blank" rel="noopener noreferrer">Drimsim 实体卡</a>
+        <a href="https://gigsky.tpx.lt/daCTUBX6" target="_blank" rel="noopener noreferrer">⏳ GigSky 限时优惠</a>
+      </div>
+    </article>
+
+    <!-- 4 接送机 -->
+    <article class="survival-card" style="--card-color:#5b9ce8;--tag-bg:#eaf3ff;--tag-color:#3475c4;">
+      <div class="survival-top">
+        <h3 class="survival-title">🚕 接送机：拒绝落地抓瞎被宰</h3>
+        <span class="survival-tag">🧳 落地不慌</span>
+      </div>
+      <p class="survival-desc">提前安排机场接送，拖着行李也能轻松抵达。</p>
+      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#438de0,#68b6f2)"
+         href="https://kiwitaxi.tpx.lt/jbmsGg3y" target="_blank" rel="noopener noreferrer">
+        🚕 预订靠谱老司机接机
+      </a>
+      <div class="survival-alt">
+        <a href="https://tpx.lt/7fTqcC5G" target="_blank" rel="noopener noreferrer">Welcome Pickups 保姆级接机</a>
+        <a href="https://gettransfer.tpx.lt/89I4SKIg" target="_blank" rel="noopener noreferrer">城际拼车/包车</a>
+      </div>
+    </article>
+
+    <!-- 5 租车 -->
+    <article class="survival-card" style="--card-color:#8c79d9;--tag-bg:#f0edff;--tag-color:#6d58bd;">
+      <div class="survival-top">
+        <h3 class="survival-title">🚗 租车：把方向盘握在自己手里</h3>
+        <span class="survival-tag">😎 老司机带路</span>
+      </div>
+      <p class="survival-desc">深度游、自驾旅行或 WHV 生活，出行更自由。</p>
+      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#806bd0,#a08be9)"
+         href="https://localrent.tpx.lt/Jacgn7Op" target="_blank" rel="noopener noreferrer">
+        🚗 找一台便宜好开的自驾神车
+      </a>
+      <div class="survival-alt">
+        <a href="https://qeeq.tpx.lt/D79wSWDL" target="_blank" rel="noopener noreferrer">QEEQ 中文友好租车</a>
+        <a href="https://getrentacar.tpx.lt/dJlmL4Np" target="_blank" rel="noopener noreferrer">GetRentacar</a>
+        <a href="https://bikesbooking.tpx.lt/gWbufroF" target="_blank" rel="noopener noreferrer">摩托车/小电驴租赁</a>
+      </div>
+    </article>
+
+    <!-- 6 玩乐门票 -->
+    <article class="survival-card" style="--card-color:#e56b9d;--tag-bg:#fff0f6;--tag-color:#c34d7e;">
+      <div class="survival-top">
+        <h3 class="survival-title">🎫 玩乐门票：别把时间浪费在排队上</h3>
+        <span class="survival-tag">🎢 沉浸式体验</span>
+      </div>
+      <p class="survival-desc">景点门票、一日游和当地体验，提前安排更省心。</p>
+      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#df6092,#f18bb2)"
+         href="https://klook.tpx.lt/sIs76y7S" target="_blank" rel="noopener noreferrer">
+        🎫 提前买票，免排队直接进
+      </a>
+      <div class="survival-alt">
+        <a href="https://kkday.tpx.lt/35PZSgNM" target="_blank" rel="noopener noreferrer">KKday 亚太神仙玩法</a>
+        <a href="https://tiqets.tpx.lt/FA5vBkV3" target="_blank" rel="noopener noreferrer">Tiqets 欧洲博物馆通票</a>
+        <a href="https://gocity.tpx.lt/mOCt2yks" target="_blank" rel="noopener noreferrer">Go City 城市通票</a>
+        <a href="https://wegotrip.tpx.lt/6MVbNwEp" target="_blank" rel="noopener noreferrer">WeGoTrip 边走边听导览</a>
+      </div>
+    </article>
+
+    <!-- 7 行李寄存 -->
+    <article class="survival-card" style="--card-color:#35aaa9;--tag-bg:#e7f8f7;--tag-color:#168180;">
+      <div class="survival-top">
+        <h3 class="survival-title">🧳 行李寄存：退房后还能撒欢玩</h3>
+        <span class="survival-tag">🛅 隐藏痛点</span>
+      </div>
+      <p class="survival-desc">不用拖着行李逛街，轻装上阵多玩几个地方。</p>
+      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#299e9e,#50c4bc)"
+         href="https://radicalstorage.tpx.lt/qLfJU5u2" target="_blank" rel="noopener noreferrer">
+        🧳 一键找附近的行李寄存点
+      </a>
+    </article>
+
+    <!-- 8 延误索赔 -->
+    <article class="survival-card" style="--card-color:#d6a13b;--tag-bg:#fff6df;--tag-color:#a87916;">
+      <div class="survival-top">
+        <h3 class="survival-title">⚖️ 延误索赔：别忘了维护自己的权益</h3>
+        <span class="survival-tag">🎁 意外之财</span>
+      </div>
+      <p class="survival-desc">航班延误或取消？先查询适用规则和索赔资格。</p>
+      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#d39a2e,#edbd54)"
+         href="https://airhelp.tpx.lt/W0UFx5hW" target="_blank" rel="noopener noreferrer">
+        ⚖️ 航班延误？查查你能拿多少赔偿
+      </a>
+      <div class="survival-alt">
+        <a href="https://compensair.tpx.lt/aZPph6hb" target="_blank" rel="noopener noreferrer">Compensair 索赔专家</a>
+      </div>
+    </article>
+
+  </div>
+
+  <p class="survival-footnote">
+    温馨提示：部分链接可能包含推广或联盟追踪参数。实际价格、优惠资格、服务范围及退款条件，以各平台页面显示为准。
+  </p>
+</section>
+
+  <body>  
 <nav aria-label="页面导航">
 <a href="#overview">首页概览</a><a href="#global-category">签证类型</a><a href="#travel-guide">旅游导览</a><a href="#other-destinations">国家签证目录</a><a href="#calculator">通用预算工具</a><a href="#safety">风险提示</a><a href="#other-destinations">全球目的地</a>
 </nav>
