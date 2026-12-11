@@ -1,3 +1,4 @@
+```html
 <!doctype html>
 <html lang="zh-CN">
 <head>
@@ -5,10 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="全球签证分类与旅行规划工具：签证信息、材料清单、费用预算、旅游路线、住宿与机场交通建议。">
 <meta name="theme-color" content="#0f5c48">
-<title>全球签证与落地行程规划｜签证、预算、旅游导览与 WHV</title>
+<title>旅行任意门 | 全球签证与一站式落地规划</title>
 <style>
-:root{color-scheme:light;--bg:#f3f7f4;--card:#fff;--ink:#14312a;--muted:#52685f;--line:#cbdad2;--main:#0f5c48;--accent:#ffcf3f;--danger:#9b3d2e;--soft:#e8f2ed;--shadow:0 8px 28px #153b2b12}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1b17;--card:#162721;--ink:#e6f1ec;--muted:#a8bdb4;--line:#2d443b;--main:#79d6b5;--accent:#8a6d0c;--danger:#ff9b8b;--soft:#1d342b;--shadow:0 8px 28px #0003}}
+:root{color-scheme:light;--bg:#f9f9f6;--card:#fff;--ink:#20312b;--muted:#6d7972;--line:#e7e8e1;--main:#246b57;--accent:#f0bd62;--danger:#a84c3f;--soft:#f0f4ef;--shadow:0 4px 20px rgba(0,0,0,.05)}
+
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
 a{color:var(--main);overflow-wrap:anywhere}a:hover{text-decoration-thickness:2px}
@@ -63,357 +64,106 @@ details{background:var(--card);border:1px solid var(--line);border-radius:10px;p
 
 .klook-cta{display:flex;flex-direction:column;gap:3px;margin:18px 0 22px;padding:18px 22px;border-radius:16px;text-decoration:none;color:#fff;background:linear-gradient(115deg,#e85b35,#f08a28 55%,#e7ad25);box-shadow:0 10px 24px #c85a2b35;border:2px solid #fff7;transition:transform .15s,box-shadow .15s}.klook-cta:hover{transform:translateY(-2px);box-shadow:0 14px 28px #c85a2b45;background:linear-gradient(115deg,#d94b27,#e9781b 55%,#d99b12)}.klook-cta-kicker{font-size:12px;font-weight:700;letter-spacing:1px;opacity:.95}.klook-cta strong{font-size:clamp(19px,3.4vw,26px);line-height:1.35}.klook-cta-sub{font-size:13px;opacity:.95}.trip-illustration{display:block;width:100%;height:145px;background:#e5f2f5}.trip-image-actions{display:flex;gap:8px;flex-wrap:wrap;padding:0 10px 10px}.trip-image-actions a{font-size:12px;border:1px solid var(--line);border-radius:7px;padding:4px 8px;text-decoration:none;background:var(--card)}.trip-image-credit{line-height:1.5}
 </style>
+
+<style>
+.visa-material-reminder{margin:22px 0 12px;padding:14px 16px;border-left:4px solid var(--main);background:var(--soft);color:var(--ink);border-radius:12px;font-weight:600;line-height:1.7}
+.budget-next-step{margin:0 0 18px;text-align:center}
+.budget-next-step a{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-weight:700;text-decoration:none;box-shadow:var(--shadow)}
+.budget-next-step a:hover{transform:translateY(-1px)}
+
+/* 旅行任意门首页标题区 */
+#overview > h1{
+  text-align:center;
+  margin:18px 0 10px;
+  letter-spacing:.02em;
+}
+#overview > .hero-subtitle{
+  max-width:760px;
+  margin:0 auto 18px;
+  padding:0 10px;
+  text-align:center;
+  color:var(--muted);
+  font-size:clamp(14px,2.2vw,17px);
+  font-weight:400;
+  line-height:1.8;
+  letter-spacing:.015em;
+}
+
+</style>
+
+
+<style>
+:root{color-scheme:light;--bg:#f9f9f6;--card:#fff;--shadow:0 4px 20px rgba(0,0,0,.05)}
+body{background:var(--bg)}
+.status-strip{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 16px;background:#fff;border-bottom:1px solid #eceee8;color:#65716a;font-size:13px;font-weight:700;letter-spacing:.02em}
+.status-strip i{font-style:normal;color:#b6beb7}
+#overview{padding-top:25px}
+#overview>.hero-art{max-height:175px;object-fit:cover;opacity:.92;border-radius:20px}
+#overview>h1{text-align:center;font-size:clamp(34px,7vw,54px);font-weight:850;letter-spacing:.015em;margin:22px 0 12px;color:#203b31}
+#overview>.hero-subtitle{max-width:760px;margin:0 auto 12px;text-align:center;font-size:clamp(14px,2.3vw,17px);line-height:1.85;color:#68756d}
+.live-badge{display:flex;width:max-content;max-width:100%;align-items:center;gap:9px;margin:0 auto 22px;padding:7px 14px;border-radius:999px;background:#eef1ed;color:#66736b;font-size:12px;font-weight:700;letter-spacing:.04em}
+.live-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#10b981;box-shadow:0 0 0 0 rgba(16,185,129,.45);animation:liveBreath 1.8s ease-in-out infinite}
+@keyframes liveBreath{0%,100%{opacity:.55;box-shadow:0 0 0 0 rgba(16,185,129,.22)}50%{opacity:1;box-shadow:0 0 0 6px rgba(16,185,129,.12),0 0 13px rgba(16,185,129,.45)}}
+.card,.notice,.calc,.destination-controls,.visa-result,.idea-card,.transport-card,.trip-image-card,.survival-card,.whv-reference,.whv-more{border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.05);transition:transform .2s ease,box-shadow .2s ease}
+.card:hover,.idea-card:hover,.transport-card:hover,.trip-image-card:hover,.survival-card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(0,0,0,.075)}
+.notice{border-width:1px;background:#fff;border-color:var(--line)}.notice.danger{border-color:#edc4bb;background:#fff9f7}
+h2{border-left-width:5px;border-radius:4px 0 0 4px;color:#244638}
+.mode-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0 30px}
+.mode-cards .card{padding:22px 21px;border:1px solid #e9ece5}
+.mode-cards h3{font-size:19px;line-height:1.5;margin:12px 0 8px}
+.mode-cards p{color:#69766e;font-size:14px;line-height:1.8;min-height:76px}
+.mode-cards a{display:inline-flex;margin-top:8px;padding:9px 14px;border-radius:999px;background:#edf4ef;text-decoration:none;font-weight:750}
+button,.button{border-radius:999px;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+button:hover,.button:hover{filter:brightness(1.06);transform:translateY(-2px);box-shadow:0 5px 14px rgba(0,0,0,.08)}
+.primary-action{background:linear-gradient(110deg,#236c58,#399b78);border:0;color:#fff}
+.klook-cta{border-radius:18px}
+.destination-controls{border:1px solid var(--line)}
+.visa-result{background:#fbfcfa}
+.whv-reference{padding:16px 18px;border:1px solid #e5e9e2;background:#fff}
+.whv-reference>summary{font-size:15px;color:#65736a}
+.whv-intro{margin:14px 0;color:#718078;font-size:13px;line-height:1.8}
+.whv-more{margin:12px 0 0;background:#fafbf8;box-shadow:none}
+.whv-more>summary{font-size:14px;color:var(--main)}
+.survival-card{border-radius:16px;padding-top:22px}
+.survival-card::before{left:0;top:0;width:100%;height:5px}
+.survival-main-btn{min-height:54px;padding:12px 24px!important;border-radius:999px!important;font-weight:850!important;justify-content:center;text-align:center;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease!important}
+.survival-main-btn:hover{filter:brightness(1.08);transform:translateY(-3px)}
+.survival-tag{border-radius:999px;padding:5px 10px;background:var(--tag-bg);color:var(--tag-color)}
+.footer-nav{margin:24px 0 0;box-shadow:none;background:transparent;border:1px solid var(--line)}
+.footer-nav nav{position:static;display:flex;flex-wrap:wrap;white-space:normal;overflow:visible;background:transparent;border:0;box-shadow:none;padding:10px 0}
+.footer-nav nav a{padding:6px 10px;border-radius:999px;background:#f0f4ef}
+@media(max-width:650px){.mode-cards{grid-template-columns:1fr}.mode-cards p{min-height:0}.status-strip{font-size:12px;gap:7px}.survival-card{padding-left:16px;padding-right:16px}}
+@media(prefers-reduced-motion:reduce){.live-dot{animation:none}.card,.notice,.calc,.idea-card,.transport-card,.trip-image-card,.survival-card,button,.button{transition:none!important}.card:hover,.idea-card:hover,.transport-card:hover,.trip-image-card:hover,.survival-card:hover{transform:none}}
+</style>
+
 </head>
 
-<section class="survival-box" id="travel-survival-box">
-  <style>
-    .survival-box {
-      --ink: #263247;
-      --muted: #788397;
-      --accent: #ff704d;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-        "PingFang SC", "Microsoft YaHei", sans-serif;
-      color: var(--ink);
-      max-width: 900px;
-      margin: 28px auto;
-      padding: 18px 14px;
-      box-sizing: border-box;
-    }
 
-    .survival-box * { box-sizing: border-box; }
-
-    .survival-header {
-      text-align: center;
-      margin-bottom: 22px;
-    }
-
-    .survival-header h2 {
-      font-size: clamp(23px, 5vw, 30px);
-      line-height: 1.35;
-      margin: 0 0 9px;
-      font-weight: 850;
-      letter-spacing: -.5px;
-    }
-
-    .survival-header p {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.7;
-      margin: 0;
-    }
-
-    .survival-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 15px;
-    }
-
-    .survival-card {
-      position: relative;
-      background: #fff;
-      border: 1px solid #edf0f4;
-      border-radius: 19px;
-      padding: 19px 17px 17px;
-      box-shadow: 0 5px 20px rgba(37, 52, 76, .065);
-      overflow: hidden;
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
-
-    .survival-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 26px rgba(37, 52, 76, .11);
-    }
-
-    .survival-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 5px;
-      height: 100%;
-      background: var(--card-color, #ff8a65);
-    }
-
-    .survival-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 7px;
-    }
-
-    .survival-title {
-      font-size: 19px;
-      font-weight: 800;
-      margin: 0;
-      line-height: 1.4;
-    }
-
-    .survival-tag {
-      flex-shrink: 0;
-      padding: 5px 10px;
-      border-radius: 30px;
-      background: var(--tag-bg, #fff0e9);
-      color: var(--tag-color, #e65d37);
-      font-size: 11px;
-      font-weight: 750;
-      white-space: nowrap;
-    }
-
-    .survival-desc {
-      color: var(--muted);
-      font-size: 13px;
-      margin: 0 0 14px;
-      line-height: 1.6;
-    }
-
-    .survival-main-btn {
-      display: flex;
-      width: 100%;
-      min-height: 51px;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 12px 14px;
-      border-radius: 13px;
-      background: var(--btn-bg, linear-gradient(110deg,#ff7957,#ff9b54));
-      color: #fff !important;
-      text-decoration: none !important;
-      font-size: 15px;
-      font-weight: 800;
-      line-height: 1.45;
-      box-shadow: 0 5px 13px rgba(255, 112, 77, .2);
-      transition: transform .18s ease, filter .18s ease;
-      animation: survivalPulse 3s ease-in-out infinite;
-    }
-
-    .survival-main-btn:hover {
-      filter: brightness(1.06);
-      transform: translateY(-2px);
-    }
-
-    .survival-main-btn:active {
-      transform: scale(.98);
-    }
-
-    @keyframes survivalPulse {
-      0%, 100% { box-shadow: 0 5px 13px rgba(255,112,77,.18); }
-      50% { box-shadow: 0 6px 19px rgba(255,112,77,.31); }
-    }
-
-    .survival-alt {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 15px;
-      margin-top: 13px;
-      padding-top: 11px;
-      border-top: 1px dashed #e9edf2;
-    }
-
-    .survival-alt a {
-      color: #788397;
-      font-size: 12px;
-      line-height: 1.6;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .survival-alt a:hover {
-      color: #e66b4c;
-    }
-
-    .survival-footnote {
-      color: #9aa3b2;
-      font-size: 11px;
-      line-height: 1.6;
-      text-align: center;
-      margin: 18px 4px 0;
-    }
-
-    @media (min-width: 650px) {
-      .survival-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .survival-card { padding: 21px 19px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .survival-main-btn { animation: none; }
-      .survival-card, .survival-main-btn { transition: none; }
-    }
-  </style>
-
-  <header class="survival-header">
-    <h2>🌍 出国必备：旅行者生存百宝箱</h2>
-    <p>机票、住宿、流量、接送机到当地玩乐，一站式搞定出国大小事。</p>
-  </header>
-
-  <div class="survival-grid">
-
-    <!-- 1 机票 -->
-    <article class="survival-card" style="--card-color:#ff7957;--tag-bg:#fff0e9;--tag-color:#e65d37;">
-      <div class="survival-top">
-        <h3 class="survival-title">✈️ 机票：搞定说走就走的底气</h3>
-        <span class="survival-tag">🔥 省钱必看</span>
-      </div>
-      <p class="survival-desc">别急着下单，先比比价，争取把路费省下来。</p>
-      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#ff704d,#ffad50)"
-         href="https://aviasales.tpx.lt/PhHugGnq" target="_blank" rel="noopener noreferrer">
-        ✈️ 挖一挖全网最低价机票
-      </a>
-      <div class="survival-alt">
-        <a href="https://intui.tpx.lt/59UVtl4X" target="_blank" rel="noopener noreferrer">查查特价包机/小众航线</a>
-      </div>
-    </article>
-
-    <!-- 2 住宿 -->
-    <article class="survival-card" style="--card-color:#e8a34d;--tag-bg:#fff5df;--tag-color:#a66b1d;">
-      <div class="survival-top">
-        <h3 class="survival-title">🏨 住宿：今晚睡个好觉</h3>
-        <span class="survival-tag">🛏️ 盲盒避坑</span>
-      </div>
-      <p class="survival-desc">高性价比酒店和民宿，提前预订更从容。</p>
-      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#e6a044,#f2bd62)"
-         href="https://klook.tpx.lt/5uLJYDBG" target="_blank" rel="noopener noreferrer">
-        🏨 帮我找个性价比最高的窝
-      </a>
-      <div class="survival-alt">
-        <a href="https://economybookings.tpx.lt/JgHvejh9" target="_blank" rel="noopener noreferrer">打工人经济型住宿</a>
-      </div>
-    </article>
-
-    <!-- 3 流量卡 -->
-    <article class="survival-card" style="--card-color:#42b9a1;--tag-bg:#e6faf5;--tag-color:#168b75;">
-      <div class="survival-top">
-        <h3 class="survival-title">📱 流量卡：落地不失联</h3>
-        <span class="survival-tag">🎁 新人羊毛</span>
-      </div>
-      <p class="survival-desc">落地就能联网，报平安、查地图、发朋友圈。</p>
-      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#26ad96,#50c9b0)"
-         href="https://yesim.tpx.lt/EUoODoz5" target="_blank" rel="noopener noreferrer">
-        📱 领 20% 羊毛券，买全球 eSIM
-      </a>
-      <div class="survival-alt">
-        <a href="https://airalo.tpx.lt/YoRs3j51" target="_blank" rel="noopener noreferrer">Airalo 全球大牌卡</a>
-        <a href="https://saily.tpx.lt/B0TiVyPY" target="_blank" rel="noopener noreferrer">Saily 轻量流量卡</a>
-        <a href="https://drimsim.tpx.lt/C5i53OEB" target="_blank" rel="noopener noreferrer">Drimsim 实体卡</a>
-        <a href="https://gigsky.tpx.lt/daCTUBX6" target="_blank" rel="noopener noreferrer">⏳ GigSky 限时优惠</a>
-      </div>
-    </article>
-
-    <!-- 4 接送机 -->
-    <article class="survival-card" style="--card-color:#5b9ce8;--tag-bg:#eaf3ff;--tag-color:#3475c4;">
-      <div class="survival-top">
-        <h3 class="survival-title">🚕 接送机：拒绝落地抓瞎被宰</h3>
-        <span class="survival-tag">🧳 落地不慌</span>
-      </div>
-      <p class="survival-desc">提前安排机场接送，拖着行李也能轻松抵达。</p>
-      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#438de0,#68b6f2)"
-         href="https://kiwitaxi.tpx.lt/jbmsGg3y" target="_blank" rel="noopener noreferrer">
-        🚕 预订靠谱老司机接机
-      </a>
-      <div class="survival-alt">
-        <a href="https://tpx.lt/7fTqcC5G" target="_blank" rel="noopener noreferrer">Welcome Pickups 保姆级接机</a>
-        <a href="https://gettransfer.tpx.lt/89I4SKIg" target="_blank" rel="noopener noreferrer">城际拼车/包车</a>
-      </div>
-    </article>
-
-    <!-- 5 租车 -->
-    <article class="survival-card" style="--card-color:#8c79d9;--tag-bg:#f0edff;--tag-color:#6d58bd;">
-      <div class="survival-top">
-        <h3 class="survival-title">🚗 租车：把方向盘握在自己手里</h3>
-        <span class="survival-tag">😎 老司机带路</span>
-      </div>
-      <p class="survival-desc">深度游、自驾旅行或 WHV 生活，出行更自由。</p>
-      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#806bd0,#a08be9)"
-         href="https://localrent.tpx.lt/Jacgn7Op" target="_blank" rel="noopener noreferrer">
-        🚗 找一台便宜好开的自驾神车
-      </a>
-      <div class="survival-alt">
-        <a href="https://qeeq.tpx.lt/D79wSWDL" target="_blank" rel="noopener noreferrer">QEEQ 中文友好租车</a>
-        <a href="https://getrentacar.tpx.lt/dJlmL4Np" target="_blank" rel="noopener noreferrer">GetRentacar</a>
-        <a href="https://bikesbooking.tpx.lt/gWbufroF" target="_blank" rel="noopener noreferrer">摩托车/小电驴租赁</a>
-      </div>
-    </article>
-
-    <!-- 6 玩乐门票 -->
-    <article class="survival-card" style="--card-color:#e56b9d;--tag-bg:#fff0f6;--tag-color:#c34d7e;">
-      <div class="survival-top">
-        <h3 class="survival-title">🎫 玩乐门票：别把时间浪费在排队上</h3>
-        <span class="survival-tag">🎢 沉浸式体验</span>
-      </div>
-      <p class="survival-desc">景点门票、一日游和当地体验，提前安排更省心。</p>
-      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#df6092,#f18bb2)"
-         href="https://klook.tpx.lt/sIs76y7S" target="_blank" rel="noopener noreferrer">
-        🎫 提前买票，免排队直接进
-      </a>
-      <div class="survival-alt">
-        <a href="https://kkday.tpx.lt/35PZSgNM" target="_blank" rel="noopener noreferrer">KKday 亚太神仙玩法</a>
-        <a href="https://tiqets.tpx.lt/FA5vBkV3" target="_blank" rel="noopener noreferrer">Tiqets 欧洲博物馆通票</a>
-        <a href="https://gocity.tpx.lt/mOCt2yks" target="_blank" rel="noopener noreferrer">Go City 城市通票</a>
-        <a href="https://wegotrip.tpx.lt/6MVbNwEp" target="_blank" rel="noopener noreferrer">WeGoTrip 边走边听导览</a>
-      </div>
-    </article>
-
-    <!-- 7 行李寄存 -->
-    <article class="survival-card" style="--card-color:#35aaa9;--tag-bg:#e7f8f7;--tag-color:#168180;">
-      <div class="survival-top">
-        <h3 class="survival-title">🧳 行李寄存：退房后还能撒欢玩</h3>
-        <span class="survival-tag">🛅 隐藏痛点</span>
-      </div>
-      <p class="survival-desc">不用拖着行李逛街，轻装上阵多玩几个地方。</p>
-      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#299e9e,#50c4bc)"
-         href="https://radicalstorage.tpx.lt/qLfJU5u2" target="_blank" rel="noopener noreferrer">
-        🧳 一键找附近的行李寄存点
-      </a>
-    </article>
-
-    <!-- 8 延误索赔 -->
-    <article class="survival-card" style="--card-color:#d6a13b;--tag-bg:#fff6df;--tag-color:#a87916;">
-      <div class="survival-top">
-        <h3 class="survival-title">⚖️ 延误索赔：别忘了维护自己的权益</h3>
-        <span class="survival-tag">🎁 意外之财</span>
-      </div>
-      <p class="survival-desc">航班延误或取消？先查询适用规则和索赔资格。</p>
-      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#d39a2e,#edbd54)"
-         href="https://airhelp.tpx.lt/W0UFx5hW" target="_blank" rel="noopener noreferrer">
-        ⚖️ 航班延误？查查你能拿多少赔偿
-      </a>
-      <div class="survival-alt">
-        <a href="https://compensair.tpx.lt/aZPph6hb" target="_blank" rel="noopener noreferrer">Compensair 索赔专家</a>
-      </div>
-    </article>
-
-  </div>
-
-  <p class="survival-footnote">
-    温馨提示：部分链接可能包含推广或联盟追踪参数。实际价格、优惠资格、服务范围及退款条件，以各平台页面显示为准。
-  </p>
-</section>
 
   <body>  
-<nav aria-label="页面导航">
+<div class="status-strip" role="status"><span>🌍 全球出境游研发测试中</span><i aria-hidden="true">·</i><span>🏡 国内游排队开发中</span><nav aria-label="页面快捷导航" class="screen-reader-nav">
 <a href="#overview">首页概览</a><a href="#global-category">签证类型</a><a href="#travel-guide">旅游导览</a><a href="#other-destinations">国家签证目录</a><a href="#calculator">通用预算工具</a><a href="#safety">风险提示</a><a href="#other-destinations">全球目的地</a>
-</nav>
+</nav></div>
 
 <main>
 
 
 <header id="overview">
 <svg class="hero-art" viewBox="0 0 900 210" role="img" aria-label="南半球海岸与山脉插画"><rect width="900" height="210" fill="#c7e9ed"/><circle cx="730" cy="48" r="28" fill="#ffcf3f"/><path d="M0 150 170 48 315 150 475 65 650 150 790 85 900 150V210H0Z" fill="#76a88e"/><path d="M0 160Q180 130 330 166T650 160T900 166V210H0Z" fill="#0f5c48"/><path d="M390 210 440 145 460 145 520 210Z" fill="#e7d9b6"/></svg>
-<h1>全球签证 + 落地行程规划</h1>
-<p class="lead">先选择目的地和签证类型，查看材料说明与官方入口；旅游模式可为不同国家/城市生成每日行程、住宿区域和机场交通路线。</p>
+<h1>🌍 旅行任意门</h1>
+<p class="lead hero-subtitle">一个独立开发者的心血之作：把全球签证与落地规划，塞进一个网页里。</p>
+<div class="live-badge"><span class="live-dot" aria-hidden="true"></span>数据实时维护中</div>
 <a class="klook-cta" href="https://klook.tpx.lt/o7QtY3pG" target="_blank" rel="noopener noreferrer"><span class="klook-cta-kicker">旅行优惠 · 门票 · 一日游 · 当地体验</span><strong>点击这里搜索全球特价门票与行程</strong><span class="klook-cta-sub">打开 Klook，查找目的地门票、交通票券和特色行程</span></a>
 <div class="notice"><b>资料基准日：2026 年 12 月 10 日。</b><br>签证政策、名额、费用、工资标准和申请窗口可能随时变化。本文是信息整理与准备清单，不是移民法律意见；提交申请前必须逐项查看官方网页及你的个人签证条件。</div>
 <div class="grid mode-cards">
-<div class="card"><span class="pill">旅行规划</span><h3>旅游签 / 自由行</h3><p>了解入境要求、预算与停留安排；使用导游式规划器推荐目的地、每日路线、住宿区域和机场交通。</p><a href="#travel-guide">开始规划旅行 →</a></div>
-<div class="card"><span class="pill">工作与体验</span><h3>打工度假 / 短期工作</h3><p>查看申请材料、工作许可限制、住宿交通、收入与周结余；可查看不同国家工作许可要求，并使用通用预算工具估算收入与支出。</p><a href="#visa">查看工作签证资料 →</a></div>
-<div class="card"><span class="pill">长期旅行</span><h3>数字游民 / 长期停留</h3><p>规划停留期限、收入证明、保险、住宿网络和月度预算；注意远程工作许可不等于当地就业许可。</p><a href="#other-destinations">查看国家/地区资料 →</a></div>
-<div class="card"><span class="pill">学习与就业</span><h3>留学后工作 / 其他工作签</h3><p>从目标国家、学历、雇主、岗位与许可条件入手，梳理求职衔接和搬迁成本。</p><a href="#future">查看长期路径 →</a></div>
+<div class="card"><span class="pill">🌴 旅行主线</span><h3>🌴 旅游签证：纯玩不踩坑攻略</h3><p>快速了解入境要求、签证材料、旅行预算与停留安排；再用导游式规划器生成目的地灵感、每日路线、住宿区域和机场交通。</p><a href="#travel-guide">开始规划旅行 →</a></div>
+<div class="card"><span class="pill">💼 工作主线</span><h3>💼 工作签证：合法工作与落地规划</h3><p>查看不同国家的工作许可类别、雇主要求、申请材料与落地成本；WHV 作为可选的青年工作旅行专题单独收纳。</p><a href="#global-category">查看各国工作签证资料 →</a><details class="secondary-paths"><summary>其他长期规划与进阶专题（可选）</summary><p><a href="#visa">查看澳新 WHV 专题 →</a></p><p>数字游民 / 长期停留：规划停留期限、收入证明、保险、住宿网络和月度预算；注意远程工作许可不等于当地就业许可。<a href="#other-destinations">查看国家/地区资料 →</a></p><p>留学后工作 / 其他工作签：从目标国家、学历、雇主、岗位与许可条件入手，梳理求职衔接和搬迁成本。<a href="#future">查看长期路径 →</a></p></details></div>
 </div>
 </header>
 
 <section id="global-category" class="destination-overview">
 <h2>先选目的地，再选签证类型</h2>
-<p class="lead">不默认任何国家，也不默认 WHV。先选大洲和国家/地区，再选择你想了解的签证类别。</p>
+<p class="lead">以旅游签证和工作签证为主。先选大洲和国家/地区，再查看对应类别；WHV 进阶专题放在下方，不占主流程。</p>
 <div class="card destination-controls">
 <div class="destination-filter">
 <label for="continentFilter">第 1 步｜选择大洲
@@ -421,9 +171,9 @@ details{background:var(--card);border:1px solid var(--line);border-radius:10px;p
 <label for="countryFilter">第 2 步｜选择国家/地区
 <select id="countryFilter" disabled><option value="">请先选择大洲</option></select></label>
 <label for="visaTypeFilter">第 3 步｜选择签证类型
-<select id="visaTypeFilter" disabled><option value="">请先选择国家/地区</option><option value="tourism">旅游 / 访问签证</option><option value="work">工作签证</option><option value="whv">打工度假 / WHV</option><option value="residence">长期居留 / 移民</option></select></label>
+<select id="visaTypeFilter" disabled><option value="">请先选择国家/地区</option><option value="tourism">🌴 旅游签证</option><option value="work">💼 工作签证</option></select></label>
 </div>
-<div id="visaResult" class="card visa-result" aria-live="polite"><h3 id="visaResultTitle">从大洲开始选择</h3><p id="visaResultBody">你可以选择任何大洲和国家，再查看对应类别。旅游签证与工作签证同等展示，WHV 只是其中一种选择。</p></div>
+<div id="visaResult" class="card visa-result" aria-live="polite"><h3 id="visaResultTitle">从大洲开始选择</h3><p id="visaResultBody">选择国家后，可优先查看旅游签证或工作签证资料。澳新 WHV 进阶内容已单独收纳在下方专题。</p></div>
 </div>
 </section>
 
@@ -458,7 +208,12 @@ details{background:var(--card);border:1px solid var(--line);border-radius:10px;p
 <div class="notice smallprint"><b>价格与实时性说明：</b>此工具不会伪造实时车费、班次或酒店价格。地图链接用于查询当日路线和预计时间；票价/车费如未有可核实数据，会明确标为“需查询”，并提供可自行填写的预算栏。酒店区域是选址建议，不代表已核验房态或已预订。</div>
 </section>
 
-<details class="whv-reference"><summary>澳大利亚 / 新西兰 WHV 专题（可选展开，不影响其他国家和旅游签证选择）</summary>
+
+
+
+<details class="whv-reference"><summary>🧳 WHV 进阶专题｜澳大利亚 / 新西兰（可选，不是主线）</summary>
+<p class="whv-intro">WHV 适合符合年龄、国籍和项目条件的人群。本专题保留澳新资格、申请、工作权益与官方入口，日常旅游签证和一般工作签证无需阅读这一部分。</p>
+<details class="whv-more"><summary>展开完整 WHV 指南（资格、材料、求职、续签与官方链接）</summary>
 <section id="visa">
 <h2>一、签证资格与核心区别</h2>
 <div class="table-wrap"><table>
@@ -689,63 +444,68 @@ details{background:var(--card);border:1px solid var(--line);border-radius:10px;p
 <div class="notice"><b>官方信息优先级</b><br>签证批签信与个人 eVisa 条件 ＞ 移民局当前签证页面/政策公告 ＞ 其他政府部门信息 ＞ 雇主/中介/社交媒体经验帖。若不同网站信息不一致，以主管移民机关对你申请时适用的规则为准。</div>
 </section>
 
-
-
-
-
 </details>
-
+</details>
 <section id="other-destinations" class="destination-overview">
-<h2>全球国家/地区资料库</h2>
-<p>更多国家与地区的签证资料、官方材料中文解读和落地路线将持续补充完善。</p>
-<div class="notice">
-<b>阅读说明</b><br>
-WHV 是青年工作与旅行类签证的常见统称，各国官方名称、适用年龄、开放对象和名额并不相同；“工作签证”也不等于 WHV。表内标注“待核实/持续更新”的项目，表示尚未在本指南中逐项核实中国护照申请人的最新官方条件，不应据此判断自己符合资格。申请前请以目的地移民局或使领馆当期规则为准。
-</div>
-<p class="smallprint">请使用上方的三步选择器。这里保留各国家/地区的资料数据，供选择后读取。</p>
-<!-- 保留原始国家资料作为页面数据源，由上方分类和国家选择器动态读取；不直接向访客展示整张对照表。 -->
-<div class="table-wrap destination-table-wrap" hidden aria-hidden="true">
-<table class="destination-table">
-<thead><tr><th scope="col">国家/地区</th><th scope="col">打工度假 / WHV</th><th scope="col">工作签证</th><th scope="col">旅游签证</th><th scope="col">长期居留 / 移民</th></tr></thead>
-<tbody id="destinationDirectory">
-<tr data-continent="asia"><th scope="row">日本 <small>亚洲</small></th><td>待核实：中国护照申请人是否适用相关青年交流/工作旅行安排。</td><td><details><summary>工作签证：资格判断与申请材料（展开查看）</summary><p><b>适用类别与基本条件</b><br>日本工作签证（在留资格）通常先由日本接收机构/雇主在日本申请 COE（在留资格认定证明书），再由申请人向辖区使领馆申请签证。常见类别包括技术・人文知识・国际业务、教育、研究、经营管理、护理等，必须与实际工作内容匹配。</p><p><b>材料清单（按个案删减）</b><br>中国申请人常见基础材料：有效护照、签证申请表、近期证件照、COE 原件/复印件或电子版打印件；中国籍申请人另需户口簿复印件；如不在户籍辖区申请，可能需暂住证/居住证明。雇主侧通常需准备劳动合同、岗位说明、公司登记/财务/业务资料及学历或履历匹配材料。</p><p><b>资金、年龄、照片与户口本注意事项</b><br>资金流水通常不是所有工作签证统一的固定门槛，重点是 COE 和雇佣真实性；若使领馆要求补充，按个案提交。照片尺寸、背景及是否需纸质照按辖区使领馆清单。</p><p><a href="https://www.mofa.go.jp/j_info/visit/visa/long/visa1.html" target="_blank" rel="noopener">官方政策/申请入口</a></p></details></td><td><details><summary>旅游签证：资格判断与申请材料（展开查看）</summary><p><b>适用类别与基本条件</b><br>中国普通护照申请日本短期旅游签证，具体类别、是否单次/多次、是否可经指定旅行社办理，取决于申请人居住地和辖区使领馆规则。</p><p><b>材料清单（按个案删减）</b><br>常见材料：护照、申请表、近期白底证件照、行程表、往返交通预订单/行程、住宿信息、在职/在读/退休证明、收入或纳税材料、银行存款余额证明及流水；如由亲属资助，附资助说明、资助人资金证明和亲属关系证明。户口本、居住证等按辖区清单提交。</p><p><b>资金、年龄、照片与户口本注意事项</b><br>不要把网上流传的“必须冻结多少万”当成全国统一规则。日本使领馆通常按申请类别及辖区要求审查经济能力；有的辖区要求近 3 个月流水，有的要求其他收入/纳税材料。行程表应能解释停留天数、住宿和每日活动。</p><p><a href="https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html" target="_blank" rel="noopener">官方政策/申请入口</a></p></details></td><td><details><summary>移民/长期居留：资格判断与申请材料（展开查看）</summary><p><b>适用类别与基本条件</b><br>日本长期居留不是单一移民签证。常见路径包括工作在留资格持续更新、高度人才积分制度、经营管理、配偶/永住者家属等；永住许可通常还要满足在留年限、素行、稳定生计、纳税和社保义务等条件。</p><p><b>材料清单（按个案删减）</b><br>准备方向：护照、在留卡、住民票、纳税/课税证明、年金与健康保险缴纳记录、劳动合同/收入证明、学历与工作经历、家庭关系文件；申请永住时通常还要说明稳定收入、扶养情况及过去居留记录。</p><p><b>资金、年龄、照片与户口本注意事项</b><br>年龄通常不是所有长期居留路径统一的硬性上限；高度人才会按年龄、学历、职历、年收入等积分。户口本主要用于身份/亲属关系佐证，不应误认为每一种路径都必交。</p><p><a href="https://www.moj.go.jp/isa/" target="_blank" rel="noopener">官方政策/申请入口</a></p></details></td></tr>
-<tr data-continent="asia"><th scope="row">韩国 <small>亚洲</small></th><td>待核实：确认中国公民适用类别、年龄范围、名额及申请窗口。</td><td><details><summary>工作签证：资格判断与申请材料（展开查看）</summary><p><b>适用类别与基本条件</b><br>韩国工作签证按 E 系列等居留资格区分，例如专业就业、特定活动、非专业就业等；申请人必须符合对应资格，且通常需要韩国雇主/邀请机构配合。</p><p><b>材料清单（按个案删减）</b><br>常见准备：护照、签证申请表、近期照片、雇佣合同、雇主邀请/担保文件、公司营业/纳税/经营资料、学历证书、学位认证或工作经验证明、无犯罪/体检（视类别）、资格证书及翻译/认证件。雇主可能须先完成签证签发认定或相关审批。</p><p><b>资金、年龄、照片与户口本注意事项</b><br>资金流水、年龄、学历和工作经验门槛按具体签证代码不同，不能统一写一个数字。照片尺寸和户口本/居住证明要求以中国申请辖区韩国使领馆及 Korea Visa Portal 清单为准。</p><p><a href="https://www.visa.go.kr/" target="_blank" rel="noopener">官方政策/申请入口</a></p></details></td><td><details><summary>旅游签证：资格判断与申请材料（展开查看）</summary><p><b>适用类别与基本条件</b><br>短期旅游通常按 C-3 等访问类别申请；是否可免签、是否需签证及可停留天数，以中国护照当期政策和实际入境目的为准。</p><p><b>材料清单（按个案删减）</b><br>常见材料：护照、申请表、证件照、行程与住宿、往返交通安排、在职/在读证明、收入证明、银行流水/存款证明、户口本或居住证明（按辖区）、旅行目的说明；探亲访友另加邀请函、邀请人身份证明/居留证和亲属关系材料。</p><p><b>资金、年龄、照片与户口本注意事项</b><br>不要套用其他国家申请人的存款标准。韩国使领馆可按申请人所在地、职业、访问目的要求补充文件；银行流水期间和余额门槛以领区清单为准。</p><p><a href="https://www.visa.go.kr/" target="_blank" rel="noopener">官方政策/申请入口</a></p></details></td><td><details><summary>移民/长期居留：资格判断与申请材料（展开查看）</summary><p><b>适用类别与基本条件</b><br>长期居留可涉及专业就业、积分制居留、投资、婚姻/家庭团聚等不同类别，取得长期居留或永住资格须符合对应签证类别、居留年限、收入、纳税、韩语/融入及品行要求。</p><p><b>材料清单（按个案删减）</b><br>常见材料方向：护照、外国人登录证、在留记录、雇佣/收入证明、纳税及社保缴纳记录、学历/职业资格、居住证明、家庭关系文件、无犯罪或其他品行材料。</p><p><b>资金、年龄、照片与户口本注意事项</b><br>F-2、F-5 等类别条件差异很大；年龄、收入、韩语等级、积分、居住年限不能用一个统一门槛概括。先确定目标居留代码，再按韩国出入境/HiKorea 的清单准备。</p><p><a href="https://www.hikorea.go.kr/" target="_blank" rel="noopener">官方政策/申请入口</a></p></details></td></tr>
-<tr data-continent="europe"><th scope="row">德国 <small>欧洲</small></th><td>待核实：确认中德青年流动/工作旅行安排是否适用及最新条件。</td><td><details><summary>工作签证：资格判断与申请材料（展开查看）</summary><p><b>适用类别与基本条件</b><br>中国公民赴德国就业，通常需在入境前申请相应国家签证/居留许可。常见路径包括技术工人签证、欧盟蓝卡、职业培训、研究人员、机会卡等；资格取决于学历/职业资格认可、工作合同、薪资和岗位。</p><p><b>材料清单（按个案删减）</b><br>常见材料：护照、国家签证申请表、符合规格的生物识别照片、劳动合同/具体工作邀请、雇主声明、学历/职业资格证书及认证/翻译、简历、职业资格认可证明（如适用）、医疗保险、个人资金/生活保障材料、户口本/居住证明（按使馆清单）。</p><p><b>资金、年龄、照片与户口本注意事项</b><br>工作签证的核心通常是合格岗位、雇主合同、资格认可及薪资条件；银行存款不是所有工作签证都用同一金额。蓝卡薪资门槛每年调整，必须查申请年度官方数值。</p><p><a href="https://www.make-it-in-germany.com/en/visa-residence/types/work-qualified-professionals" target="_blank" rel="noopener">官方政策/申请入口</a></p></details></td><td><details><summary>旅游签证：资格判断与申请材料（展开查看）</summary><p><b>适用类别与基本条件</b><br>中国护照短期赴德国旅游一般涉及申根 C 类签证，停留通常受 90/180 天规则约束。应向主要目的地国家的主管领馆递交。</p><p><b>材料清单（按个案删减）</b><br>中国申请人常见材料包括：护照、申请表、申根规格照片、户口本（中国申请人清单可能要求所有已使用页）、旅行医疗保险、往返交通和住宿预订、详细行程、近 3 个月银行流水/资金证明、在职证明及准假信/营业执照复印件、学生在读证明或退休证明、婚姻/亲属关系材料（视情况）。</p><p><b>资金、年龄、照片与户口本注意事项</b><br>申根签证的最低医疗保险覆盖额通常为 EUR 30,000；资金要求按目的地国日均参考标准和行程长度计算，不应自行编造统一存款数。流水要能解释收入、余额和大额入账来源。</p><p><a href="https://china.diplo.de/cn-zh/service/visa-einreise" target="_blank" rel="noopener">官方政策/申请入口</a></p></details></td><td><details><summary>移民/长期居留：资格判断与申请材料（展开查看）</summary><p><b>适用类别与基本条件</b><br>长期居留常见路径为技术工人/蓝卡就业、研究、职业培训、家庭团聚或自雇。永久居留（定居许可）通常要求一定年限的合格居留、稳定收入、养老保险缴费、德语能力、住房和基本法律/社会知识等。</p><p><b>材料清单（按个案删减）</b><br>准备方向：护照、合法居留记录、劳动合同、工资单、雇主证明、学历/职业资格认可、租房合同/住房面积证明、医疗保险、养老金缴费记录、税务记录、德语证书及家庭关系文件。</p><p><b>资金、年龄、照片与户口本注意事项</b><br>蓝卡永居年限可能因德语水平和适用规则而不同；一般就业居留和蓝卡不可混为一谈。申请时核对联邦移民局及当地外管局的最新材料清单。</p><p><a href="https://www.make-it-in-germany.com/en/visa-residence/living-permanently/settlement-permit" target="_blank" rel="noopener">官方政策/申请入口</a></p></details></td></tr>
-<tr data-continent="europe"><th scope="row">法国 <small>欧洲</small></th><td>待核实：确认中法工作假期类别及当期申请要求。</td><td><details><summary>工作签证：资格判断与申请材料（展开查看）</summary><p><b>适用类别与基本条件</b><br>中国公民在法国受雇工作，通常需先由法国雇主取得工作许可（如适用），再申请对应长期签证/居留。人才护照、雇员、季节工等路径的资格和期限不同。</p><p><b>材料清单（按个案删减）</b><br>常见材料：护照、France-Visas 申请表/回执、近期符合规格照片、雇主劳动合同、工作许可批准文件（如适用）、学历/职业资格、简历、住宿或居住安排、保险/医疗保障材料及户口本/居住证明（按辖区）。</p><p><b>资金、年龄、照片与户口本注意事项</b><br>年龄没有一个适用于所有法国工作签证的统一上限；工资、学历、雇主资质和工作许可是关键。资金证明是否需要及形式按签证类别和领区个案清单。</p><p><a href="https://france-visas.gouv.fr/en/web/france-visas/employee" target="_blank" rel="noopener">官方政策/申请入口</a></p></details></td><td><details><summary>旅游签证：资格判断与申请材料（展开查看）</summary><p><b>适用类别与基本条件</b><br>法国短期旅游一般申请申根 C 类签证，按主要目的地/停留最长国家确定递交领馆。</p><p><b>材料清单（按个案删减）</b><br>常见材料：护照、申请表、近期申根规格照片、户口本/家庭关系文件（中国申请人清单可能要求）、旅行医疗保险、往返交通、全程住宿、行程单、近 3 个月银行流水、工资/纳税/在职与准假证明，学生提供在读材料，退休者提供退休/养老金证明。</p><p><b>资金、年龄、照片与户口本注意事项</b><br>申根保险通常至少覆盖 EUR 30,000 医疗费用并覆盖整个申根区和停留期。每日资金参考标准因国家及住宿是否预付而异；不能把某个旅行社口径当官方统一余额。</p><p><a href="https://france-visas.gouv.fr/" target="_blank" rel="noopener">官方政策/申请入口</a></p></details></td><td><details><summary>移民/长期居留：资格判断与申请材料（展开查看）</summary><p><b>适用类别与基本条件</b><br>长期居留路径包括受雇工作、人才护照、创业/投资、学习后转工作、家庭团聚等。多年居留卡或长期居民身份取决于合法连续居留、收入、医疗保险、融入/法语及公共秩序条件。</p><p><b>材料清单（按个案删减）</b><br>准备方向：护照、长期签证及历次居留卡、雇佣合同/收入、纳税和社保记录、住房证明、医疗保险、法语/公民融入证明、婚姻出生等民事状态文件。</p><p><b>资金、年龄、照片与户口本注意事项</b><br>具体年限和法语等级取决于居留卡类型、申请时间及豁免情形。户口本用于亲属关系或民事状态证明时，需按要求翻译/认证。</p><p><a href="https://www.service-public.fr/particuliers/vosdroits/N110" target="_blank" rel="noopener">官方政策/申请入口</a></p></details></td></tr>
-<tr data-continent="europe"><th scope="row">爱尔兰 <small>欧洲</small></th><td>待核实：工作假期授权的中国申请人资格、学历和名额。</td><td><details><summary>工作签证：资格判断与申请材料（展开查看）</summary><p><b>适用类别与基本条件</b><br>爱尔兰就业通常需先判断岗位是否符合 Critical Skills Employment Permit 或 General Employment Permit 等许可类别；雇主和职位须满足工资、职业清单、雇佣条件等要求。取得就业许可后，按国籍和停留期限办理入境签证/登记。</p><p><b>材料清单（按个案删减）</b><br>常见材料：护照、签证申请表、照片、就业许可批准、雇佣合同/雇主信、学历/专业资质、工作经历、薪资和岗位职责、资金/住宿安排、保险及申请人居住地证明。雇主需提供公司和职位信息。</p><p><b>资金、年龄、照片与户口本注意事项</b><br>并非所有职位都可申请就业许可；最低年薪、职业清单和雇主比例要求可能调整。申请时应先核实职位代码和最新工资门槛。</p><p><a href="https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/" target="_blank" rel="noopener">官方政策/申请入口</a></p></details></td><td><details><summary>旅游签证：资格判断与申请材料（展开查看）</summary><p><b>适用类别与基本条件</b><br>中国普通护照短期赴爱尔兰旅游通常需申请 Short Stay “C” Visit (Tourist) visa；爱尔兰不属于申根区，申根签证不能自动替代爱尔兰签证。</p><p><b>材料清单（按个案删减）</b><br>常见材料：护照、在线申请摘要、照片、申请信、行程、住宿、资金证明及银行流水、在职/准假/工资材料或学生/退休证明、家庭与社会约束证明、过往签证和出入境记录、邀请函（如探亲访友）、住宿承担方材料及英文翻译。</p><p><b>资金、年龄、照片与户口本注意事项</b><br>银行流水需展示收入来源和交易情况；若有大额存款或他人资助，应解释来源并提供资助人关系/资金证明。具体余额没有适用于所有人的固定官方数字。</p><p><a href="https://www.irishimmigration.ie/coming-to-visit-ireland/visit-ireland-travel-path/" target="_blank" rel="noopener">官方政策/申请入口</a></p></details></td><td><details><summary>移民/长期居留：资格判断与申请材料（展开查看）</summary><p><b>适用类别与基本条件</b><br>长期居留常见路径包括就业许可居留、家庭团聚、学习后转就业等。长期居留资格通常依赖可计入的合法居留类型、持续工作/许可记录及良好品行。</p><p><b>材料清单（按个案删减）</b><br>准备方向：护照、IRP 居留卡、就业许可、雇佣合同、工资单、税务/社保记录、住址证明、家庭关系材料、保险及无犯罪/品行材料（如要求）。</p><p><b>资金、年龄、照片与户口本注意事项</b><br>爱尔兰 Stamp 1、Stamp 4、Long Term Residency 与入籍所需的“可计入居留”并不完全相同；不能把持有任何签证的时间都算作长期居留年限。</p><p><a href="https://www.irishimmigration.ie/coming-to-live-in-ireland/" target="_blank" rel="noopener">官方政策/申请入口</a></p></details></td></tr>
-<tr data-continent="europe"><th scope="row">荷兰 <small>欧洲</small></th><td>待核实：中国护照是否适用青年流动类别及其限制。</td><td><details><summary>工作签证：资格判断与申请材料（展开查看）</summary><p><b>适用类别与基本条件</b><br>荷兰工作居留常见类别包括高技术移民（Highly Skilled Migrant）、欧盟蓝卡、普通雇佣/单一许可（GVVA）、企业内部调动、研究人员等。高技术移民通常须由 IND 认可担保雇主申请。</p><p><b>材料清单（按个案删减）</b><br>常见材料：护照、雇佣合同、雇主担保/申请文件、学历和资历、薪资证明、履历、必要时经认证的出生证明/民事文件、居住地址及其他 IND 表格。雇主通常负责向 IND 递交主要申请。</p><p><b>资金、年龄、照片与户口本注意事项</b><br>高技术移民的工资门槛按年龄及申请类别区分并定期调整；工资还须符合市场水平。不要使用过期年度金额。资金流水通常不是该类别的核心替代条件。</p><p><a href="https://ind.nl/en/residence-permits/work/highly-skilled-migrant" target="_blank" rel="noopener">官方政策/申请入口</a></p></details></td><td><details><summary>旅游签证：资格判断与申请材料（展开查看）</summary><p><b>适用类别与基本条件</b><br>荷兰短期旅游通常申请申根 C 类签证，适用 90/180 天规则。</p><p><b>材料清单（按个案删减）</b><br>常见材料：护照、申请表、申根规格照片、旅行医疗保险、往返交通、住宿、详细行程、近 3 个月银行流水、在职/准假/收入证明、户口本/家庭关系文件（按中国申请清单）、居住地证明及翻译件。</p><p><b>资金、年龄、照片与户口本注意事项</b><br>需证明每日日常开支及返程能力；官方可能按停留天数、住宿安排、担保人承担费用等评估，不存在所有申请人统一的固定存款额。</p><p><a href="https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa/apply-china" target="_blank" rel="noopener">官方政策/申请入口</a></p></details></td><td><details><summary>移民/长期居留：资格判断与申请材料（展开查看）</summary><p><b>适用类别与基本条件</b><br>长期居留常见路径包括高技术移民、蓝卡、雇佣、创业/自雇、家庭团聚。申请永久居留或欧盟长期居民身份，通常需要连续合法居留、稳定收入、主要居所、融入考试等。</p><p><b>材料清单（按个案删减）</b><br>准备方向：护照、居留许可历史、雇佣合同、工资单、税务记录、住址登记（BRP）、医疗保险、融入考试证明、家庭关系文件。</p><p><b>资金、年龄、照片与户口本注意事项</b><br>高技术移民必须由 IND 认可担保人申请且满足当年工资门槛；永久居留通常另有连续居留和融入要求。</p><p><a href="https://ind.nl/en/residence-permits/permanent-residence" target="_blank" rel="noopener">官方政策/申请入口</a></p></details></td></tr>
-<tr data-continent="north-america"><th scope="row">加拿大 <small>北美洲</small></th><td>待核实：确认中国公民可参与的青年流动类别、认可组织及名额。</td><td><details><summary>工作签证：资格判断与申请材料（展开查看）</summary><p><b>适用类别与基本条件</b><br>加拿大工作许可主要分雇主特定（Employer-specific）和开放式（Open work permit）。雇主特定许可通常需有效工作 offer，雇主可能要先取得 LMIA，或证明岗位属于 LMIA 豁免类别。</p><p><b>材料清单（按个案删减）</b><br>常见材料：护照、申请表、照片/生物识别、工作 offer/合同、LMIA 或豁免编号/雇主合规信息、学历与工作经验证明、简历、职业资格、资金证明、体检/无犯罪（如要求）、家庭信息表和翻译件。</p><p><b>资金、年龄、照片与户口本注意事项</b><br>年龄没有适用于所有工作许可的统一上限；某些青年交流项目按国籍和双边协议限制。工作许可本身不等于永久居民身份。</p><p><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/permit.html" target="_blank" rel="noopener">官方政策/申请入口</a></p></details></td><td><details><summary>旅游签证：资格判断与申请材料（展开查看）</summary><p><b>适用类别与基本条件</b><br>中国护照通常需申请加拿大访客签证（Visitor Visa / TRV），除非符合特定免签或 eTA 规则。申请需证明访问目的、资金能力及会在授权停留期结束时离境。</p><p><b>材料清单（按个案删减）</b><br>官方建议材料：护照/旅行记录、行程和住宿、至少 6 个月银行账户记录（显示银行、账户持有人姓名地址、余额和交易）、在职证明（职位、入职日期、薪资、准假、雇主联系方式）、邀请函（如适用）、合法居留证明（如在第三国申请）、家庭/资产约束材料。</p><p><b>资金、年龄、照片与户口本注意事项</b><br>加拿大官方把银行流水作为推荐支持材料，6 个月账户明细有助于判断资金情况；并未设定适用于所有旅游申请人的单一最低存款额。照片和生物识别按在线系统个性化清单。</p><p><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/apply-visitor-visa.html" target="_blank" rel="noopener">官方政策/申请入口</a></p></details></td><td><details><summary>移民/长期居留：资格判断与申请材料（展开查看）</summary><p><b>适用类别与基本条件</b><br>永久居民常见路径包括 Express Entry（联邦技术工人、加拿大经验类、技工类）、省提名、家庭团聚及特定区域/行业项目。每条路径对年龄、语言、学历认证、工作经验、职业类别、资金和邀请分数要求不同。</p><p><b>材料清单（按个案删减）</b><br>常见材料：护照、语言考试、学历认证 ECA、工作证明信（岗位职责/时间/薪资）、雇佣合同/工资单/税单、无犯罪证明、体检、出生/婚姻/离婚文件、资金证明及翻译。Express Entry 获邀后会生成个性化文件清单。</p><p><b>资金、年龄、照片与户口本注意事项</b><br>联邦技术工人/技工项目通常需提供安家资金；加拿大经验类以及部分有有效加拿大工作授权和工作 offer 的申请人可豁免。资金证明银行信一般需列账户、开户日期、当前余额和过去 6 个月平均余额；资金须可合法支配。</p><p><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/proof-funds.html" target="_blank" rel="noopener">官方政策/申请入口</a></p></details></td></tr>
-<tr data-continent="south-america"><th scope="row">智利 <small>南美洲</small></th><td>待核实：确认中智青年交流/工作假期协议及当期开放情况。</td><td><details><summary>工作签证：资格判断与申请材料（展开查看）</summary><p><b>适用类别与基本条件</b><br>智利现行制度主要通过临时居留（Residencia Temporal）下的有偿合法活动、季节工等子类别办理工作相关居留；应先确认是否能从境外申请及具体子类别条件。</p><p><b>材料清单（按个案删减）</b><br>官方一般材料包括护照身份页、近年居住国/原籍国无犯罪证明（成年申请人）、近期白底正面彩色照片；工作类别还需雇佣合同/工作邀请、雇主信息及按子类别要求的签署/认证文件。</p><p><b>资金、年龄、照片与户口本注意事项</b><br>智利官方要求照片近期、白底、正面、无遮挡；从境外申请时护照通常需至少一年有效期，原籍国无犯罪证明通常有较短有效期要求。具体以申请平台清单为准。</p><p><a href="https://serviciomigraciones.cl/residenciatemporal/" target="_blank" rel="noopener">官方政策/申请入口</a></p></details></td><td><details><summary>旅游签证：资格判断与申请材料（展开查看）</summary><p><b>适用类别与基本条件</b><br>智利旅游入境规则按中国护照及当期互惠/签证政策判断；出发前核实是否需签证、允许停留天数和是否可延期。</p><p><b>材料清单（按个案删减）</b><br>建议准备：有效护照、返程/续程安排、住宿地址、旅行目的及行程、足以支付停留期间费用的资金证明、必要时邀请函/联系人资料、旅行保险。若申请签证，按领事平台提交申请表、照片及补充材料。</p><p><b>资金、年龄、照片与户口本注意事项</b><br>旅游入境所需文件与临时居留申请材料不同。不要将智利临时居留的无犯罪证明要求误认为所有短期游客必交。</p><p><a href="https://www.consulado.gob.cl/" target="_blank" rel="noopener">官方政策/申请入口</a></p></details></td><td><details><summary>移民/长期居留：资格判断与申请材料（展开查看）</summary><p><b>适用类别与基本条件</b><br>临时居留类别覆盖有偿合法活动、家庭团聚、学习、季节工作、退休/租金收入、投资等；符合条件后可按法律规定申请永久居留（Residencia Definitiva）。</p><p><b>材料清单（按个案删减）</b><br>一般材料：护照身份页、原籍国或近五年居住国无犯罪证明（18 岁以上适用）、近期白底正面彩色照片、翻译/认证件；有偿活动类别另按子类别提供合同、雇主或业务证明。</p><p><b>资金、年龄、照片与户口本注意事项</b><br>官方页面说明临时居留通常最长可达 2 年（季节工等类别例外）；从境外申请护照一般需至少一年有效期，原籍国无犯罪证明通常不得超过 60 天。永久居留另有居留时间和行为条件。</p><p><a href="https://serviciomigraciones.cl/residenciatemporal/" target="_blank" rel="noopener">官方政策/申请入口</a></p></details></td></tr>
-<tr data-continent="south-america"><th scope="row">阿根廷 <small>南美洲</small></th><td>待核实：确认中阿青年流动类别及申请资格。</td><td><details><summary>工作签证：资格判断与申请材料（展开查看）</summary><p><b>适用类别与基本条件</b><br>阿根廷工作居留通常需由雇主或申请人按移民局规定办理临时居留类别，具体取决于雇佣合同、雇主登记及申请人身份。</p><p><b>材料清单（按个案删减）</b><br>通常需准备护照、入境/居留申请表、出生证明、原籍国及符合年限要求的居住国无犯罪证明、照片、住址证明、雇佣合同/雇主登记资料、学历/职业资质及西班牙语翻译/认证。</p><p><b>资金、年龄、照片与户口本注意事项</b><br>不要把旅游入境许可当作工作许可。雇主登记、合同形式、无犯罪证明有效期、海牙认证及翻译要求应按阿根廷移民局最新清单逐项确认。</p><p><a href="https://www.argentina.gob.ar/interior/migraciones" target="_blank" rel="noopener">官方政策/申请入口</a></p></details></td><td><details><summary>旅游签证：资格判断与申请材料（展开查看）</summary><p><b>适用类别与基本条件</b><br>中国护照赴阿根廷旅游的签证/免签或电子授权资格会受政策和旅行目的影响，出发前必须核对阿根廷外交部及使领馆当期公告。</p><p><b>材料清单（按个案删减）</b><br>建议准备护照、签证申请表（如需）、照片、往返机票/行程、住宿、旅行资金证明和银行流水、在职/在读证明、旅行保险及邀请函（如探亲访友）；如申请签证，材料需按领馆要求翻译。</p><p><b>资金、年龄、照片与户口本注意事项</b><br>旅游短期入境与临时/永久居留申请是不同制度。不要仅凭第三方平台声称免签；需核对中国普通护照适用条件、停留天数和入境口岸要求。</p><p><a href="https://cancilleria.gob.ar/" target="_blank" rel="noopener">官方政策/申请入口</a></p></details></td><td><details><summary>移民/长期居留：资格判断与申请材料（展开查看）</summary><p><b>适用类别与基本条件</b><br>阿根廷居留路径包括雇佣、家庭团聚、学习、投资/其他法定类别等；临时居留期限和转永久居留条件因类别而异。</p><p><b>材料清单（按个案删减）</b><br>一般材料方向：护照、出生证明、无犯罪证明、入境记录、住址证明、照片、类别对应的雇佣/家庭/学习/资金材料；境外文件通常需 Apostille/领事认证及西班牙语翻译。</p><p><b>资金、年龄、照片与户口本注意事项</b><br>阿根廷居留与入籍法律规则可能变化，尤其注意无犯罪证明覆盖国家/年限、文件认证、境内申请资格及居留连续性。应以移民局线上系统给出的个性化清单为准。</p><p><a href="https://www.argentina.gob.ar/interior/migraciones" target="_blank" rel="noopener">官方政策/申请入口</a></p></details></td></tr>
+  <h2>全球国家/地区资料库</h2>
+  <p>更多国家与地区的签证资料、工作许可、旅游入境及长期居留信息将持续补充完善。</p>
+  <div class="notice">
+    <b>阅读说明</b><br>
+    本资料库以旅游签证和工作签证为主要查询方向。WHV 是独立的青年工作旅行类别，不等于一般工作签证。所有签证条件须以目的地政府和移民主管部门的最新规定为准。
+  </div>
+  <p class="smallprint">请使用上方的三步选择器。以下国家资料作为页面数据源，不直接展示整张表格。</p>
+  <div class="table-wrap destination-table-wrap" hidden aria-hidden="true">
+    <table class="destination-table">
+      <thead>
+        <tr>
+          <th scope="col">国家/地区</th>
+          <th scope="col">打工度假 / WHV</th>
+          <th scope="col">工作签证</th>
+          <th scope="col">旅游签证</th>
+          <th scope="col">长期居留 / 移民</th>
+        </tr>
+      </thead>
+      <tbody id="destinationDirectory">
 <tr data-continent="asia"><th scope="row">中国香港 <small>亚洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
 <tr data-continent="asia"><th scope="row">中国澳门 <small>亚洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
-<tr data-continent="asia"><th scope="row">新加坡 <small>亚洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
-<tr data-continent="asia"><th scope="row">马来西亚 <small>亚洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
-<tr data-continent="asia"><th scope="row">泰国 <small>亚洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
-<tr data-continent="asia"><th scope="row">越南 <small>亚洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
-<tr data-continent="asia"><th scope="row">印度尼西亚 <small>亚洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
-<tr data-continent="asia"><th scope="row">菲律宾 <small>亚洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
-<tr data-continent="asia"><th scope="row">印度 <small>亚洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
-<tr data-continent="asia"><th scope="row">阿联酋 <small>亚洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
-<tr data-continent="asia"><th scope="row">土耳其 <small>亚洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
-<tr data-continent="europe"><th scope="row">西班牙 <small>欧洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
-<tr data-continent="europe"><th scope="row">意大利 <small>欧洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
-<tr data-continent="europe"><th scope="row">葡萄牙 <small>欧洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
-<tr data-continent="europe"><th scope="row">瑞士 <small>欧洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
-<tr data-continent="europe"><th scope="row">奥地利 <small>欧洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
-<tr data-continent="europe"><th scope="row">比利时 <small>欧洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
-<tr data-continent="europe"><th scope="row">瑞典 <small>欧洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
-<tr data-continent="europe"><th scope="row">挪威 <small>欧洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
-<tr data-continent="europe"><th scope="row">丹麦 <small>欧洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
-<tr data-continent="europe"><th scope="row">芬兰 <small>欧洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
-<tr data-continent="europe"><th scope="row">波兰 <small>欧洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
-<tr data-continent="europe"><th scope="row">捷克 <small>欧洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
-<tr data-continent="europe"><th scope="row">希腊 <small>欧洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
-<tr data-continent="europe"><th scope="row">瑞士 <small>欧洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
-<tr data-continent="europe"><th scope="row">冰岛 <small>欧洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
-<tr data-continent="north-america"><th scope="row">美国 <small>北美洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
-<tr data-continent="north-america"><th scope="row">墨西哥 <small>北美洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
-<tr data-continent="south-america"><th scope="row">巴西 <small>南美洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
+<tr data-continent="asia"><th scope="row">新加坡 <small>亚洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作准证类别包括 Employment Pass、S Pass、Work Permit 等；资格、薪资门槛、配额和行业限制依类别而定。</td><td>中国普通护照入境需按当前免签/签证安排核实；短期访问通常涉及入境卡、返程安排和停留条件。</td><td>可按工作准证、家属准证、学生准证或永久居民资格等路径评估；不同路径条件差异很大。</td></tr>
+<tr data-continent="asia"><th scope="row">日本 <small>亚洲</small></th><td>中国护照通常需提前申请短期停留签证；单次、多次及团体旅游等类别材料不同。</td><td>需符合对应在留资格，例如技术・人文知识・国际业务、技能、特定技能等，并按规定办理 COE 或签证。</td><td>按日本驻华使领馆/指定代办机构要求准备申请表、照片、行程、财力及其他材料。</td><td>长期居留可涉及工作、经营管理、留学、家族滞在及永住等制度；不能把短期旅游身份当作工作许可。</td></tr>
+<tr data-continent="asia"><th scope="row">韩国 <small>亚洲</small></th><td>中国护照需按访问目的、领区和个人条件核实签证类别；部分地区/情形可能适用免签或过境政策。</td><td>工作类别包括 E 系列、D-10 求职等；雇主、学历、职业及签证资格须符合对应要求。</td><td>短期旅游通常需按韩国签证申请中心或使领馆要求准备材料，具体取决于申请地和个人情况。</td><td>长期居留可涉及工作、留学、投资、家庭及积分制居留等路径。</td></tr>
+<tr data-continent="asia"><th scope="row">泰国 <small>亚洲</small></th><td>中国护照适用的免签安排及允许停留天数须以泰国官方最新公告为准；入境前核实电子入境卡等要求。</td><td>通常需要相应 Non-Immigrant 类别及工作许可；不得持旅游身份从事当地工作。</td><td>短期入境须核对免签条件、停留期限、返程/续程安排及可能的入境申报要求。</td><td>长期停留可评估工作、学习、家庭、退休或长期居留项目，条件及费用差异较大。</td></tr>
+<tr data-continent="asia"><th scope="row">马来西亚 <small>亚洲</small></th><td>中国护照的免签政策、停留期限及入境条件须以马来西亚移民局最新公告为准。</td><td>一般须由雇主申请适用的 Employment Pass 或其他工作准证，且受职位、薪资和行业要求限制。</td><td>旅游入境须核实免签期限、MDAC 等入境申报及返程安排。</td><td>可按就业、学习、家庭或符合条件的长期居留项目评估。</td></tr>
+<tr data-continent="asia"><th scope="row">印度尼西亚 <small>亚洲</small></th><td>中国护照可适用的落地签/e-VOA 或免签安排须按官方最新政策核实。</td><td>工作通常须有合适的工作签证/居留许可及工作许可安排；不得用旅游身份工作。</td><td>入境前核实签证类别、停留期限、返程机票、电子海关申报及当地规定。</td><td>长期居留可能涉及工作、投资、家庭或其他居留许可。</td></tr>
+<tr data-continent="asia"><th scope="row">越南 <small>亚洲</small></th><td>中国护照通常须按旅游目的申请 e-Visa 或其他适用类别；边境口岸和停留期限以签证文件为准。</td><td>工作许可通常涉及雇主担保、岗位条件、学历/经验、健康及无犯罪等材料；部分情形有豁免规则。</td><td>电子签证的入境口岸、有效期、单次/多次入境须与行程匹配。</td><td>可按工作、投资、家庭等路径申请相应居留身份。</td></tr>
+<tr data-continent="asia"><th scope="row">菲律宾 <small>亚洲</small></th><td>中国护照入境政策按短期访问类别及官方最新规定核实；部分情形需提前申请签证。</td><td>需评估 9(g) 等工作签证及 AEP 外籍就业许可要求，通常涉及雇主和岗位材料。</td><td>短期旅游须核实签证、停留期限、返程安排和入境要求。</td><td>长期居留可能涉及工作、投资、退休或家庭类身份。</td></tr>
+<tr data-continent="asia"><th scope="row">印度 <small>亚洲</small></th><td>中国护照通常需提前申请适用的旅游签证；电子签证资格须以官方国籍清单为准。</td><td>就业签证通常有最低薪资、专业技能和雇主文件要求，并受签证类别限制。</td><td>需按印度官方签证网站核实可申请类别、入境口岸和材料。</td><td>长期居留通常与工作、家庭或其他法定资格有关。</td></tr>
+<tr data-continent="asia"><th scope="row">斯里兰卡 <small>亚洲</small></th><td>ETA/电子签证政策可能调整；出发前核对官方系统对中国护照的要求。</td><td>当地就业通常须取得相应入境签证及居留/工作批准。</td><td>短期访问应核实 ETA、停留期限及入境材料。</td><td>长期居留按工作、投资、学习或家庭等许可类别办理。</td></tr>
+<tr data-continent="asia"><th scope="row">尼泊尔 <small>亚洲</small></th><td>中国护照的免签、落地签或其他优惠政策以尼泊尔官方公告为准。</td><td>在尼泊尔就业须依法取得工作许可和适用签证。</td><td>旅游入境需核实落地签政策、停留期限及登山/保护区许可。</td><td>长期居留须符合当地法律规定的签证和许可条件。</td></tr>
+<tr data-continent="asia"><th scope="row">阿联酋 <small>亚洲</small></th><td>中国护照的免签/落地入境安排及停留期限须以阿联酋官方最新政策为准。</td><td>通常由雇主办理工作许可和居留手续；自由区、普通企业和家政岗位规则不同。</td><td>短期入境核实免签条件、护照有效期、返程安排及当地规定。</td><td>长期居留可涉及工作、投资、房产、家庭或符合资格的长期居留签证。</td></tr>
+<tr data-continent="asia"><th scope="row">土耳其 <small>亚洲/欧洲</small></th><td>中国普通护照的免签/签证政策应以土耳其外交部最新国籍清单为准。</td><td>通常须由雇主配合申请工作许可；工作许可获批后还涉及居留安排。</td><td>按访问目的核实免签、电子签证或领馆签证资格。</td><td>可按工作、投资、家庭或其他居留类别评估。</td></tr>
+<tr data-continent="europe"><th scope="row">英国 <small>欧洲</small></th><td>中国护照通常需提前申请 Standard Visitor visa；停留目的和活动须符合访客规则。</td><td>需取得符合条件的雇主担保及 Skilled Worker 等相应签证；职位、薪资、英语和担保资格均有要求。</td><td>旅游访问须准备真实行程、资金、住宿及离境安排；不能以访客身份工作。</td><td>可按工作、学习、家庭等类别申请；永居取决于具体签证路线和连续居留要求。</td></tr>
+<tr data-continent="europe"><th scope="row">法国 <small>欧洲</small></th><td>申根短期签证通常适用 90/180 天规则；按主要目的地国家申请。</td><td>工作许可和长期签证通常需雇主先行办理相关手续；不同岗位类别条件不同。</td><td>申请申根签证需按领区准备行程、保险、资金、住宿及其他证明。</td><td>长期居留可涉及工作、学习、家庭、人才护照等路径。</td></tr>
+<tr data-continent="europe"><th scope="row">德国 <small>欧洲</small></th><td>中国护照通常需申根短期签证，停留受 90/180 天规则约束。</td><td>可评估 EU Blue Card、技术人员工作签证、机会卡等；学历/资历认可、薪资和职业条件各不相同。</td><td>按德国驻华使领馆和签证中心要求准备申根材料。</td><td>长期居留与就业、学习、家庭等相关；永居条件依身份类别而定。</td></tr>
+<tr data-continent="europe"><th scope="row">意大利 <small>欧洲</small></th><td>中国护照通常需申根短期签证，按主要停留国申请。</td><td>部分工作类别受年度配额和雇主预先申请流程约束；高技能岗位另有规则。</td><td>旅游申请须准备旅行医疗保险、资金、住宿、行程及返程证明。</td><td>长期居留按工作、学习、家庭或投资等合法路径办理。</td></tr>
+<tr data-continent="europe"><th scope="row">西班牙 <small>欧洲</small></th><td>中国护照通常需申根短期签证；按主要目的地国申请。</td><td>一般工作许可涉及雇主申请及劳动力市场/职位条件；高技能类别有不同规定。</td><td>短期访问须符合申根 90/180 天规则及签证条件。</td><td>可按工作、学习、家庭、创业或数字游民等相应类别评估，不能把旅游身份当作工作许可。</td></tr>
+<tr data-continent="europe"><th scope="row">葡萄牙 <small>欧洲</small></th><td>中国护照通常需申根短期签证，受 90/180 天规则约束。</td><td>需按工作签证/居留类别办理；雇主、合同、收入及资格要求因类别而异。</td><td>按葡萄牙领馆及签证中心的申请清单准备材料。</td><td>可评估工作、学习、家庭、创业或远程工作相关类别，具体政策须核实。</td></tr>
+<tr data-continent="europe"><th scope="row">荷兰 <small>欧洲</small></th><td>中国护照通常需申根短期签证。</td><td>高技能移民通常要求认可担保人及达到对应薪资标准；其他工作类别规则不同。</td><td>按申根签证要求准备旅行目的、资金、保险和行程材料。</td><td>长期居留可按工作、学习、家庭等路线办理。</td></tr>
+<tr data-continent="europe"><th scope="row">瑞士 <small>欧洲</small></th><td>中国护照通常需申根短期签证；瑞士虽非欧盟成员，但属于申根区。</td><td>非 EU/EFTA 公民工作许可限制较严，通常优先考虑高技能人才并受配额约束。</td><td>申根短期签证按主要目的地和停留规则办理。</td><td>长期居留依工作、家庭等类别和州级规则而定。</td></tr>
+<tr data-continent="europe"><th scope="row">爱尔兰 <small>欧洲</small></th><td>中国护照通常需提前申请爱尔兰短期访问签证；爱尔兰不属于申根区。</td><td>主要涉及 Critical Skills Employment Permit、General Employment Permit 等；职位、薪资及雇主条件不同。</td><td>需按爱尔兰签证系统申请，不可将申根签证等同爱尔兰入境许可。</td><td>长期居留按工作许可、学习、家庭等类别评估。</td></tr>
+<tr data-continent="europe"><th scope="row">奥地利 <small>欧洲</small></th><td>中国护照通常需申根短期签证。</td><td>可评估 Red-White-Red Card、EU Blue Card 等；职业、积分、薪资和雇主要求因类别而异。</td><td>按申根签证规定准备行程、住宿、资金、保险等。</td><td>长期居留依工作、学习、家庭和连续居留条件办理。</td></tr>
+<tr data-continent="europe"><th scope="row">比利时 <small>欧洲</small></th><td>中国护照通常需申根短期签证。</td><td>就业通常需雇主申请 Single Permit 等工作与居留许可，地区规则可能不同。</td><td>申根短期签证须符合 90/180 天规则。</td><td>长期居留按工作、学习、家庭等类别申请。</td></tr>
+<tr data-continent="europe"><th scope="row">希腊 <small>欧洲</small></th><td>中国护照通常需申根短期签证。</td><td>工作需相应签证和居留/工作许可；雇主与岗位条件须核实。</td><td>旅游访问按申根规则及希腊领馆要求准备材料。</td><td>可按工作、学习、家庭、投资等合法类别评估。</td></tr>
+<tr data-continent="europe"><th scope="row">波兰 <small>欧洲</small></th><td>中国护照通常需申根短期签证。</td><td>一般须有雇主及工作许可/声明等合规文件；岗位与雇佣主体须核实。</td><td>按申根签证材料清单申请。</td><td>长期居留可按工作、学习、家庭等类别申请。</td></tr>
+<tr data-continent="europe"><th scope="row">捷克 <small>欧洲</small></th><td>中国护照通常需申根短期签证。</td><td>可评估 Employee Card、Blue Card 等，须符合职位、雇主和资历要求。</td><td>按申根规则及捷克领馆材料要求办理。</td><td>长期居留与工作、学习、家庭等身份相关。</td></tr>
+<tr data-continent="europe"><th scope="row">丹麦 <small>欧洲</small></th><td>中国护照通常需申根短期签证。</td><td>可评估 Pay Limit Scheme、Positive List 等工作类别；薪资和职业清单会调整。</td><td>按申根短期签证规定准备材料。</td><td>长期居留须满足具体居留类别和连续居留条件。</td></tr>
+<tr data-continent="europe"><th scope="row">瑞典 <small>欧洲</small></th><td>中国护照通常需申根短期签证。</td><td>通常需有符合条件的工作合同，并满足薪资、保险及雇主要求。</td><td>按申根签证流程及瑞典领馆要求申请。</td><td>长期居留按工作、学习、家庭等路线评估。</td></tr>
+<tr data-continent="europe"><th scope="row">芬兰 <small>欧洲</small></th><td>中国护照通常需申根短期签证。</td><td>可按受雇人员居留许可、专家许可等类别申请；薪资和岗位要求不同。</td><td>按申根规则准备行程、资金、保险及住宿证明。</td><td>长期居留取决于工作、学习、家庭及连续居留要求。</td></tr>
+<tr data-continent="europe"><th scope="row">挪威 <small>欧洲</small></th><td>中国护照通常需申根短期签证；挪威属于申根区但不是欧盟成员。</td><td>通常须符合 Skilled Worker 等类别的职业培训、学历和工作条件。</td><td>按申根短期签证要求办理。</td><td>长期居留依工作、家庭及连续居留规定评估。</td></tr>
+<tr data-continent="europe"><th scope="row">冰岛 <small>欧洲</small></th><td>中国护照通常需申根短期签证。</td><td>需有合规工作基础并申请相应居留许可；季节性岗位亦须核实许可条件。</td><td>按申根规则及冰岛官方要求申请。</td><td>长期居留取决于居留类别及合法居留时间。</td></tr>
+<tr data-continent="europe"><th scope="row">卢森堡 <small>欧洲</small></th><td>中国护照通常需申根短期签证。</td><td>通常需雇主提供合同并按规定申请工作及居留许可。</td><td>按申根签证流程准备材料。</td><td>长期居留按工作、家庭、学习等合法类别评估。</td></tr>
+<tr data-continent="north-america"><th scope="row">美国 <small>北美洲</small></th><td>中国护照通常需 B1/B2 等适用签证；获签不保证入境，入境停留期限由 CBP 决定。</td><td>工作类别包括 H-1B、L-1、O-1 等，通常需要雇主或符合条件的申请人提交申请；不得持旅游签工作。</td><td>通常需填写 DS-160、缴费并按要求面谈；签证有效期不等于获准停留时间。</td><td>长期身份可涉及雇主移民、家庭移民、投资等类别，排期和资格差异较大。</td></tr>
+<tr data-continent="north-america"><th scope="row">加拿大 <small>北美洲</small></th><td>中国护照通常需访客签证；部分特殊情况适用不同规则，须核实。</td><td>多数情形需要工作许可；可分雇主指定/开放式工作许可，部分岗位涉及 LMIA。</td><td>访客签证申请须说明旅行目的、资金、回国约束及其他要求。</td><td>可按 Express Entry、省提名、家庭团聚等项目评估，分数和项目门槛会变化。</td></tr>
+<tr data-continent="north-america"><th scope="row">墨西哥 <small>北美洲</small></th><td>中国护照通常需墨西哥签证；持特定国家有效签证/居留者可能适用豁免，须核实。</td><td>一般由墨西哥雇主申请工作许可相关批准，再办理签证和临时居留手续。</td><td>核实领馆辖区、签证豁免条件、停留期限及入境要求。</td><td>可按工作、家庭、经济偿付能力或其他合法居留类别评估。</td></tr>
+<tr data-continent="south-america"><th scope="row">巴西 <small>南美洲</small></th><td>中国护照通常需按访问目的核实签证要求及电子签证安排。</td><td>工作居留通常涉及雇主或机构申请相应授权，按岗位类别准备材料。</td><td>核实签证类别、有效期、入境次数和允许停留时间。</td><td>长期居留可按工作、家庭、投资或其他法定路径办理。</td></tr>
+<tr data-continent="south-america"><th scope="row">阿根廷 <small>南美洲</small></th><td>中国护照入境签证及持第三国签证豁免条件须以阿根廷官方最新规定为准。</td><td>工作需有适用的工作/居留身份和雇主合规手续。</td><td>短期访问需核实签证豁免、停留期限及入境材料。</td><td>长期居留可按工作、家庭、学习或其他法定类别评估。</td></tr>
 <tr data-continent="south-america"><th scope="row">秘鲁 <small>南美洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
 <tr data-continent="south-america"><th scope="row">哥伦比亚 <small>南美洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
 <tr data-continent="south-america"><th scope="row">乌拉圭 <small>南美洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
@@ -762,276 +522,691 @@ WHV 是青年工作与旅行类签证的常见统称，各国官方名称、适�
 </table>
 </div>
 
-<div class="card">
-<h3>各国材料总清单：按签证类型逐项核对</h3>
-<p>以下是准备档案时建议先整理的材料库，不代表每个国家、每种签证都要求全部提交。最终以对应国家的使领馆/移民局申请表生成的个性化清单为准。</p>
-<div class="two">
-<div><h4>身份与个人文件</h4><ul><li>护照原件及信息页复印件；检查有效期、空白页和旧护照。</li><li>签证申请表、预约/缴费回执、近期证件照。照片尺寸、背景、像素、拍摄时间按领馆规格，不能统一用一张规格。</li><li>身份证、户口本（按要求提供首页、本人页及相关家庭成员页）、居住证/暂住证；不在户籍地申请时尤其要核对领区要求。</li><li>出生证明、结婚证、离婚/监护文件；涉及亲属关系时准备公证、认证或 Apostille。</li><li>所有非目的国语言文件的翻译件；部分国家要求认证翻译或原件+翻译件。</li></ul></div>
-<div><h4>资金与银行流水</h4><ul><li>本人名下银行账户近 3–6 个月流水作为常见准备范围；实际期间由国家、签证类别和领区决定。</li><li>流水应显示姓名、账号/银行信息、交易明细、余额；必要时另开银行存款证明/余额证明。</li><li>工资卡流水尽量体现稳定收入；大额临时转入、借款、理财赎回等应准备来源说明和佐证。</li><li>资助人出资时准备资助信、资助人身份证明、银行流水/收入证明及亲属关系证明。</li><li>工作/长期居留类不一定要求固定存款额；旅游签证也不能简单用“余额越多越好”替代真实收入和行程逻辑。</li></ul></div>
-<div><h4>工作签证额外材料</h4><ul><li>正式工作 offer/劳动合同、岗位职责、工资、工作地点、合同期限。</li><li>雇主邀请函、担保资格、公司注册/营业执照、税务或经营材料；需雇主先申请许可的，提供批准编号/批文。</li><li>学历证书、成绩单、职业资格、简历、推荐信、工作证明、社保/纳税记录。</li><li>可能要求职业资格认证、学历认证、语言成绩、体检和无犯罪证明。</li></ul></div>
-<div><h4>旅游签证额外材料</h4><ul><li>往返或续程交通安排、每日行程、酒店/住宿证明、访问目的说明。</li><li>在职证明（职位、入职时间、薪资、准假日期、雇主联系方式）/在读证明/退休证明。</li><li>旅行医疗保险（申根签证按申根规则要求）；探亲访友准备邀请函、邀请人身份/居留证明和住宿承担说明。</li><li>过往护照、签证、出入境章；证明遵守过往签证和按期离境的记录。</li></ul></div>
-<div><h4>移民/长期居留额外材料</h4><ul><li>语言考试、学历认证、职业评估、工作经验证明及雇主推荐信。</li><li>无犯罪证明（注意覆盖国家、有效期、翻译及认证要求）。</li><li>体检、医疗保险、税务/社保/养老金缴费记录。</li><li>家庭成员的出生、婚姻、监护关系文件；资金证明或投资来源证明（按路径）。</li></ul></div>
-<div><h4>年龄、照片、户口本：不要混用标准</h4><ul><li>年龄门槛主要出现在青年流动、特定技术移民打分或部分项目；普通工作/旅游签证并无全球统一年龄上限。</li><li>照片可能要求白底、彩色、正面、近期、生物识别规格，但具体尺寸/数量必须看国家官方清单。</li><li>户口本不是全球通用必交材料：日本部分工作签证对中国申请人明确要求户口簿复印件；申根中国申请清单也可能要求户口本；其他国家按辖区核对。</li></ul></div>
-</div>
-<div class="notice danger"><b>资金数字特别提醒：</b>不要用中介所谓“统一存款 5 万/10 万”作为所有国家的标准。日本、申根、加拿大等会按停留天数、收入、家庭情况、资助安排或申请类别判断；加拿大访客签证官方建议提交至少 6 个月账户记录，Express Entry 安家资金另有银行证明规则。没有官方固定数值的类别，本页不虚构金额。</div>
-</div>
 <p class="smallprint">提示：本表是国家/地区信息索引，不是签证资格结论。各国政策、配额和申请窗口可能变化；“待核实”内容在完成官方来源核验前，不应作为递交申请的依据。</p>
 </section>
 
+<div class="notice visa-material-reminder">📌 签证材料建议：请确保银行流水健康、护照有效期大于6个月。具体细则请以该国大使馆官网为准。</div>
+<div class="budget-next-step"><a href="#calculator" onclick="const d=document.querySelector('.whv-reference'); if(d) d.open=true;">🧮 下一步：先查看行程 / 工作 / 长期停留预算计算器</a></div>
+
+<section class="survival-box" id="travel-survival-box">
+  <style>
+    .survival-box {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 18px 14px;
+      box-sizing: border-box;
+    }
+    .survival-box * { box-sizing: border-box; }
+    .survival-header { text-align: center; margin-bottom: 22px; }
+    .survival-header h2 {
+      border-left: 0;
+      padding-left: 0;
+      margin-top: 0;
+      font-size: clamp(23px, 5vw, 30px);
+      line-height: 1.35;
+      margin: 0 0 9px;
+      font-weight: 850;
+      letter-spacing: -.5px;
+    }
+    .survival-header .survival-bridge {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+      margin: 0 0 16px;
+    }
+    .survival-header p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      margin: 0;
+    }
+    .survival-grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
+    .survival-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 17px 17px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .survival-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 28px rgba(0,0,0,.075);
+    }
+    .survival-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--card-color, var(--main));
+    }
+    .survival-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 7px;
+    }
+    .survival-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0;
+      line-height: 1.4;
+    }
+    .survival-tag {
+      flex-shrink: 0;
+      padding: 5px 10px;
+      border-radius: 30px;
+      background: color-mix(in srgb, var(--tag-bg, var(--soft)) 72%, var(--card));
+      color: var(--tag-color, #e65d37);
+      font-size: 11px;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+    .survival-desc {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0 0 14px;
+      line-height: 1.6;
+    }
+    .survival-main-btn {
+      display: flex;
+      width: 100%;
+      min-height: 54px;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: var(--btn-bg, linear-gradient(110deg,#ff7957,#ff9b54));
+      color: #fff !important;
+      text-decoration: none !important;
+      font-size: 15px;
+      font-weight: 850;
+      line-height: 1.45;
+      box-shadow: 0 5px 13px rgba(0,0,0,.12);
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+      animation: survivalPulse 3s ease-in-out infinite;
+    }
+    .survival-main-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 19px rgba(0,0,0,.16);
+    }
+    .survival-main-btn:active { transform: scale(.98); }
+    @keyframes survivalPulse {
+      0%, 100% { box-shadow: 0 5px 13px rgba(0,0,0,.10); }
+      50% { box-shadow: 0 7px 19px rgba(0,0,0,.17); }
+    }
+    .survival-alt {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 15px;
+      margin-top: 13px;
+      padding-top: 11px;
+      border-top: 1px dashed var(--line);
+    }
+    .survival-alt a {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .survival-alt a:hover { color: #e66b4c; }
+    .survival-footnote {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+      text-align: center;
+      margin: 18px 4px 0;
+    }
+    @media (min-width: 650px) {
+      .survival-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .survival-card { padding: 22px 19px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .survival-main-btn { animation: none; }
+      .survival-card, .survival-main-btn { transition: none; }
+    }
+  </style>
+
+  <header class="survival-header">
+    <p class="survival-bridge">行程规划好了？接下来把机票、住宿、网络和落地交通安排妥当，让出发前的准备一步到位 👇</p>
+    <h2>🌍 出国必备：旅行者生存百宝箱</h2>
+    <p>机票、住宿、流量、接送机到当地玩乐，一站式搞定出国大小事。</p>
+  </header>
+
+  <div class="survival-grid">
+
+    <!-- 1 机票 -->
+    <article class="survival-card" style="--card-color:#ff7957;--tag-bg:#fff0e9;--tag-color:#e65d37;">
+      <div class="survival-top">
+        <h3 class="survival-title">✈️ 机票：搞定说走就走的底气</h3>
+        <span class="survival-tag">🔥 省钱必看</span>
+      </div>
+      <p class="survival-desc">别急着下单，先比比价，争取把路费省下来。</p>
+      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#ff704d,#ffad50)"
+         href="https://aviasales.tpx.lt/PhHugGnq" target="_blank" rel="noopener noreferrer">
+        ✈️ 挖一挖全网最低价机票
+      </a>
+      <div class="survival-alt">
+        <a href="https://intui.tpx.lt/59UVtl4X" target="_blank" rel="noopener noreferrer">查查特价包机/小众航线</a>
+      </div>
+    </article>
+
+    <!-- 2 住宿 -->
+    <article class="survival-card" style="--card-color:#e8a34d;--tag-bg:#fff5df;--tag-color:#a66b1d;">
+      <div class="survival-top">
+        <h3 class="survival-title">🏨 住宿：今晚睡个好觉</h3>
+        <span class="survival-tag">🛏️ 盲盒避坑</span>
+      </div>
+      <p class="survival-desc">高性价比酒店和民宿，提前预订更从容。</p>
+      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#e6a044,#f2bd62)"
+         href="https://klook.tpx.lt/5uLJYDBG" target="_blank" rel="noopener noreferrer">
+        🏨 帮我找个性价比最高的窝
+      </a>
+      <div class="survival-alt">
+        <a href="https://economybookings.tpx.lt/JgHvejh9" target="_blank" rel="noopener noreferrer">打工人经济型住宿</a>
+      </div>
+    </article>
+
+    <!-- 3 流量卡 -->
+    <article class="survival-card" style="--card-color:#42b9a1;--tag-bg:#e6faf5;--tag-color:#168b75;">
+      <div class="survival-top">
+        <h3 class="survival-title">📱 流量卡：落地不失联</h3>
+        <span class="survival-tag">🎁 新人羊毛</span>
+      </div>
+      <p class="survival-desc">落地就能联网，报平安、查地图、发朋友圈。</p>
+      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#26ad96,#50c9b0)"
+         href="https://yesim.tpx.lt/EUoODoz5" target="_blank" rel="noopener noreferrer">
+        📱 领 20% 羊毛券，买全球 eSIM
+      </a>
+      <div class="survival-alt">
+        <a href="https://airalo.tpx.lt/YoRs3j51" target="_blank" rel="noopener noreferrer">Airalo 全球大牌卡</a>
+        <a href="https://saily.tpx.lt/B0TiVyPY" target="_blank" rel="noopener noreferrer">Saily 轻量流量卡</a>
+        <a href="https://drimsim.tpx.lt/C5i53OEB" target="_blank" rel="noopener noreferrer">Drimsim 实体卡</a>
+        <a href="https://gigsky.tpx.lt/daCTUBX6" target="_blank" rel="noopener noreferrer">⏳ GigSky 限时优惠</a>
+      </div>
+    </article>
+
+    <!-- 4 接送机 -->
+    <article class="survival-card" style="--card-color:#5b9ce8;--tag-bg:#eaf3ff;--tag-color:#3475c4;">
+      <div class="survival-top">
+        <h3 class="survival-title">🚕 接送机：拒绝落地抓瞎被宰</h3>
+        <span class="survival-tag">🧳 落地不慌</span>
+      </div>
+      <p class="survival-desc">提前安排机场接送，拖着行李也能轻松抵达。</p>
+      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#438de0,#68b6f2)"
+         href="https://kiwitaxi.tpx.lt/jbmsGg3y" target="_blank" rel="noopener noreferrer">
+        🚕 预订靠谱老司机接机
+      </a>
+      <div class="survival-alt">
+        <a href="https://tpx.lt/7fTqcC5G" target="_blank" rel="noopener noreferrer">Welcome Pickups 保姆级接机</a>
+        <a href="https://gettransfer.tpx.lt/89I4SKIg" target="_blank" rel="noopener noreferrer">城际拼车/包车</a>
+      </div>
+    </article>
+
+    <!-- 5 租车 -->
+    <article class="survival-card" style="--card-color:#8c79d9;--tag-bg:#f0edff;--tag-color:#6d58bd;">
+      <div class="survival-top">
+        <h3 class="survival-title">🚗 租车：把方向盘握在自己手里</h3>
+        <span class="survival-tag">😎 老司机带路</span>
+      </div>
+      <p class="survival-desc">深度游、自驾旅行或工作旅行，出行更自由。</p>
+      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#806bd0,#a08be9)"
+         href="https://localrent.tpx.lt/Jacgn7Op" target="_blank" rel="noopener noreferrer">
+        🚗 找一台便宜好开的自驾神车
+      </a>
+      <div class="survival-alt">
+        <a href="https://qeeq.tpx.lt/D79wSWDL" target="_blank" rel="noopener noreferrer">QEEQ 中文友好租车</a>
+        <a href="https://getrentacar.tpx.lt/dJlmL4Np" target="_blank" rel="noopener noreferrer">GetRentacar</a>
+        <a href="https://bikesbooking.tpx.lt/gWbufroF" target="_blank" rel="noopener noreferrer">摩托车/小电驴租赁</a>
+      </div>
+    </article>
+
+    <!-- 6 玩乐门票 -->
+    <article class="survival-card" style="--card-color:#e56b9d;--tag-bg:#fff0f6;--tag-color:#c34d7e;">
+      <div class="survival-top">
+        <h3 class="survival-title">🎫 玩乐门票：别把时间浪费在排队上</h3>
+        <span class="survival-tag">🎢 沉浸式体验</span>
+      </div>
+      <p class="survival-desc">景点门票、一日游和当地体验，提前安排更省心。</p>
+      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#df6092,#f18bb2)"
+         href="https://klook.tpx.lt/sIs76y7S" target="_blank" rel="noopener noreferrer">
+        🎫 提前买票，免排队直接进
+      </a>
+      <div class="survival-alt">
+        <a href="https://kkday.tpx.lt/35PZSgNM" target="_blank" rel="noopener noreferrer">KKday 亚太神仙玩法</a>
+        <a href="https://tiqets.tpx.lt/FA5vBkV3" target="_blank" rel="noopener noreferrer">Tiqets 欧洲博物馆通票</a>
+        <a href="https://gocity.tpx.lt/mOCt2yks" target="_blank" rel="noopener noreferrer">Go City 城市通票</a>
+        <a href="https://wegotrip.tpx.lt/6MVbNwEp" target="_blank" rel="noopener noreferrer">WeGoTrip 边走边听导览</a>
+      </div>
+    </article>
+
+    <!-- 7 行李寄存 -->
+    <article class="survival-card" style="--card-color:#35aaa9;--tag-bg:#e7f8f7;--tag-color:#168180;">
+      <div class="survival-top">
+        <h3 class="survival-title">🧳 行李寄存：退房后还能撒欢玩</h3>
+        <span class="survival-tag">🛅 隐藏痛点</span>
+      </div>
+      <p class="survival-desc">不用拖着行李逛街，轻装上阵多玩几个地方。</p>
+      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#299e9e,#50c4bc)"
+         href="https://radicalstorage.tpx.lt/qLfJU5u2" target="_blank" rel="noopener noreferrer">
+        🧳 一键找附近的行李寄存点
+      </a>
+    </article>
+
+    <!-- 8 延误索赔 -->
+    <article class="survival-card" style="--card-color:#d6a13b;--tag-bg:#fff6df;--tag-color:#a87916;">
+      <div class="survival-top">
+        <h3 class="survival-title">⚖️ 延误索赔：别忘了维护自己的权益</h3>
+        <span class="survival-tag">🎁 意外之财</span>
+      </div>
+      <p class="survival-desc">航班延误或取消？先查询适用规则和索赔资格。</p>
+      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#d39a2e,#edbd54)"
+         href="https://airhelp.tpx.lt/W0UFx5hW" target="_blank" rel="noopener noreferrer">
+        ⚖️ 航班延误？查查你能拿多少赔偿
+      </a>
+      <div class="survival-alt">
+        <a href="https://compensair.tpx.lt/aZPph6hb" target="_blank" rel="noopener noreferrer">Compensair 索赔专家</a>
+      </div>
+    </article>
+
+  </div>
+
+  <p class="survival-footnote">
+    温馨提示：部分链接可能包含推广或联盟追踪参数。实际价格、优惠资格、服务范围及退款条件，以各平台页面显示为准。
+  </p>
+</section>
 <footer class="footer">
-<p>本网页为信息整理与出行规划工具，不构成法律/签证建议，不代办、不保证结果。签证政策、申请条件、费用、停留要求、交通班次及票价可能变化，请以相关国家移民主管机关、使领馆、交通运营商及个人签证文件为准。网页中的预算、租金和工资示例仅供规划参考，不构成收入或服务保证。</p>
-<p>本地交互：签证分类、资格自测、材料清单、预算计算器及旅游行程规划。勾选数据仅保存在当前浏览器，不会上传服务器。</p>
-<p>最后整理：2026-12-10</p>
+  <p>🌍 旅行任意门｜全球签证与一站式落地规划</p>
+  <p>本网页为独立开发项目，提供公开信息整理、旅行规划和预算估算工具。签证与工作许可信息仅供参考，最终以各国政府及移民主管部门的最新规定为准。</p>
+  <p>部分第三方服务链接可能为推广链接；用户通过链接购买服务，可能为本站带来佣金，不影响用户支付价格（具体以平台规则为准）。</p>
+  <p>© 2026 旅行任意门 · 独立开发与维护</p>
 </footer>
+
 </main>
-<script>
-'use strict';
-const $ = id => document.getElementById(id);
-const quizData = {
-  au: [
-    '我持有有效的中国护照，且年龄在 18–30 岁（含）',
-    '我符合中国申请人的学历/大学学习年限要求',
-    '我达到 Functional English 要求，且成绩符合认可考试及有效期规则',
-    '我有约 AUD 5,000 生活资金，另有离境机票或购票资金',
-    '我没有不符合规定的受抚养子女随行',
-    '我理解中国首签须先参加抽签，抽中后才能申请',
-    '我知道首签申请须在澳洲境外递交',
-    '我此前没有以 417/462 签证入境澳洲，或已核对自己适用的后续签证类别'
-  ],
-  nz: [
-    '我是中国公民，年龄在 18–30 岁',
-    '我通常居住在中国，且申请时人在中国',
-    '我从未获批过新西兰打工度假签证（即使未使用也算）',
-    '我有至少 3 年全日制高中学历，并能取得 CSSD 验证报告',
-    '我能提供 INZ 接受的英语考试成绩，且成绩在有效期内',
-    '我有至少 NZD 4,200 生活资金，另有离境机票或购票资金',
-    '我能购买覆盖整个停留期的完整医疗保险',
-    '我理解签证最多停留 12 个月、同一雇主最多工作 6 个月、学习最多 6 个月'
-  ]
-};
-function renderQuiz(){
-  const country = $('country').value;
-  $('quiz').replaceChildren(...quizData[country].map((item,i)=>{
-    const label=document.createElement('label');
-    const input=document.createElement('input');input.type='checkbox';input.id=`q-${country}-${i}`;
-    label.append(input,document.createTextNode(item));return label;
-  }));
-  $('quizResult').textContent='';
-}
-$('country').addEventListener('change',renderQuiz);
-$('checkEligibility').addEventListener('click',()=>{
-  const country=$('country').value,age=Number($('age').value);
-  const missing=[...$('quiz').querySelectorAll('input')].filter(x=>!x.checked).length;
-  if(!$('age').value || !Number.isFinite(age)){ $('quizResult').textContent='请先填写年龄。';return; }
-  const ageOK=country==='au'?(age>=18&&age<=30):(age>=18&&age<=30);
-  if(!ageOK){$('quizResult').textContent='年龄不符合页面列出的 18–30 岁范围。请注意以申请时官方年龄定义为准。';return;}
-  $('quizResult').textContent=missing===0?'你已勾选所有自查项目。这里只代表准备情况较完整，不代表符合全部法律条件或一定获批。':'还有 '+missing+' 项未确认。建议先核实这些项目，再决定是否申请。';
-});
-renderQuiz();
 
-const checklistGroups={
- commonList:[
-  ['passport','护照及有效期检查'],['identity','身份证/户口本等身份材料（按申请类别要求）'],['translations','需要的英文翻译件'],['bank','银行流水/存款证明'],['departure','离境机票或购票资金证明'],['health','按要求准备体检/胸片'],['police','按要求准备无犯罪证明'],['insurance','保险报价、保单和保障范围核对']
- ],
- auList:[
-  ['au-education','中国申请人学历证明/大学学习证明'],['au-english','Functional English 认可考试成绩'],['au-ballot','ImmiAccount 与抽签登记资料'],['au-id','抽签所需有效身份证件'],['au-notice','中签通知信及 28 天截止日期记录']
- ],
- nzList:[
-  ['nz-inz','中国公民补充表 INZ 1027'],['nz-school','高中毕业证及 CSSD 学历验证报告'],['nz-english','INZ 接受的英语考试成绩（通常 2 年内）'],['nz-insurance','覆盖整个停留期的完整医疗保险'],['nz-location','通常居住在中国及申请时人在中国的证明']
- ]
-};
-function loadChecks(){
-  let saved={};try{saved=JSON.parse(localStorage.getItem('whv-checks')||'{}')||{};}catch(e){}
-  Object.entries(checklistGroups).forEach(([container,items])=>{
-    const root=$(container);root.replaceChildren(...items.map(([key,label])=>{
-      const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.dataset.key=key;i.checked=!!saved[key];
-      i.addEventListener('change',saveChecks);l.append(i,document.createTextNode(label));return l;
-    }));
+<script>
+/* WHV 资格自测：作为折叠专题保留，不干扰旅游/工作签证主流程 */
+(function(){
+  const country=document.getElementById('country');
+  const age=document.getElementById('age');
+  const quiz=document.getElementById('quiz');
+  const result=document.getElementById('quizResult');
+  const questions={
+    au:[
+      '我持有有效的中国护照。',
+      '我符合澳洲 462 首签年龄要求（18–30 岁）。',
+      '我已核对高等教育学历或至少 2 年本科大学学习要求。',
+      '我已核对 Functional English 要求。',
+      '我能够证明规定的生活资金，并有离境机票或购票资金。',
+      '我了解中国首签需要按年度抽签流程办理。',
+      '我了解签证获批后仍须遵守签证条件。'
+    ],
+    nz:[
+      '我持有有效的中国护照，并通常居住在中国。',
+      '我符合新西兰中国 WHV 年龄要求（18–30 岁）。',
+      '我已核对高中学历及至少 3 年全日制学习要求。',
+      '我已核对 CSSD 学历验证及英语考试要求。',
+      '我能够证明至少 NZD 4,200 生活资金。',
+      '我能够购买覆盖整个停留期的医疗保险。',
+      '我了解申请时须人在中国，并遵守入境时间要求。'
+    ]
+  };
+  function render(){
+    if(!quiz||!country)return;
+    quiz.innerHTML='';
+    (questions[country.value]||[]).forEach((q,i)=>{
+      const label=document.createElement('label');
+      const input=document.createElement('input');
+      input.type='checkbox';
+      input.value=String(i);
+      input.className='quiz-check';
+      label.append(input,document.createTextNode(q));
+      quiz.appendChild(label);
+    });
+    if(result)result.textContent='';
+  }
+  country?.addEventListener('change',render);
+  document.getElementById('checkEligibility')?.addEventListener('click',()=>{
+    const a=Number(age?.value);
+    const checked=quiz?.querySelectorAll('input:checked').length||0;
+    const total=quiz?.querySelectorAll('input').length||0;
+    if(!age?.value||!Number.isFinite(a)||a<18){
+      result.textContent='请先填写有效年龄。此自测只做初步筛查，最终资格以移民局审核为准。';
+      return;
+    }
+    if(a>30){
+      result.textContent='按本专题列出的年龄范围，你可能不符合该类别年龄条件。请核实申请日适用的官方政策，以及是否存在其他签证类别。';
+      return;
+    }
+    if(checked===total){
+      result.textContent='你已勾选全部初步准备项目。请逐项对照官方要求确认材料和资格；勾选结果不代表符合条件或保证获批。';
+    }else{
+      result.textContent='你还有 '+(total-checked)+' 项未确认。建议先补齐或核实这些条件，再考虑递交申请。';
+    }
   });
-  document.querySelectorAll('[data-key^="arr-"]').forEach(i=>{i.checked=!!saved[i.dataset.key];i.onchange=saveChecks;});
-}
-function saveChecks(){
-  const data={};document.querySelectorAll('input[type=checkbox][data-key]').forEach(i=>data[i.dataset.key]=i.checked);
-  document.querySelectorAll('#commonList input,#auList input,#nzList input').forEach(i=>data[i.dataset.key]=i.checked);
-  try{localStorage.setItem('whv-checks',JSON.stringify(data));}catch(e){}
-}
-$('clearChecks').addEventListener('click',()=>{
-  if(!confirm('确定清空所有材料和落地清单勾选状态吗？'))return;
-  try{localStorage.removeItem('whv-checks');}catch(e){}
-  loadChecks();
-});
-loadChecks();
+  render();
+})();
 
-const calcIds=['weeklyGross','taxRate','rent','foodCost','transportCost','otherCost','workWeeks','fx','savings','flight','startup'];
-function money(n){return Math.round(n).toLocaleString('zh-CN');}
-function calculateBudget(){
-  const n=id=>Math.max(0,Number($(id).value)||0);
-  const gross=n('weeklyGross'),taxRate=Math.min(60,n('taxRate'))/100;
-  const rent=n('rent'),food=n('foodCost'),transport=n('transportCost'),other=n('otherCost');
-  const weeks=Math.min(52,n('workWeeks')),fx=n('fx')||1;
-  const savings=n('savings'),flight=n('flight'),startup=n('startup');
-  const weeklyNet=gross*(1-taxRate),weeklySpend=rent+food+transport+other;
-  const annualNet=weeklyNet*weeks,annualLiving=weeklySpend*52;
-  const annualSurplus=annualNet-annualLiving;
-  const startupRMB=flight+startup;
-  const reserveRMB=weeklySpend*12*fx;
-  const remaining=savings-startupRMB;
-  const runway=weeklySpend>0?remaining/(weeklySpend*fx/7):Infinity;
-  const c=$('calcCountry').value;
-  $('budgetOutput').textContent=
-    `预算币种：${c}\n`+
-    `估算每周税后收入：${money(weeklyNet)} 当地币\n`+
-    `估算每周生活支出：${money(weeklySpend)} 当地币\n`+
-    `估算全年工作净收入：${money(annualNet)} 当地币\n`+
-    `估算全年生活支出：${money(annualLiving)} 当地币\n`+
-    `${annualSurplus>=0?'估算全年可结余':'估算全年可能缺口'}：${money(Math.abs(annualSurplus)*fx)} 人民币\n`+
-    `出发一次性费用：${money(startupRMB)} 人民币\n`+
-    `扣除出发费用后存款：${money(remaining)} 人民币\n`+
-    (remaining>=0?`按当前支出、不工作时约可支撑：${Number.isFinite(runway)?runway.toFixed(1)+' 天':'无法计算'}`:'目前存款不足以覆盖填写的一次性出发费用')+
-    `\n建议应急金（约 12 周生活费）：${money(reserveRMB)} 人民币`;
-}
-calcIds.forEach(id=>$(id).addEventListener('input',calculateBudget));
-$('calcCountry').addEventListener('change',()=>{
-  const rates={JPY:0.047,USD:7.1,EUR:7.7,GBP:9.0,CAD:5.2,AUD:4.7,NZD:4.1,CNY:1,OTHER:1};$('fx').value=rates[$('calcCountry').value]||1;
-  calculateBudget();
-});
-calculateBudget();
+/* WHV 材料清单：只保存在用户当前浏览器 */
+(function(){
+  const groups={
+    commonList:[
+      '有效护照及清晰扫描件',
+      '符合规格的证件照片',
+      '英文个人信息及旅行计划',
+      '资金证明和银行流水',
+      '离境机票或购买机票的资金证明',
+      '全程有效的医疗/旅行保险',
+      '学历、工作经历及相关证明',
+      '按要求准备体检、胸片或无犯罪证明'
+    ],
+    auList:[
+      '澳洲 462 首签抽签登记及相关通知',
+      '学历证明或符合要求的本科就读证明',
+      'Functional English 证明',
+      '满足资金要求的证明材料',
+      '抽中后按通知期限递交申请'
+    ],
+    nzList:[
+      'CSSD 学历验证报告',
+      '符合要求的英语考试成绩',
+      'NZD 4,200 生活资金证明',
+      '覆盖全程的医疗保险',
+      '符合要求的离境资金或机票证明',
+      '按要求提供胸片、体检或无犯罪材料'
+    ]
+  };
+  Object.entries(groups).forEach(([id,items])=>{
+    const root=document.getElementById(id);
+    if(!root)return;
+    items.forEach((item,i)=>{
+      const label=document.createElement('label');
+      const input=document.createElement('input');
+      const key='travel-gate-'+id+'-'+i;
+      input.type='checkbox';
+      input.dataset.key=key;
+      try{input.checked=localStorage.getItem(key)==='1';}catch(e){}
+      input.addEventListener('change',()=>{
+        try{localStorage.setItem(key,input.checked?'1':'0');}catch(e){}
+      });
+      label.append(input,document.createTextNode(item));
+      root.appendChild(label);
+    });
+  });
+  document.querySelectorAll('#arrivalList input[type="checkbox"]').forEach(input=>{
+    const key='travel-gate-'+input.dataset.key;
+    try{input.checked=localStorage.getItem(key)==='1';}catch(e){}
+    input.addEventListener('change',()=>{
+      try{localStorage.setItem(key,input.checked?'1':'0');}catch(e){}
+    });
+  });
+  document.getElementById('clearChecks')?.addEventListener('click',()=>{
+    document.querySelectorAll('#materials input[type="checkbox"],#arrivalList input[type="checkbox"]').forEach(input=>{
+      input.checked=false;
+      try{localStorage.removeItem('travel-gate-'+(input.dataset.key||''));}catch(e){}
+    });
+  });
+})();
 
-// 旅游模式导览：本地生成初步行程，并为交通方式提供独立地图查询入口。
-const tripPresets = [
- {city:'日本·东京',tags:['culture','food','shopping','photo'],desc:'城市文化、美食、购物与经典地标组合。',plan:['浅草寺 → 仲见世商店街 → 东京晴空塔 → 隅田川沿岸','上野公园/东京国立博物馆 → 秋叶原 → 阿美横丁','明治神宫 → 原宿/表参道 → 涩谷十字路口 → 新宿夜景','丰洲/台场海滨区域 → teamLab（需预约时先订票）','东京站/银座 → 皇居外苑 → 返程购物与整理'],stay:'可优先比较上野、浅草、东京站周边或新宿；按机场线路、预算和每日活动区域选址。'},
- {city:'日本·京都/大阪',tags:['culture','food','photo'],desc:'古都寺社、街区散步、美食与关西城市体验。',plan:['京都：清水寺 → 二年坂/三年坂 → 祇园花见小路','京都：伏见稻荷大社 → 锦市场 → 鸭川散步','大阪：大阪城公园 → 道顿堀 → 心斋桥','大阪：海游馆/天保山或环球影城（二选一，需提前预约）','大阪：黑门市场 → 梅田展望台 → 返程'],stay:'京都可比较京都站/四条乌丸；大阪可比较难波/梅田，按跨城安排决定住宿城市。'},
- {city:'韩国·首尔',tags:['culture','food','shopping','photo'],desc:'传统街区、咖啡馆、购物与城市夜生活。',plan:['景福宫 → 北村韩屋村 → 仁寺洞','广藏市场 → 东大门设计广场 → 清溪川','南山公园/首尔塔 → 明洞商圈','弘大街区 → 延南洞咖啡馆 → 汉江公园','自由购物与返程准备'],stay:'可比较明洞、弘大、钟路/乙支路；优先看机场铁路接驳和末班交通。'},
- {city:'泰国·曼谷',tags:['food','culture','shopping'],desc:'寺庙、市集、街头美食与购物中心。',plan:['大皇宫 → 卧佛寺 → 郑王庙（注意渡船安排）','暹罗商圈 → 四面佛 → CentralWorld','水门市场/唐人街 → 夜市（按当日开放情况选择）','恰图恰周末市场（仅周末）或曼谷艺术文化中心','自由活动与返程准备'],stay:'可比较 BTS/MRT 沿线的暹罗、阿索克、沙吞等区域，减少高温步行和打车成本。'},
- {city:'意大利·罗马',tags:['culture','food','photo'],desc:'古罗马遗址、广场、教堂与意式餐饮。',plan:['斗兽场 → 古罗马广场 → 帕拉蒂尼山（建议预约）','万神殿 → 纳沃纳广场 → 特雷维喷泉','梵蒂冈博物馆/圣彼得大教堂（按预约与开放安排）','西班牙台阶 → 波格赛美术馆/公园','鲜花广场 → 台伯河沿岸 → 返程准备'],stay:'可比较特米尼车站周边与历史中心外围；注意夜间步行路线和住宿评价。'},
- {city:'新西兰·皇后镇',tags:['nature','photo','family'],desc:'湖泊、山景、轻徒步与户外体验。',plan:['皇后镇花园 → 瓦卡蒂普湖湖畔 → Skyline 缆车（天气允许）','乘船游湖或选择格林诺奇方向观景行程','轻徒步/缆车山顶步道（按天气和体能选择）','预留一日参加米尔福德峡湾一日游（车程长，提前订）','镇中心休闲、湖边散步与返程准备'],stay:'可优先比较镇中心步行范围内住宿；旺季需提前核对房态和接驳。'},
- {city:'澳大利亚·悉尼',tags:['nature','food','photo','family'],desc:'海港地标、海滩、城市公园与海岸步道。',plan:['悉尼歌剧院 → 环形码头 → 皇家植物园','海港大桥周边 → 岩石区 → 达令港','邦迪海滩 → 邦迪至库吉海岸步道（按天气和体力）','塔龙加动物园或曼利海滩（二选一，预留交通时间）','维多利亚女王大厦/市中心购物 → 返程准备'],stay:'可比较市中心、环形码头外围、中央车站周边；按机场线和景点分布选区。'},
- {city:'法国·巴黎',tags:['culture','food','shopping','photo'],desc:'博物馆、历史建筑、街区漫步与法式餐饮。',plan:['埃菲尔铁塔周边 → 特罗卡德罗 → 塞纳河沿岸','卢浮宫（需预约） → 杜乐丽花园 → 协和广场','巴黎圣母院周边 → 圣礼拜堂（按开放安排） → 拉丁区','蒙马特高地 → 圣心堂 → 周边街区','凯旋门 → 香榭丽舍大街 → 返程准备'],stay:'优先比较地铁站步行范围内住宿；核对街区夜间环境、交通罢工信息与行李动线。'}
-];
-const tripInterestLabels={culture:'文化历史',food:'美食体验',nature:'自然风景',shopping:'购物',family:'亲子轻松',photo:'拍照打卡'};
-function mapUrl(origin,destination,mode){return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(origin)+'&destination='+encodeURIComponent(destination)+'&travelmode='+mode;}
-function searchMap(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);}
-function pickedInterests(){return [...document.querySelectorAll('input[name="tripInterest"]:checked')].map(x=>x.value);}
-function showIdeas(){
- const selected=pickedInterests();
- const ranked=tripPresets.map(x=>({...x,score:x.tags.filter(t=>selected.includes(t)).length})).sort((a,b)=>b.score-a.score).slice(0,4);
- const box=$('destinationIdeas');box.replaceChildren();
- ranked.forEach(x=>{const card=document.createElement('div');card.className='idea-card';const h=document.createElement('h4');h.textContent=x.city;const p=document.createElement('p');p.textContent=x.desc;const b=document.createElement('button');b.type='button';b.textContent='选这个目的地';b.addEventListener('click',()=>{$('tripDestination').value=x.city;buildTripPlan();});card.append(h,p,b);box.append(card);});
-}
-function escapeTripHtml(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
-function escapeTripAttr(value){return escapeTripHtml(value);}
-function landmarkEnglishQuery(name,city){
- const aliases=[
-  ['埃菲尔铁塔','Eiffel Tower'],['特罗卡德罗','Trocadero Paris'],['塞纳河','Seine River Paris'],['卢浮宫','Louvre Museum Paris'],['杜乐丽花园','Tuileries Garden Paris'],['协和广场','Place de la Concorde Paris'],['巴黎圣母院','Notre-Dame Cathedral Paris'],['圣礼拜堂','Sainte-Chapelle Paris'],['拉丁区','Latin Quarter Paris'],['蒙马特','Montmartre Paris'],['圣心堂','Sacré-Cœur Paris'],['凯旋门','Arc de Triomphe Paris'],['香榭丽舍','Champs-Élysées Paris'],
-  ['浅草寺','Sensoji Temple Tokyo'],['东京晴空塔','Tokyo Skytree'],['明治神宫','Meiji Shrine Tokyo'],['涩谷','Shibuya Crossing Tokyo'],['景福宫','Gyeongbokgung Palace Seoul'],['北村韩屋村','Bukchon Hanok Village Seoul'],['大皇宫','Grand Palace Bangkok'],['郑王庙','Wat Arun Bangkok'],['斗兽场','Colosseum Rome'],['万神殿','Pantheon Rome'],['梵蒂冈','Vatican Museums'],['悉尼歌剧院','Sydney Opera House'],['海港大桥','Sydney Harbour Bridge'],['邦迪海滩','Bondi Beach Sydney'],['皇后镇花园','Queenstown Gardens'],['瓦卡蒂普湖','Lake Wakatipu']
- ];
- const found=aliases.find(([cn])=>name.includes(cn));
- return (found?found[1]:name)+' '+city;
-}
-function makeLandmarkIllustration(landmark,city){
- const label=String(landmark||'旅行目的地').slice(0,18);
- const safe=label.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const low=(landmark+' '+city).toLowerCase();
- let shape='';
- if(/eiffel|埃菲尔|铁塔/.test(low)) shape='<path d="M175 132 L215 30 L255 132 M190 95 H240 M198 72 H232 M183 115 H247 M205 30 H225 M195 132 L190 145 H240 L235 132" stroke="#8b5a3c" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M205 30 L215 18 L225 30" fill="none" stroke="#8b5a3c" stroke-width="5"/>';
- else if(/louvre|卢浮宫/.test(low)) shape='<path d="M145 78 L215 42 L285 78 Z" fill="#c28b55"/><rect x="150" y="80" width="130" height="58" fill="#e4c69b"/><path d="M165 82 V136 M190 82 V136 M215 82 V136 M240 82 V136 M265 82 V136" stroke="#9d7048" stroke-width="6"/><path d="M198 138 L215 104 L232 138 Z" fill="#93b6bd"/>';
- else if(/tower|塔|东京塔/.test(low)) shape='<path d="M215 25 L177 140 H253 Z" fill="#e66e4b"/><path d="M198 80 H232 M190 108 H240 M207 47 H223" stroke="#fff0d7" stroke-width="6"/><rect x="208" y="15" width="14" height="12" fill="#e66e4b"/>';
- else if(/gate|门|bridge|桥/.test(low)) shape='<path d="M145 140 V85 Q215 5 285 85 V140 M165 140 V88 Q215 35 265 88 V140" fill="#d99c63" stroke="#9b6848" stroke-width="7"/><path d="M140 140 H290" stroke="#9b6848" stroke-width="8"/>';
- else shape='<path d="M150 140 V92 L180 70 L210 92 L240 70 L280 92 V140 Z" fill="#d9a36c"/><path d="M190 140 V110 Q215 88 240 110 V140" fill="#8fb6b8"/><path d="M170 98 H185 M245 98 H260" stroke="#fff0d7" stroke-width="5"/>';
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 170"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b8e0eb"/><stop offset="1" stop-color="#f8e6c8"/></linearGradient></defs><rect width="430" height="170" fill="url(#sky)"/><circle cx="350" cy="35" r="18" fill="#ffd36b"/><path d="M0 137 Q90 115 170 137 T340 132 T430 135 V170 H0Z" fill="#82b6a0"/><path d="M0 150 Q110 135 220 150 T430 148 V170 H0Z" fill="#4c8c79"/>${shape}<text x="18" y="24" font-family="Arial,sans-serif" font-size="11" fill="#355c59">${safe}</text></svg>`;
- return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
-}
-function loadTripLandmarkImages(){
- const cards=Array.from(document.querySelectorAll('#tripResults .trip-image-card'));
- cards.forEach(card=>{
-  const landmark=card.dataset.landmark||'景点';const city=card.dataset.city||'';
-  const placeholder=card.querySelector('.trip-image-placeholder');
-  if(!placeholder)return;
-  const img=document.createElement('img');img.className='trip-illustration';img.alt=`${city}${landmark}景点示意插画（非实景照片）`;img.src=makeLandmarkIllustration(landmark,city);img.loading='lazy';
-  placeholder.replaceWith(img);
-  const caption=card.querySelector('.trip-image-caption');
-  if(caption){
-   const note=document.createElement('span');note.className='trip-image-credit';note.textContent='本地生成的景点示意插画（非实景照片），无需 VPN、无需连接境外图片服务器。';caption.append(note);
-   const actions=document.createElement('div');actions.className='trip-image-actions';
-   const baidu=document.createElement('a');baidu.href='https://image.baidu.com/search/index?tn=baiduimage&word='+encodeURIComponent(city+' '+landmark+' 实景照片');baidu.target='_blank';baidu.rel='noopener noreferrer';baidu.textContent='百度图片查看实景照片';
-   const bing=document.createElement('a');bing.href='https://cn.bing.com/images/search?q='+encodeURIComponent(city+' '+landmark+' 实景照片');bing.target='_blank';bing.rel='noopener noreferrer';bing.textContent='必应图片备用搜索';
-   actions.append(baidu,bing);card.append(actions);
+/* 通用预算计算器 */
+(function(){
+  const ids=['weeklyGross','taxRate','rent','foodCost','transportCost','otherCost','workWeeks','fx','savings','flight','startup'];
+  const output=document.getElementById('budgetOutput');
+  const currency=document.getElementById('calcCountry');
+  function number(id){return Math.max(0,Number(document.getElementById(id)?.value)||0);}
+  function calculate(){
+    if(!output)return;
+    const gross=number('weeklyGross');
+    const tax=Math.min(100,number('taxRate'))/100;
+    const rent=number('rent');
+    const food=number('foodCost');
+    const transport=number('transportCost');
+    const other=number('otherCost');
+    const weeks=Math.min(52,number('workWeeks'));
+    const fx=number('fx');
+    const savings=number('savings');
+    const flight=number('flight');
+    const startup=number('startup');
+    const weeklyNet=gross*(1-tax);
+    const weeklyCost=rent+food+transport+other;
+    const annualNet=weeklyNet*weeks;
+    const annualCost=weeklyCost*52;
+    const remaining=annualNet-annualCost;
+    const initial=savings-flight-startup;
+    const code=currency?.value||'当地币';
+    const format=n=>n.toLocaleString('zh-CN',{maximumFractionDigits:0});
+    if(fx<=0){
+      output.textContent='请填写大于 0 的人民币换算汇率。';
+      return;
+    }
+    output.textContent=
+      '当地币种：'+code+'\n'+
+      '估算每周税后收入：'+format(weeklyNet)+' '+code+'\n'+
+      '估算每周生活支出：'+format(weeklyCost)+' '+code+'\n'+
+      '按 '+weeks+' 周工作估算，全年结余：'+format(remaining)+' '+code+
+      '（约人民币 ¥'+format(remaining*fx)+'）\n'+
+      '扣除机票及一次性费用后的现有资金：人民币 ¥'+format(initial)+'\n'+
+      '提醒：以上不含失业空档、押金、突发医疗、购车和其他一次性支出。';
   }
- });
-}
-function buildTripPlan(){
- const destination=$('tripDestination').value.trim();const airport=$('tripAirport').value.trim();
- const days=Math.max(1,Math.min(30,Number($('tripDays').value)||1));const pace=$('tripPace').value;
- if(!destination){$('tripResults').innerHTML='<div class="notice">请先输入目的地，或点击“推荐我去哪里”后选择一个推荐目的地。</div>';return;}
- const preset=tripPresets.find(x=>destination.toLowerCase().includes(x.city.split('·').pop().toLowerCase())||x.city.toLowerCase().includes(destination.toLowerCase()));
- const selected=pickedInterests();const interests=selected.map(x=>tripInterestLabels[x]).join('、')||'城市经典景点';
- const dailyCount=pace==='easy'?2:pace==='packed'?4:3;
- const themes=['抵达与熟悉城市：办理交通卡/电话卡，入住并熟悉住宿周边','城市经典路线：把市中心地标、历史街区和主要广场安排在同一区域','文化与美食路线：安排代表性博物馆、传统市场、特色餐饮或当地街区','自然与特色体验：安排公园、海岸线、观景点或近郊一日游','弹性探索与返程准备：补逛遗漏景点、购物并预留前往机场时间'];
- const activities={culture:'安排当地代表性博物馆、历史街区或文化建筑',food:'穿插当地市场、特色餐厅或夜市',nature:'加入公园、海岸线或自然景观',shopping:'预留商圈与特色店铺时间',family:'选择交通便利、节奏轻松的亲子/休闲项目',photo:'安排城市地标、观景点和适合拍照的街区'};
- const daysHtml=Array.from({length:days},(_,i)=>{
-  const theme=themes[Math.min(i,themes.length-1)];
-  const focus=selected.slice(0,2).map(x=>activities[x]).join('；')||'以住宿周边和城市代表性景点为主';
-  let curated='';
-  if(preset&&preset.plan){
-   if(i<preset.plan.length) curated=preset.plan[i];
-   else if(i===preset.plan.length) curated='近郊一日游或城市周边探索：根据交通时间选择一个邻近城镇、自然景区或特色街区，不重复前几天路线。';
-   else if(i===preset.plan.length+1) curated='当地生活体验日：选择尚未游览的博物馆、市场、特色餐饮或社区活动，按个人兴趣安排。';
-   else curated='弹性补充日：从地图中选择尚未到访且彼此距离较近的景点，或安排休息、购物及返程准备；此日暂无精编路线。';
-  }
-  const title=i===0?'抵达日':i===days-1&&days>1?'收尾与返程日':theme;
-  const detail=curated||theme+'。'+focus+'。建议按地理位置把相邻景点串成步行/公共交通路线，并在地图中按当天主题查看具体景点。';
-  const mapQuery=curated?destination+' '+curated:destination+' '+theme.split('：')[0]+' 景点路线';
-  const landmarks=(curated||detail).split(/[→、，,；;]/).map(x=>x.trim()).filter(x=>x&&x.length>=2&&!/^(建议|注意|按天气|需预约|二选一|按开放安排)/.test(x)).slice(0,2);
-  const imageCards=landmarks.map((name,j)=>`<div class="trip-image-card" data-landmark="${escapeTripAttr(name)}" data-city="${escapeTripAttr(destination)}"><div class="trip-image-placeholder">正在查找「${escapeTripHtml(name)}」的实景照片…</div><div class="trip-image-caption">${escapeTripHtml(name)}<span class="trip-image-credit">景点图片</span></div></div>`).join('');
-  return `<div class="trip-day"><b>第 ${i+1} 天｜${title}</b><p>${escapeTripHtml(detail)}</p><div class="trip-image-grid">${imageCards}</div><a target="_blank" rel="noopener" href="${searchMap(mapQuery)}">查看第 ${i+1} 天景点与路线地图</a><p class="smallprint">出发前核对开放时间、预约、交通末班车和临时闭馆信息。插画为本地生成的示意图，不代表真实照片；如需实景照片，可使用卡片中的百度图片或必应图片入口。</p></div>`;
- }).join('');
- const hotelArea=preset?preset.stay:'建议先选靠近地铁/火车站、评分稳定且可免费取消的住宿；把每日主要景点标在地图上，再选交通方便的区域。';
- const airportText=airport||'你填写的机场';const lodging='你选择的住宿地址（请在预订后填入具体酒店名称/地址）';
- const output=$('tripResults');
- output.innerHTML=`<div class="card"><h3>你的旅行方案｜${destination}</h3><div class="trip-meta"><span>${days} 天</span><span>${$('tripPeople').value}</span><span>${pace==='easy'?'轻松慢游':pace==='packed'?'高密度打卡':'经典均衡'}</span><span>兴趣：${interests}</span></div><p><b>住宿区域建议：</b>${hotelArea}</p><p><b>住宿预算：</b>${$('tripHotelBudget').value.trim()||'尚未填写，建议先设定每晚预算再筛选房源。'}</p><a class="route-link" target="_blank" rel="noopener" href="${searchMap(destination+' 推荐住宿区域 酒店')}">地图搜索住宿区域</a><a class="route-link" target="_blank" rel="noopener" href="${searchMap(destination+' 景点')}">查看目的地景点地图</a></div><div class="card"><h3>每日行程建议</h3><p class="smallprint">这是按天数和兴趣生成的初步安排，不是实时核验过的营业时间/预约清单。实际景点请在地图中确认距离、开放时间和预约要求。</p>${daysHtml}</div><div class="card"><h3>机场 → 住宿：交通方式由你选择</h3><p>出发点：<b>${airportText}</b><br>目的地：<b>${lodging}</b></p><div class="transport-options"><div class="transport-card"><h4>🚕 打车 / 网约车</h4><p>适合：行李多、夜间抵达、多人同行或想少换乘。</p><p><b>费用：</b>需按当地平台/机场出租车计价器查询；夜间附加费、路桥费和拥堵可能影响总价。</p><a target="_blank" rel="noopener" href="${mapUrl(airportText,lodging,'driving')}">查看驾车路线与时间</a><p class="smallprint">车费预算（自行填写）：</p><input class="trip-cost" data-mode="taxi" placeholder="输入当地币金额/区间"></div><div class="transport-card"><h4>🚆 地铁 / 火车 / 机场快线</h4><p>适合：预算优先、白天抵达、住宿靠近车站。</p><p><b>费用：</b>需按当地运营商票价查询；留意是否需购机场附加票、指定席或换乘票。</p><a target="_blank" rel="noopener" href="${mapUrl(airportText,lodging,'transit')}">查看公共交通路线</a><p class="smallprint">轨道交通预算（自行填写）：</p><input class="trip-cost" data-mode="rail" placeholder="输入当地币金额/区间"></div><div class="transport-card"><h4>🚌 公交车 / 机场巴士</h4><p>适合：预算优先、巴士站靠近住宿、行李和班次允许。</p><p><b>费用：</b>需按当地巴士公司/交通局公布票价核对；确认末班车、行李规定和下车站点。</p><a target="_blank" rel="noopener" href="${mapUrl(airportText,lodging,'transit')}">查询公交/公共交通路线</a><p class="smallprint">公交预算（自行填写）：</p><input class="trip-cost" data-mode="bus" placeholder="输入当地币金额/区间"></div></div><p class="smallprint">提示：Google 地图的公共交通结果可能混合地铁、火车和公交，请点开具体方案核对运营商、班次、换乘和票价。以上链接不会替你购票或预订。</p></div><div class="card"><h3>住宿 → 每日景点：路线查询</h3><p>订好住宿后，把酒店名称/地址填入下方，点击按钮查看住宿到目的地的路线。</p><label>住宿名称或完整地址<input id="tripStayAddress" placeholder="输入酒店名称、街道或地址"></label><div class="button-row"><button type="button" id="stayToAttractions">查询住宿到景点路线</button><button type="button" id="airportToStay">查询机场到住宿路线</button></div><p class="smallprint">路线打开地图后，你仍可切换步行、公交、地铁、驾车等选项，并自行比较耗时与费用。</p></div>`;
- loadTripLandmarkImages();
- $('stayToAttractions').addEventListener('click',()=>{const stay=$('tripStayAddress').value.trim();if(!stay){alert('请先填写住宿名称或地址。');return;}window.open(mapUrl(stay,destination+' 主要景点','transit'),'_blank','noopener');});
- $('airportToStay').addEventListener('click',()=>{const stay=$('tripStayAddress').value.trim();if(!stay||!airport){alert('请填写机场和住宿地址。');return;}window.open(mapUrl(airport,stay,'transit'),'_blank','noopener');});
-}
-$('recommendTrip').addEventListener('click',showIdeas);
-$('buildTrip').addEventListener('click',buildTripPlan);
+  ids.forEach(id=>document.getElementById(id)?.addEventListener('input',calculate));
+  currency?.addEventListener('change',calculate);
+  calculate();
+})();
 
+/* 目的地推荐与行程生成：本地示例数据，不伪装成实时票价/实时房态 */
+(function(){
+  const presets=[
+    {name:'日本东京',country:'日本',days:5,interests:['culture','food','shopping','photo'],pace:'balanced',description:'城市文化、美食、购物与经典地标结合。'},
+    {name:'日本京都 / 大阪',country:'日本',days:5,interests:['culture','food','photo'],pace:'easy',description:'寺社古迹、街区散步与关西美食。'},
+    {name:'韩国首尔',country:'韩国',days:4,interests:['food','shopping','culture'],pace:'balanced',description:'城市漫游、咖啡馆、购物和韩式料理。'},
+    {name:'泰国曼谷',country:'泰国',days:5,interests:['food','culture','shopping'],pace:'balanced',description:'寺庙、市集、美食与城市体验。'},
+    {name:'新加坡',country:'新加坡',days:4,interests:['food','family','photo'],pace:'easy',description:'城市花园、滨海景观和多元美食。'},
+    {name:'意大利罗马',country:'意大利',days:5,interests:['culture','food','photo'],pace:'balanced',description:'古罗马遗迹、艺术建筑和意式餐饮。'},
+    {name:'法国巴黎',country:'法国',days:5,interests:['culture','food','shopping','photo'],pace:'balanced',description:'博物馆、街区、美食和城市地标。'},
+    {name:'澳大利亚悉尼',country:'澳大利亚',days:5,interests:['nature','food','photo'],pace:'easy',description:'海港、海岸步道、城市景观与咖啡文化。'},
+    {name:'新西兰奥克兰',country:'新西兰',days:5,interests:['nature','food'],pace:'easy',description:'海湾、火山地貌、城市周边自然风景。'}
+  ];
+  const interestNames={
+    culture:'历史文化 / 博物馆',
+    food:'美食 / 夜市',
+    nature:'自然风景 / 徒步',
+    shopping:'购物 / 潮流',
+    family:'亲子 / 轻松体验',
+    photo:'网红景点 / 拍照'
+  };
+  const ideas=document.getElementById('destinationIdeas');
+  const results=document.getElementById('tripResults');
+  const getInterests=()=>Array.from(document.querySelectorAll('input[name="tripInterest"]:checked')).map(x=>x.value);
+  const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function showIdeas(){
+    if(!ideas)return;
+    const selected=getInterests();
+    const ranked=presets.map(p=>({...p,score:p.interests.filter(x=>selected.includes(x)).length}));
+    ranked.sort((a,b)=>b.score-a.score);
+    ideas.innerHTML=ranked.slice(0,4).map(p=>
+      '<article class="idea-card"><b>'+escapeHtml(p.name)+'</b>'+
+      '<p>'+escapeHtml(p.description)+'</p>'+
+      '<span class="pill">'+p.days+' 天参考</span>'+
+      '<button type="button" data-destination="'+escapeHtml(p.name)+'">选这个目的地</button></article>'
+    ).join('');
+  }
+  ideas?.addEventListener('click',event=>{
+    const button=event.target.closest('button[data-destination]');
+    if(!button)return;
+    const input=document.getElementById('tripDestination');
+    if(input)input.value=button.dataset.destination;
+    buildTripPlan();
+  });
+  document.getElementById('recommendTrip')?.addEventListener('click',showIdeas);
+
+  function mapUrl(destination){
+    return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(destination);
+  }
+  function directionUrl(from,to,mode){
+    return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(from)+
+      '&destination='+encodeURIComponent(to)+'&travelmode='+encodeURIComponent(mode||'transit');
+  }
+  function tripSearchUrl(query){
+    return 'https://www.google.com/search?q='+encodeURIComponent(query);
+  }
+  function showIdeasIfEmpty(){
+    if(ideas&&!ideas.innerHTML)showIdeas();
+  }
+  function paceLabel(value){
+    return value==='easy'?'轻松慢游':value==='packed'?'紧凑打卡':'经典均衡';
+  }
+  function dailyPlan(destination,days,pace,interests){
+    const themes=[];
+    if(interests.includes('culture'))themes.push('文化街区与代表性博物馆');
+    if(interests.includes('food'))themes.push('当地美食、市集与特色餐厅');
+    if(interests.includes('nature'))themes.push('自然景观、公园或轻徒步');
+    if(interests.includes('shopping'))themes.push('购物街区与特色商店');
+    if(interests.includes('family'))themes.push('适合放慢节奏的亲子体验');
+    if(interests.includes('photo'))themes.push('城市地标与拍照打卡点');
+    if(!themes.length)themes.push('城市经典地标与当地生活体验');
+    const count=Math.max(1,Math.min(30,days));
+    const daysHtml=Array.from({length:count},(_,i)=>{
+      const first=themes[i%themes.length];
+      const second=themes[(i+1)%themes.length];
+      const morning=pace==='easy'?'上午慢慢出发，安排'+first:'上午安排'+first;
+      const afternoon=pace==='packed'?'下午继续探索'+second+'，可增加周边景点':'下午体验'+second;
+      const evening=interests.includes('food')?'晚上留给当地晚餐和夜间散步':'晚上自由活动，按体力调整';
+      return '<div class="trip-day"><b>第 '+(i+1)+' 天</b><p>'+escapeHtml(morning)+'。</p><p>'+escapeHtml(afternoon)+'。</p><p>'+escapeHtml(evening)+'。</p><a href="'+mapUrl(destination)+'" target="_blank" rel="noopener noreferrer">在地图查看附近地点 →</a></div>';
+    }).join('');
+    return daysHtml;
+  }
+  function buildTripPlan(){
+    if(!results)return;
+    const destination=document.getElementById('tripDestination')?.value.trim()||'待选择目的地';
+    const airport=document.getElementById('tripAirport')?.value.trim()||'抵达机场';
+    const days=Math.max(1,Math.min(30,Number(document.getElementById('tripDays')?.value)||5));
+    const hotelBudget=document.getElementById('tripHotelBudget')?.value.trim()||'按预算筛选';
+    const people=document.getElementById('tripPeople')?.value||'2 人';
+    const pace=document.getElementById('tripPace')?.value||'balanced';
+    const interests=getInterests();
+    const interestText=interests.length?interests.map(x=>interestNames[x]).join('、'):'经典城市体验';
+    const preset=presets.find(p=>destination.toLowerCase().includes(p.name.toLowerCase())||p.name.toLowerCase().includes(destination.toLowerCase()));
+    const stayArea=preset?.country==='日本'?'优先比较交通便利的车站周边，核对末班车和行李寄存。':
+      preset?.country==='韩国'?'优先比较地铁站步行范围内的住宿区域，查看夜间交通。':
+      '优先选择公共交通便利、评价稳定且方便往返主要景点的区域。';
+    const staySearch=tripSearchUrl(destination+' 推荐住宿区域 酒店');
+    const hotelSearch=tripSearchUrl(destination+' 酒店 '+hotelBudget);
+    const airportSearch=tripSearchUrl(airport+' 到 '+destination+' 机场交通');
+    results.innerHTML=
+      '<section class="card"><h3>🧭 你的旅行规划概览</h3>'+
+      '<div class="trip-meta"><span>'+escapeHtml(destination)+'</span><span>'+days+' 天</span><span>'+escapeHtml(people)+'</span><span>'+paceLabel(pace)+'</span></div>'+
+      '<p><b>兴趣偏好：</b>'+escapeHtml(interestText)+'</p>'+
+      '<p><b>住宿预算：</b>'+escapeHtml(hotelBudget)+'</p>'+
+      '<p><b>规划方式：</b>以下是可调整的行程框架和查询入口，不是已预订的行程。</p></section>'+
+      '<section class="card"><h3>🗓️ 每日行程建议</h3>'+dailyPlan(destination,days,pace,interests)+'</section>'+
+      '<section class="card"><h3>🏨 住宿区域怎么选</h3><p>'+escapeHtml(stayArea)+'</p>'+
+      '<p><a href="'+staySearch+'" target="_blank" rel="noopener noreferrer">搜索 '+escapeHtml(destination)+' 推荐住宿区域</a></p>'+
+      '<p><a href="'+hotelSearch+'" target="_blank" rel="noopener noreferrer">按预算查询酒店与房价</a></p>'+
+      '<p class="smallprint">请在预订平台核对税费、押金、取消政策、入住时间和真实评价。</p></section>'+
+      '<section class="card"><h3>🚕 机场到住宿：交通方式比较</h3>'+
+      '<p>出发地：'+escapeHtml(airport)+'；目的地：'+escapeHtml(destination)+'。</p>'+
+      '<div class="transport-options">'+
+      '<article class="transport-card"><h4>🚆 公共交通</h4><p>通常适合预算有限、行李较少且抵达时间合适的旅客。</p><a href="'+directionUrl(airport,destination,'transit')+'" target="_blank" rel="noopener noreferrer">查询公共交通路线</a></article>'+
+      '<article class="transport-card"><h4>🚕 出租车 / 网约车</h4><p>适合夜间抵达、多人同行或携带较多行李；请先查看预计价格。</p><a href="'+directionUrl(airport,destination,'driving')+'" target="_blank" rel="noopener noreferrer">查询驾车路线</a></article>'+
+      '<article class="transport-card"><h4>🚐 预约接送机</h4><p>可提前比较车型、接机等待时间、儿童座椅和取消条款。</p><a href="https://kiwitaxi.tpx.lt/jbmsGg3y" target="_blank" rel="noopener noreferrer">查看接送机服务</a></article>'+
+      '</div><p><a href="'+airportSearch+'" target="_blank" rel="noopener noreferrer">搜索机场到 '+escapeHtml(destination)+' 的交通信息</a></p></section>'+
+      '<section class="card"><h3>🗺️ 地图与景点查询</h3><p><a href="'+mapUrl(destination)+'" target="_blank" rel="noopener noreferrer">在 Google 地图打开目的地</a></p>'+
+      '<p><a href="'+tripSearchUrl(destination+' 必去景点')+'" target="_blank" rel="noopener noreferrer">搜索当地热门景点</a></p>'+
+      '<p><a href="'+tripSearchUrl(destination+' 当地美食 推荐')+'" target="_blank" rel="noopener noreferrer">搜索当地美食推荐</a></p></section>';
+    results.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  document.getElementById('buildTrip')?.addEventListener('click',buildTripPlan);
+  showIdeasIfEmpty();
+})();
 </script>
-
-<script>
+      <script>
+/* 全球目的地三步筛选器 */
 (function(){
   const continent=document.getElementById('continentFilter');
   const country=document.getElementById('countryFilter');
   const type=document.getElementById('visaTypeFilter');
-  const resultTitle=document.getElementById('visaResultTitle');
-  const resultBody=document.getElementById('visaResultBody');
+  const title=document.getElementById('visaResultTitle');
+  const body=document.getElementById('visaResultBody');
   const rows=Array.from(document.querySelectorAll('#destinationDirectory tr'));
-  if(!continent||!country||!type||!resultTitle||!resultBody)return;
-  const categories={tourism:{name:'旅游 / 访问签证',col:3},work:{name:'工作签证',col:2},whv:{name:'打工度假 / WHV',col:1},residence:{name:'长期居留 / 移民',col:4}};
-  const countryName=row=>row.querySelector('th').childNodes[0].textContent.trim();
-  function resetResult(title,body){resultTitle.textContent=title;resultBody.textContent=body;}
-  continent.addEventListener('change',()=>{
+
+  if(!continent||!country||!type||!title||!body||!rows.length)return;
+
+  let selectedRow=null;
+
+  function resetCountry(){
     country.innerHTML='<option value="">请选择国家/地区</option>';
-    type.innerHTML='<option value="">请先选择国家/地区</option><option value="tourism">旅游 / 访问签证</option><option value="work">工作签证</option><option value="whv">打工度假 / WHV</option><option value="residence">长期居留 / 移民</option>';
-    country.disabled=!continent.value;type.disabled=true;
-    if(continent.value){rows.filter(r=>r.dataset.continent===continent.value).forEach(r=>{const o=document.createElement('option');o.value=countryName(r);o.textContent=countryName(r);country.appendChild(o);});resetResult('请选择国家/地区','已筛选出该大洲的国家/地区。选择国家后，再选择签证类型。');}
-    else resetResult('从大洲开始选择','先选大洲，再选国家，最后选择签证类型。');
-  });
+    country.disabled=true;
+    type.value='';
+    type.disabled=true;
+    selectedRow=null;
+    title.textContent='请选择国家/地区';
+    body.textContent='选择国家后，再选择旅游签证或工作签证。';
+  }
+
+  function updateCountries(){
+    resetCountry();
+    const value=continent.value;
+    if(!value)return;
+
+    rows.forEach((row,index)=>{
+      if(row.dataset.continent!==value)return;
+      const option=document.createElement('option');
+      option.value=String(index);
+      option.textContent=row.cells[0]?.innerText.trim()||'未命名地区';
+      country.appendChild(option);
+    });
+
+    country.disabled=country.options.length<=1;
+    if(!country.disabled){
+      country.options[0].textContent='请选择国家/地区';
+    }
+  }
+
+  function updateVisa(){
+    if(!selectedRow||!type.value)return;
+
+    const name=selectedRow.cells[0]?.innerText.trim()||'所选目的地';
+    const contentIndex=type.value==='work'?2:3;
+    const content=selectedRow.cells[contentIndex];
+
+    title.textContent=(type.value==='work'?'💼 ':'🌴 ')+name+
+      (type.value==='work'?'｜工作签证':'｜旅游签证');
+
+    body.innerHTML=content
+      ? content.innerHTML
+      : '<p>该目的地资料正在整理中，请以官方信息为准。</p>';
+  }
+
+  continent.addEventListener('change',updateCountries);
+
   country.addEventListener('change',()=>{
-    type.disabled=!country.value;type.value='';
-    resetResult(country.value?'请选择签证类型':'请选择国家/地区',country.value?'已选择 '+country.value+'。现在选择旅游、工作、WHV 或长期居留。':'请先选择国家/地区。');
+    const index=Number(country.value);
+    selectedRow=Number.isInteger(index)?rows[index]:null;
+    type.value='';
+    type.disabled=!selectedRow;
+
+    title.textContent=selectedRow
+      ? (selectedRow.cells[0]?.innerText.trim()||'已选择目的地')
+      : '请选择国家/地区';
+
+    body.textContent=selectedRow
+      ? '国家已选好，请继续选择旅游签证或工作签证。'
+      : '请先选择国家/地区。';
   });
-  type.addEventListener('change',()=>{
-    if(!continent.value||!country.value||!type.value)return;
-    const row=rows.find(r=>r.dataset.continent===continent.value&&countryName(r)===country.value);
-    const cat=categories[type.value];
-    if(!row||!cat)return;
-    const cell=row.cells[cat.col];
-    resultTitle.textContent=country.value+'｜'+cat.name;
-    const officialContent=cell?cell.innerHTML:'<p>该国家/地区暂未整理此类别的详细资料。请先打开主管机关官方入口，按国籍、申请地点和签证类别核对。</p>';
-    const materialGuide=`<div class="material-explainer"><h4>材料怎么准备｜中文逐项说明</h4><p class="smallprint">以下是帮助理解和整理文件的通用说明，不代表该国该签证的最终官方清单。上方如有该国家/类别的专门清单，应优先按专门清单准备；最终以官方系统生成的个性化材料清单为准。</p><ul><li><b>护照：</b>准备个人信息页及有签证/出入境记录的页面；检查有效期、空白页及是否需要旧护照。</li><li><b>申请表与照片：</b>按官方系统填写，不要自行套用其他国家的照片尺寸；留意电子照片背景、尺寸、文件大小和拍摄时间。</li><li><b>行程/目的说明：</b>旅游访问说明计划去哪里、停留多久、谁承担费用；工作/学习则准备岗位、雇主、学校或项目对应文件。</li><li><b>资金证明：</b>按要求提供本人或资助人的银行流水、余额、收入来源及资助关系；大额近期入账应准备解释和凭证，不要只看余额截图。</li><li><b>工作/学习/家庭关系文件：</b>按申请目的提供在职与准假证明、工资单、营业资料、录取/注册文件、邀请函、婚姻或亲属关系证明。</li><li><b>住宿与保险：</b>仅在该类别要求或有助于证明安排时提交；核对保险覆盖地区、期限、医疗额度和承保范围。</li><li><b>无犯罪、体检、学历与翻译认证：</b>并非所有签证都要求。只有官方清单要求时再办理，并核对有效期、指定机构、翻译、公证或认证形式。</li><li><b>递交前检查：</b>确认文件格式、语言、翻译件、认证件、原件/复印件、上传大小、费用和预约要求；保留提交回执。</li></ul><p><b>重要：</b>年龄、资金门槛、照片规格、户口本、无犯罪和体检要求不能跨国家或跨签证类别通用。</p></div>`;
-    resultBody.innerHTML=officialContent+materialGuide;
-  });
+
+  type.addEventListener('change',updateVisa);
+  resetCountry();
 })();
 </script>
 
