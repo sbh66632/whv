@@ -63,6 +63,26 @@ details{background:var(--card);border:1px solid var(--line);border-radius:10px;p
 
 
 .klook-cta{display:flex;flex-direction:column;gap:3px;margin:18px 0 22px;padding:18px 22px;border-radius:16px;text-decoration:none;color:#fff;background:linear-gradient(115deg,#e85b35,#f08a28 55%,#e7ad25);box-shadow:0 10px 24px #c85a2b35;border:2px solid #fff7;transition:transform .15s,box-shadow .15s}.klook-cta:hover{transform:translateY(-2px);box-shadow:0 14px 28px #c85a2b45;background:linear-gradient(115deg,#d94b27,#e9781b 55%,#d99b12)}.klook-cta-kicker{font-size:12px;font-weight:700;letter-spacing:1px;opacity:.95}.klook-cta strong{font-size:clamp(19px,3.4vw,26px);line-height:1.35}.klook-cta-sub{font-size:13px;opacity:.95}.trip-illustration{display:block;width:100%;height:145px;background:#e5f2f5}.trip-image-actions{display:flex;gap:8px;flex-wrap:wrap;padding:0 10px 10px}.trip-image-actions a{font-size:12px;border:1px solid var(--line);border-radius:7px;padding:4px 8px;text-decoration:none;background:var(--card)}.trip-image-credit{line-height:1.5}
+
+.map-nav-wrap{display:inline-block;position:relative;margin:4px 7px 4px 0;vertical-align:middle}
+.map-nav-trigger,.swap-location{font-size:13px;padding:5px 10px;border-radius:999px;background:#f0f4ef}
+.map-nav-menu{position:absolute;z-index:30;top:calc(100% + 5px);left:0;min-width:145px;padding:7px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px #0002}
+.map-nav-menu[hidden]{display:none}
+.map-nav-menu a{display:block;padding:7px 9px;text-decoration:none;border-radius:7px;white-space:nowrap}
+.map-nav-menu a:hover{background:var(--soft)}
+.timeline-slot{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.timeline-slot>b{display:block;color:var(--main);margin-bottom:5px}
+.location-text{font-weight:700}
+.trip-day>h4{margin:4px 0 10px;font-size:17px}
+.swap-location{margin-left:5px}
+.wish-item{margin:7px 0;padding:8px 10px;border-radius:9px;background:#fff5e5;color:#80551a}
+.day-one-essentials{margin-top:12px;padding:12px;border:1px dashed #b7d7c9;border-radius:12px;background:#f5faf7}
+.day-one-essentials .button{margin:3px 4px 3px 0}
+.sim-dual-options{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sim-dual-options .smallprint{flex-basis:100%;margin:0}
+#tripWishlist{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);resize:vertical}
+@media(max-width:620px){.map-nav-menu{position:relative;top:auto;margin-top:5px}.timeline-slot{padding:10px}.day-one-essentials .button{display:block;margin:7px 0;text-align:center}}
+
 </style>
 
 <style>
@@ -185,11 +205,13 @@ button:hover,.button:hover{filter:brightness(1.06);transform:translateY(-2px);bo
   <div class="two">
     <label>想去的国家/城市/景点（可留空让系统推荐）<input id="tripDestination" placeholder="例如：日本东京、意大利、想看海的地方"></label>
     <label>从哪里出发 / 抵达机场<input id="tripAirport" placeholder="例如：成田国际机场 NRT"></label>
+    <label>酒店名称 / 地址（用于机场导航，可稍后填写）<input id="tripHotelAddress" placeholder="例如：巴黎歌剧院附近酒店或具体地址"></label>
     <label>旅行天数<input id="tripDays" type="number" min="1" max="30" value="5"></label>
     <label>住宿预算（每晚，金额和币种）<input id="tripHotelBudget" placeholder="例如：¥500–800 / 晚"></label>
     <label>同行人数<select id="tripPeople"><option>1 人</option><option selected>2 人</option><option>3 人</option><option>4 人</option><option>5 人及以上</option></select></label>
     <label>旅行节奏<select id="tripPace"><option value="easy">轻松慢游</option><option value="balanced" selected>经典均衡</option><option value="packed">特种兵打卡</option></select></label>
   </div>
+  <label>旅行心愿单（每行一个，最多采用前 3 项）<small>例如：埃菲尔铁塔夜景、卢浮宫、塞纳河游船。系统会尽量安排在中间天数的下午。</small><textarea id="tripWishlist" rows="3" placeholder="写下这趟旅行最想完成的 1–3 件事"></textarea></label>
   <p><b>你喜欢的旅行内容（可多选）</b></p>
   <div class="interest-list">
     <label><input type="checkbox" name="tripInterest" value="culture" checked> 历史文化 / 博物馆</label>
@@ -694,7 +716,7 @@ button:hover,.button:hover{filter:brightness(1.06);transform:translateY(-2px);bo
       </div>
       <p class="survival-desc">别急着下单，先比比价，争取把路费省下来。</p>
       <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#ff704d,#ffad50)"
-         href="https://aviasales.tpx.lt/PhHugGnq" target="_blank" rel="noopener noreferrer">
+         href="https://t.ctrip.cn/eEZVsYy" target="_blank" rel="noopener noreferrer">
         ✈️ 挖一挖全网最低价机票
       </a>
       <div class="survival-alt">
@@ -710,7 +732,7 @@ button:hover,.button:hover{filter:brightness(1.06);transform:translateY(-2px);bo
       </div>
       <p class="survival-desc">高性价比酒店和民宿，提前预订更从容。</p>
       <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#e6a044,#f2bd62)"
-         href="https://klook.tpx.lt/5uLJYDBG" target="_blank" rel="noopener noreferrer">
+         href="https://t.ctrip.cn/z2eOu7C" target="_blank" rel="noopener noreferrer">
         🏨 帮我找个性价比最高的窝
       </a>
       <div class="survival-alt">
@@ -729,7 +751,10 @@ button:hover,.button:hover{filter:brightness(1.06);transform:translateY(-2px);bo
          href="https://yesim.tpx.lt/EUoODoz5" target="_blank" rel="noopener noreferrer">
         📱 领 20% 羊毛券，买全球 eSIM
       </a>
-      <div class="survival-alt">
+      <div class="survival-alt sim-dual-options">
+        <a href="https://yesim.tpx.lt/EUoODoz5" target="_blank" rel="noopener noreferrer">📲 eSIM 虚拟卡（秒发邮箱，免物流）</a>
+        <a href="https://klook.tpx.lt/5uLJYDBG" target="_blank" rel="noopener noreferrer">💳 实体 SIM 卡（可邮寄/落地自提）</a>
+        <p class="smallprint">经常打电话选实体卡，落地即用选 eSIM 👇</p>
         <a href="https://airalo.tpx.lt/YoRs3j51" target="_blank" rel="noopener noreferrer">Airalo 全球大牌卡</a>
         <a href="https://saily.tpx.lt/B0TiVyPY" target="_blank" rel="noopener noreferrer">Saily 轻量流量卡</a>
         <a href="https://drimsim.tpx.lt/C5i53OEB" target="_blank" rel="noopener noreferrer">Drimsim 实体卡</a>
@@ -1004,7 +1029,7 @@ button:hover,.button:hover{filter:brightness(1.06);transform:translateY(-2px);bo
   calculate();
 })();
 
-/* 目的地推荐与行程生成：本地示例数据，不伪装成实时票价/实时房态 */
+/* 目的地推荐与行程生成：时间轴、心愿单、地图导航与商业入口 */
 (function(){
   const presets=[
     {name:'日本东京',country:'日本',days:5,interests:['culture','food','shopping','photo'],pace:'balanced',description:'城市文化、美食、购物与经典地标结合。'},
@@ -1017,29 +1042,18 @@ button:hover,.button:hover{filter:brightness(1.06);transform:translateY(-2px);bo
     {name:'澳大利亚悉尼',country:'澳大利亚',days:5,interests:['nature','food','photo'],pace:'easy',description:'海港、海岸步道、城市景观与咖啡文化。'},
     {name:'新西兰奥克兰',country:'新西兰',days:5,interests:['nature','food'],pace:'easy',description:'海湾、火山地貌、城市周边自然风景。'}
   ];
-  const interestNames={
-    culture:'历史文化 / 博物馆',
-    food:'美食 / 夜市',
-    nature:'自然风景 / 徒步',
-    shopping:'购物 / 潮流',
-    family:'亲子 / 轻松体验',
-    photo:'网红景点 / 拍照'
-  };
+  const interestNames={culture:'历史文化 / 博物馆',food:'美食 / 夜市',nature:'自然风景 / 徒步',shopping:'购物 / 潮流',family:'亲子 / 轻松体验',photo:'网红景点 / 拍照'};
   const ideas=document.getElementById('destinationIdeas');
   const results=document.getElementById('tripResults');
   const getInterests=()=>Array.from(document.querySelectorAll('input[name="tripInterest"]:checked')).map(x=>x.value);
   const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const enc=value=>encodeURIComponent(String(value??''));
   function showIdeas(){
     if(!ideas)return;
     const selected=getInterests();
     const ranked=presets.map(p=>({...p,score:p.interests.filter(x=>selected.includes(x)).length}));
     ranked.sort((a,b)=>b.score-a.score);
-    ideas.innerHTML=ranked.slice(0,4).map(p=>
-      '<article class="idea-card"><b>'+escapeHtml(p.name)+'</b>'+
-      '<p>'+escapeHtml(p.description)+'</p>'+
-      '<span class="pill">'+p.days+' 天参考</span>'+
-      '<button type="button" data-destination="'+escapeHtml(p.name)+'">选这个目的地</button></article>'
-    ).join('');
+    ideas.innerHTML=ranked.slice(0,4).map(p=>'<article class="idea-card"><b>'+escapeHtml(p.name)+'</b><p>'+escapeHtml(p.description)+'</p><span class="pill">'+p.days+' 天参考</span><button type="button" data-destination="'+escapeHtml(p.name)+'">选这个目的地</button></article>').join('');
   }
   ideas?.addEventListener('click',event=>{
     const button=event.target.closest('button[data-destination]');
@@ -1049,24 +1063,24 @@ button:hover,.button:hover{filter:brightness(1.06);transform:translateY(-2px);bo
     buildTripPlan();
   });
   document.getElementById('recommendTrip')?.addEventListener('click',showIdeas);
-
-  function mapUrl(destination){
-    return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(destination);
+  function mapHref(provider,from,to,mode){
+    const origin=enc(from),dest=enc(to);
+    if(provider==='amap')return 'https://uri.amap.com/navigation?from='+origin+'&to='+dest+'&mode='+(mode==='driving'?'car':mode==='walking'?'walk':'bus')+'&src=travel-planner';
+    if(provider==='baidu')return 'https://api.map.baidu.com/direction?origin='+origin+'&destination='+dest+'&mode='+(mode==='driving'?'driving':mode==='walking'?'walking':'transit')+'&output=html&src=webapp.baidu.openAPIdemo';
+    if(provider==='apple')return 'https://maps.apple.com/?saddr='+origin+'&daddr='+dest+'&dirflg='+(mode==='driving'?'d':mode==='walking'?'w':'r');
+    return 'https://www.google.com/maps/dir/?api=1&origin='+origin+'&destination='+dest+'&travelmode='+(mode==='driving'?'driving':mode==='walking'?'walking':'transit');
   }
-  function directionUrl(from,to,mode){
-    return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(from)+
-      '&destination='+encodeURIComponent(to)+'&travelmode='+encodeURIComponent(mode||'transit');
+  function mapMenu(from,to,mode,label){
+    return '<div class="map-nav-wrap"><button type="button" class="map-nav-trigger" data-map-toggle aria-expanded="false">📍 '+escapeHtml(label||'导航')+' ▾</button><div class="map-nav-menu" hidden>'+
+      [['amap','高德地图'],['baidu','百度地图'],['apple','Apple 地图'],['google','Google 地图']].map(([key,name])=>'<a href="'+mapHref(key,from,to,mode)+'" target="_blank" rel="noopener noreferrer">'+name+'</a>').join('')+
+      '</div></div>';
   }
-  function tripSearchUrl(query){
-    return 'https://www.google.com/search?q='+encodeURIComponent(query);
-  }
-  function showIdeasIfEmpty(){
-    if(ideas&&!ideas.innerHTML)showIdeas();
-  }
-  function paceLabel(value){
-    return value==='easy'?'轻松慢游':value==='packed'?'紧凑打卡':'经典均衡';
-  }
-  function dailyPlan(destination,days,pace,interests){
+  function mapUrl(destination){return 'https://www.google.com/maps/search/?api=1&query='+enc(destination);}
+  function tripSearchUrl(query){return 'https://www.google.com/search?q='+enc(query);}
+  function showIdeasIfEmpty(){if(ideas&&!ideas.innerHTML)showIdeas();}
+  function paceLabel(value){return value==='easy'?'轻松慢游':value==='packed'?'紧凑打卡':'经典均衡';}
+  function splitWishlist(raw){return String(raw||'').split(/[\n,，、;；]+/).map(x=>x.trim()).filter(Boolean).slice(0,3);}
+  function dailyPlan(destination,days,pace,interests,wishes,airport,hotel){
     const themes=[];
     if(interests.includes('culture'))themes.push('文化街区与代表性博物馆');
     if(interests.includes('food'))themes.push('当地美食、市集与特色餐厅');
@@ -1076,60 +1090,97 @@ button:hover,.button:hover{filter:brightness(1.06);transform:translateY(-2px);bo
     if(interests.includes('photo'))themes.push('城市地标与拍照打卡点');
     if(!themes.length)themes.push('城市经典地标与当地生活体验');
     const count=Math.max(1,Math.min(30,days));
-    const daysHtml=Array.from({length:count},(_,i)=>{
-      const first=themes[i%themes.length];
-      const second=themes[(i+1)%themes.length];
-      const morning=pace==='easy'?'上午慢慢出发，安排'+first:'上午安排'+first;
-      const afternoon=pace==='packed'?'下午继续探索'+second+'，可增加周边景点':'下午体验'+second;
-      const evening=interests.includes('food')?'晚上留给当地晚餐和夜间散步':'晚上自由活动，按体力调整';
-      return '<div class="trip-day"><b>第 '+(i+1)+' 天</b><p>'+escapeHtml(morning)+'。</p><p>'+escapeHtml(afternoon)+'。</p><p>'+escapeHtml(evening)+'。</p><a href="'+mapUrl(destination)+'" target="_blank" rel="noopener noreferrer">在地图查看附近地点 →</a></div>';
+    const wishSlots=[];
+    if(wishes.length){
+      if(count<=2){wishes.forEach((_,j)=>wishSlots.push({day:0,wish:wishes[j]}));}
+      else wishes.forEach((wish,j)=>wishSlots.push({day:Math.min(count-2,Math.max(1,Math.round((j+1)*(count-1)/(wishes.length+1)))),wish}));
+    }
+    const wishesByDay={};
+    wishSlots.forEach(x=>(wishesByDay[x.day]||(wishesByDay[x.day]=[])).push(x.wish));
+    return Array.from({length:count},(_,i)=>{
+      const themeA=themes[i%themes.length];
+      const themeB=themes[(i+1)%themes.length];
+      const morning=(pace==='easy'?'慢慢出发，':'')+'安排'+themeA;
+      const afternoon=(pace==='packed'?'继续探索':'体验')+themeB;
+      const evening=interests.includes('food')?'当地晚餐与夜间散步':'自由活动，按体力调整';
+      const wishHtml=(wishesByDay[i]||[]).map(w=>'<div class="wish-item">💖 心愿打卡：<span>'+escapeHtml(w)+'</span></div>').join('');
+      const dayOneExtras=i===0?
+        '<div class="day-one-essentials"><h4>📲 出行网络｜eSIM 与实体 SIM 双选</h4>'+
+        '<p><a class="button primary-action" href="https://yesim.tpx.lt/EUoODoz5" target="_blank" rel="noopener noreferrer">📲 eSIM 虚拟卡（秒发邮箱，免物流）</a> '+
+        '<a class="button" href="https://klook.tpx.lt/5uLJYDBG" target="_blank" rel="noopener noreferrer">💳 实体 SIM 卡（可邮寄/落地自提）</a></p>'+
+        '<p class="smallprint">经常打电话选实体卡，落地即用选 eSIM 👇</p></div>':'';
+      const hotelButton=i===0?'<p><a class="button primary-action" href="https://t.ctrip.cn/z2eOu7C" target="_blank" rel="noopener noreferrer">🏨 预订酒店 / 查看住宿</a></p>':'';
+      const swapText=themeB+'（可点击换一个建议）';
+      return '<article class="trip-day"><h4>第 '+(i+1)+' 天｜'+(i===0?'抵达与城市初探':i===count-1&&count>1?'收尾与返程准备':'城市探索')+'</h4>'+
+        '<section class="timeline-slot"><b>☀️ 上午</b><p>'+escapeHtml(morning)+'。</p><span class="location-text">'+escapeHtml(themeA)+'</span> '+mapMenu(destination,destination+' '+themeA,'transit','导航')+
+        '<button type="button" class="swap-location" data-swap-text="'+escapeHtml(themeA)+'" data-alternatives="'+escapeHtml([themeB,'当地代表性地标与街区','城市公园与特色建筑'].join('|'))+'">🔄 换一个</button></section>'+
+        '<section class="timeline-slot"><b>🌤️ 下午</b><p>'+escapeHtml(afternoon)+'。</p>'+wishHtml+
+        '<span class="location-text">'+escapeHtml(swapText)+'</span> '+mapMenu(destination,destination+' '+themeB,'transit','导航')+
+        '<button type="button" class="swap-location" data-swap-text="'+escapeHtml(themeB)+'" data-alternatives="'+escapeHtml([themeA,'特色市场与当地生活街区','艺术空间与城市漫步路线'].join('|'))+'">🔄 换一个</button>'+dayOneExtras+'</section>'+
+        '<section class="timeline-slot"><b>🌙 晚上</b><p>'+escapeHtml(evening)+'。</p>'+
+        '<span class="location-text">'+escapeHtml(interests.includes('food')?'当地餐饮街区与夜间活动':'住宿周边轻松散步')+'</span> '+mapMenu(destination,destination+' 夜间餐饮与散步','walking','导航')+hotelButton+'</section>'+
+        '<p><a href="'+mapUrl(destination)+'" target="_blank" rel="noopener noreferrer">在 Google 地图查看目的地 →</a></p></article>';
     }).join('');
-    return daysHtml;
   }
   function buildTripPlan(){
     if(!results)return;
     const destination=document.getElementById('tripDestination')?.value.trim()||'待选择目的地';
     const airport=document.getElementById('tripAirport')?.value.trim()||'抵达机场';
+    const hotel=document.getElementById('tripHotelAddress')?.value.trim()||destination+' 酒店/住宿地址（请在地图中确认）';
     const days=Math.max(1,Math.min(30,Number(document.getElementById('tripDays')?.value)||5));
     const hotelBudget=document.getElementById('tripHotelBudget')?.value.trim()||'按预算筛选';
     const people=document.getElementById('tripPeople')?.value||'2 人';
     const pace=document.getElementById('tripPace')?.value||'balanced';
     const interests=getInterests();
+    const wishes=splitWishlist(document.getElementById('tripWishlist')?.value);
     const interestText=interests.length?interests.map(x=>interestNames[x]).join('、'):'经典城市体验';
     const preset=presets.find(p=>destination.toLowerCase().includes(p.name.toLowerCase())||p.name.toLowerCase().includes(destination.toLowerCase()));
-    const stayArea=preset?.country==='日本'?'优先比较交通便利的车站周边，核对末班车和行李寄存。':
-      preset?.country==='韩国'?'优先比较地铁站步行范围内的住宿区域，查看夜间交通。':
-      '优先选择公共交通便利、评价稳定且方便往返主要景点的区域。';
+    const stayArea=preset?.country==='日本'?'优先比较交通便利的车站周边，核对末班车和行李寄存。':preset?.country==='韩国'?'优先比较地铁站步行范围内的住宿区域，查看夜间交通。':'优先选择公共交通便利、评价稳定且方便往返主要景点的区域。';
     const staySearch=tripSearchUrl(destination+' 推荐住宿区域 酒店');
     const hotelSearch=tripSearchUrl(destination+' 酒店 '+hotelBudget);
-    const airportSearch=tripSearchUrl(airport+' 到 '+destination+' 机场交通');
+    const airportSearch=tripSearchUrl(airport+' 到 '+hotel+' 机场交通');
     results.innerHTML=
-      '<section class="card"><h3>🧭 你的旅行规划概览</h3>'+
-      '<div class="trip-meta"><span>'+escapeHtml(destination)+'</span><span>'+days+' 天</span><span>'+escapeHtml(people)+'</span><span>'+paceLabel(pace)+'</span></div>'+
-      '<p><b>兴趣偏好：</b>'+escapeHtml(interestText)+'</p>'+
-      '<p><b>住宿预算：</b>'+escapeHtml(hotelBudget)+'</p>'+
-      '<p><b>规划方式：</b>以下是可调整的行程框架和查询入口，不是已预订的行程。</p></section>'+
-      '<section class="card"><h3>🗓️ 每日行程建议</h3>'+dailyPlan(destination,days,pace,interests)+'</section>'+
-      '<section class="card"><h3>🏨 住宿区域怎么选</h3><p>'+escapeHtml(stayArea)+'</p>'+
-      '<p><a href="'+staySearch+'" target="_blank" rel="noopener noreferrer">搜索 '+escapeHtml(destination)+' 推荐住宿区域</a></p>'+
-      '<p><a href="'+hotelSearch+'" target="_blank" rel="noopener noreferrer">按预算查询酒店与房价</a></p>'+
-      '<p class="smallprint">请在预订平台核对税费、押金、取消政策、入住时间和真实评价。</p></section>'+
-      '<section class="card"><h3>🚕 机场到住宿：交通方式比较</h3>'+
-      '<p>出发地：'+escapeHtml(airport)+'；目的地：'+escapeHtml(destination)+'。</p>'+
-      '<div class="transport-options">'+
-      '<article class="transport-card"><h4>🚆 公共交通</h4><p>通常适合预算有限、行李较少且抵达时间合适的旅客。</p><a href="'+directionUrl(airport,destination,'transit')+'" target="_blank" rel="noopener noreferrer">查询公共交通路线</a></article>'+
-      '<article class="transport-card"><h4>🚕 出租车 / 网约车</h4><p>适合夜间抵达、多人同行或携带较多行李；请先查看预计价格。</p><a href="'+directionUrl(airport,destination,'driving')+'" target="_blank" rel="noopener noreferrer">查询驾车路线</a></article>'+
-      '<article class="transport-card"><h4>🚐 预约接送机</h4><p>可提前比较车型、接机等待时间、儿童座椅和取消条款。</p><a href="https://kiwitaxi.tpx.lt/jbmsGg3y" target="_blank" rel="noopener noreferrer">查看接送机服务</a></article>'+
-      '</div><p><a href="'+airportSearch+'" target="_blank" rel="noopener noreferrer">搜索机场到 '+escapeHtml(destination)+' 的交通信息</a></p></section>'+
-      '<section class="card"><h3>🗺️ 地图与景点查询</h3><p><a href="'+mapUrl(destination)+'" target="_blank" rel="noopener noreferrer">在 Google 地图打开目的地</a></p>'+
-      '<p><a href="'+tripSearchUrl(destination+' 必去景点')+'" target="_blank" rel="noopener noreferrer">搜索当地热门景点</a></p>'+
-      '<p><a href="'+tripSearchUrl(destination+' 当地美食 推荐')+'" target="_blank" rel="noopener noreferrer">搜索当地美食推荐</a></p></section>';
+      '<section class="card"><h3>🧭 你的旅行规划概览</h3><div class="trip-meta"><span>'+escapeHtml(destination)+'</span><span>'+days+' 天</span><span>'+escapeHtml(people)+'</span><span>'+paceLabel(pace)+'</span></div>'+
+      '<p><b>兴趣偏好：</b>'+escapeHtml(interestText)+'</p><p><b>住宿预算：</b>'+escapeHtml(hotelBudget)+'</p><p><b>心愿单：</b>'+ (wishes.length?wishes.map(escapeHtml).join('、'):'未填写')+'</p><p>以下是可调整的行程框架和查询入口，不是已预订行程。</p></section>'+
+      '<section class="card"><h3>🗓️ 每日行程时间轴</h3>'+dailyPlan(destination,days,pace,interests,wishes,airport,hotel)+'</section>'+
+      '<section class="card"><h3>🚕 机场到酒店交通指南</h3><p>起点：'+escapeHtml(airport)+'；终点：'+escapeHtml(hotel)+'。</p><div class="transport-options">'+
+      '<article class="transport-card"><h4>🚐 提前约接机</h4><p>适合夜间抵达、多人同行或行李较多；预订前核对车型、等候时间与取消政策。</p><a href="https://kiwitaxi.tpx.lt/jbmsGg3y" target="_blank" rel="noopener noreferrer">查看 Kiwitaxi 接机服务</a></article>'+
+      '<article class="transport-card"><h4>🚕 打车 / 网约车</h4><p>按当地正规平台报价，注意上车点与夜间附加费。</p>'+mapMenu(airport,hotel,'driving','查看打车路线')+'</article>'+
+      '<article class="transport-card"><h4>🚇 地铁 / 公交</h4><p>适合预算有限、行李较少且抵达时间合适的旅客。</p>'+mapMenu(airport,hotel,'transit','查看公共交通')+'</article>'+
+      '<article class="transport-card"><h4>🚶 步行</h4><p>仅在距离短、道路安全且行李适合步行时考虑。</p>'+mapMenu(airport,hotel,'walking','查看步行路线')+'</article>'+
+      '</div><p class="smallprint">后三种方式会打开地图平台选择菜单；实际路线、票价与可用交通方式以当地地图和运营方为准。</p></section>'+
+      '<section class="card"><h3>🏨 住宿区域怎么选</h3><p>'+escapeHtml(stayArea)+'</p><p><a href="'+staySearch+'" target="_blank" rel="noopener noreferrer">搜索 '+escapeHtml(destination)+' 推荐住宿区域</a></p><p><a href="'+hotelSearch+'" target="_blank" rel="noopener noreferrer">按预算查询酒店与房价</a></p><p><a class="button primary-action" href="https://t.ctrip.cn/z2eOu7C" target="_blank" rel="noopener noreferrer">🏨 打开酒店预订入口</a></p><p class="smallprint">请核对税费、押金、取消政策、入住时间和真实评价。</p></section>'+
+      '<section class="card"><h3>✈️ 机票预订入口</h3><p>确认行程日期、行李额度、转机时间和退改规则后再购买。</p><a class="button primary-action" href="https://t.ctrip.cn/eEZVsYy" target="_blank" rel="noopener noreferrer">✈️ 查询 / 预订机票</a></section>'+
+      '<section class="card"><h3>🗺️ 地图与景点查询</h3><p><a href="'+mapUrl(destination)+'" target="_blank" rel="noopener noreferrer">在 Google 地图打开目的地</a></p><p><a href="'+tripSearchUrl(destination+' 必去景点')+'" target="_blank" rel="noopener noreferrer">搜索当地热门景点</a></p><p><a href="'+tripSearchUrl(destination+' 当地美食 推荐')+'" target="_blank" rel="noopener noreferrer">搜索当地美食推荐</a></p></section>';
     results.scrollIntoView({behavior:'smooth',block:'start'});
   }
+  /* 事件委托：重新生成内容后仍有效；只改当前地点，不重绘整张行程 */
+  results?.addEventListener('click',event=>{
+    const swap=event.target.closest('button.swap-location');
+    if(swap){
+      const slot=swap.closest('.timeline-slot');
+      const target=slot?.querySelector('.location-text');
+      if(!target)return;
+      const options=(swap.dataset.alternatives||'').split('|').filter(Boolean);
+      const current=target.textContent.trim();
+      const next=options.find(x=>x!==current)||options[0];
+      if(next){target.textContent=next;swap.dataset.swapText=next;}
+      return;
+    }
+    const toggle=event.target.closest('[data-map-toggle]');
+    if(toggle){
+      const menu=toggle.parentElement?.querySelector('.map-nav-menu');
+      if(!menu)return;
+      const opening=menu.hidden;
+      results.querySelectorAll('.map-nav-menu').forEach(m=>{m.hidden=true;});
+      results.querySelectorAll('[data-map-toggle]').forEach(b=>b.setAttribute('aria-expanded','false'));
+      menu.hidden=!opening;
+      toggle.setAttribute('aria-expanded',String(opening));
+    }
+  });
   document.getElementById('buildTrip')?.addEventListener('click',buildTripPlan);
   showIdeasIfEmpty();
-})();
-</script>
+})();</script>
       <script>
 /* 全球目的地三步筛选器 */
 (function(){
