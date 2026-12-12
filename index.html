@@ -1,11 +1,12 @@
 ```html
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="全球签证分类与旅行规划工具：签证信息、材料清单、费用预算、旅游路线、住宿与机场交通建议。">
-<meta name="theme-color" content="#0f5c48">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="全球签证分类与旅行规划工具：签证信息、材料清单、费用预算、旅游路线、住宿与机场交通建议。" name="description"/>
+<meta content="#0f5c48" name="theme-color"/>
 <title>旅行任意门 | 全球签证与一站式落地规划</title>
 <style>
 :root{color-scheme:light;--bg:#f9f9f6;--card:#fff;--ink:#20312b;--muted:#6d7972;--line:#e7e8e1;--main:#246b57;--accent:#f0bd62;--danger:#a84c3f;--soft:#f0f4ef;--shadow:0 4px 20px rgba(0,0,0,.05)}
@@ -83,8 +84,11 @@ details{background:var(--card);border:1px solid var(--line);border-radius:10px;p
 #tripWishlist{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);resize:vertical}
 @media(max-width:620px){.map-nav-menu{position:relative;top:auto;margin-top:5px}.timeline-slot{padding:10px}.day-one-essentials .button{display:block;margin:7px 0;text-align:center}}
 
-</style>
 
+.visa-nationality-control{margin:14px 0;padding:14px 16px;border:1px solid var(--line,#dce4dc);border-radius:14px;background:#fff}.visa-nationality-control label{display:block;font-weight:700;margin-bottom:8px}.visa-nationality-control select{width:100%;max-width:420px;padding:11px;border:1px solid #ccd6ce;border-radius:10px;background:#fff}.visa-result{line-height:1.75}.visa-result h4{margin:18px 0 8px;color:var(--main,#285b45)}.visa-result ul,.visa-result ol{padding-left:24px}.visa-result li{margin:6px 0}.official-links{margin-top:20px;padding:16px;border:1px solid #cbdccf;border-radius:14px;background:#f4f8f4}.official-links a{font-weight:700;text-decoration:underline}.visa-result .notice{margin:12px 0;padding:12px 14px;border-radius:10px;background:#f7f5ed}
+
+.booking-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:14px 0}.booking-card{border:1px solid var(--line,#dce3ec);border-radius:14px;padding:16px;background:var(--surface,#fff)}.booking-card h4{margin:0 0 8px}.booking-card p{font-size:.94rem}.booking-card .button,.booking-card a.button{display:inline-block;margin:5px 6px 5px 0}.booking-meta{font-size:.88rem;color:var(--muted,#667085)}.visa-status{border-left:4px solid #16a34a;padding:12px 14px;background:#effaf3;border-radius:8px;margin:12px 0}.visa-status.need{border-left-color:#d97706;background:#fff8e8}.visa-status.info{border-left-color:#2563eb;background:#eff6ff}.visa-specific{border:1px solid var(--line,#dce3ec);border-radius:12px;padding:14px;margin:12px 0}.visa-specific h4{margin-top:0}.visa-country-note{font-size:.9rem;color:var(--muted,#667085)}
+</style>
 <style>
 .visa-material-reminder{margin:22px 0 12px;padding:14px 16px;border-left:4px solid var(--main);background:var(--soft);color:var(--ink);border-radius:12px;font-weight:600;line-height:1.7}
 .budget-next-step{margin:0 0 18px;text-align:center}
@@ -110,8 +114,6 @@ details{background:var(--card);border:1px solid var(--line);border-radius:10px;p
 }
 
 </style>
-
-
 <style>
 :root{color-scheme:light;--bg:#f9f9f6;--card:#fff;--shadow:0 4px 20px rgba(0,0,0,.05)}
 body{background:var(--bg)}
@@ -155,33 +157,25 @@ button:hover,.button:hover{filter:brightness(1.06);transform:translateY(-2px);bo
 @media(max-width:650px){.mode-cards{grid-template-columns:1fr}.mode-cards p{min-height:0}.status-strip{font-size:12px;gap:7px}.survival-card{padding-left:16px;padding-right:16px}}
 @media(prefers-reduced-motion:reduce){.live-dot{animation:none}.card,.notice,.calc,.idea-card,.transport-card,.trip-image-card,.survival-card,button,.button{transition:none!important}.card:hover,.idea-card:hover,.transport-card:hover,.trip-image-card:hover,.survival-card:hover{transform:none}}
 </style>
-
 </head>
-
-
-
-  <body>  
+<body>
 <div class="status-strip" role="status"><span>🌍 全球出境游研发测试中</span><i aria-hidden="true">·</i><span>🏡 国内游排队开发中</span><nav aria-label="页面快捷导航" class="screen-reader-nav">
 <a href="#overview">首页概览</a><a href="#global-category">签证类型</a><a href="#travel-guide">旅游导览</a><a href="#other-destinations">国家签证目录</a><a href="#calculator">通用预算工具</a><a href="#safety">风险提示</a><a href="#other-destinations">全球目的地</a>
 </nav></div>
-
 <main>
-
-
 <header id="overview">
-<svg class="hero-art" viewBox="0 0 900 210" role="img" aria-label="南半球海岸与山脉插画"><rect width="900" height="210" fill="#c7e9ed"/><circle cx="730" cy="48" r="28" fill="#ffcf3f"/><path d="M0 150 170 48 315 150 475 65 650 150 790 85 900 150V210H0Z" fill="#76a88e"/><path d="M0 160Q180 130 330 166T650 160T900 166V210H0Z" fill="#0f5c48"/><path d="M390 210 440 145 460 145 520 210Z" fill="#e7d9b6"/></svg>
+<svg aria-label="南半球海岸与山脉插画" class="hero-art" role="img" viewbox="0 0 900 210"><rect fill="#c7e9ed" height="210" width="900"></rect><circle cx="730" cy="48" fill="#ffcf3f" r="28"></circle><path d="M0 150 170 48 315 150 475 65 650 150 790 85 900 150V210H0Z" fill="#76a88e"></path><path d="M0 160Q180 130 330 166T650 160T900 166V210H0Z" fill="#0f5c48"></path><path d="M390 210 440 145 460 145 520 210Z" fill="#e7d9b6"></path></svg>
 <h1>🌍 旅行任意门</h1>
 <p class="lead hero-subtitle">一个独立开发者的心血之作：把全球签证与落地规划，塞进一个网页里。</p>
-<div class="live-badge"><span class="live-dot" aria-hidden="true"></span>数据实时维护中</div>
-<a class="klook-cta" href="https://klook.tpx.lt/o7QtY3pG" target="_blank" rel="noopener noreferrer"><span class="klook-cta-kicker">旅行优惠 · 门票 · 一日游 · 当地体验</span><strong>点击这里搜索全球特价门票与行程</strong><span class="klook-cta-sub">打开 Klook，查找目的地门票、交通票券和特色行程</span></a>
-<div class="notice"><b>资料基准日：2026 年 12 月 10 日。</b><br>签证政策、名额、费用、工资标准和申请窗口可能随时变化。本文是信息整理与准备清单，不是移民法律意见；提交申请前必须逐项查看官方网页及你的个人签证条件。</div>
+<div class="live-badge"><span aria-hidden="true" class="live-dot"></span>数据实时维护中</div>
+<a class="klook-cta" href="https://klook.tpx.lt/o7QtY3pG" rel="noopener noreferrer" target="_blank"><span class="klook-cta-kicker">旅行优惠 · 门票 · 一日游 · 当地体验</span><strong>点击这里搜索全球特价门票与行程</strong><span class="klook-cta-sub">打开 Klook，查找目的地门票、交通票券和特色行程</span></a>
+<div class="notice"><b>资料基准日：2026 年 12 月 10 日。</b><br/>签证政策、名额、费用、工资标准和申请窗口可能随时变化。本文是信息整理与准备清单，不是移民法律意见；提交申请前必须逐项查看官方网页及你的个人签证条件。</div>
 <div class="grid mode-cards">
 <div class="card"><span class="pill">🌴 旅行主线</span><h3>🌴 旅游签证：纯玩不踩坑攻略</h3><p>快速了解入境要求、签证材料、旅行预算与停留安排；再用导游式规划器生成目的地灵感、每日路线、住宿区域和机场交通。</p><a href="#travel-guide">开始规划旅行 →</a></div>
 <div class="card"><span class="pill">💼 工作主线</span><h3>💼 工作签证：合法工作与落地规划</h3><p>查看不同国家的工作许可类别、雇主要求、申请材料与落地成本；WHV 作为可选的青年工作旅行专题单独收纳。</p><a href="#global-category">查看各国工作签证资料 →</a><details class="secondary-paths"><summary>其他长期规划与进阶专题（可选）</summary><p><a href="#visa">查看澳新 WHV 专题 →</a></p><p>数字游民 / 长期停留：规划停留期限、收入证明、保险、住宿网络和月度预算；注意远程工作许可不等于当地就业许可。<a href="#other-destinations">查看国家/地区资料 →</a></p><p>留学后工作 / 其他工作签：从目标国家、学历、雇主、岗位与许可条件入手，梳理求职衔接和搬迁成本。<a href="#future">查看长期路径 →</a></p></details></div>
 </div>
 </header>
-
-<section id="global-category" class="destination-overview">
+<section class="destination-overview" id="global-category">
 <h2>先选目的地，再选签证类型</h2>
 <p class="lead">以旅游签证和工作签证为主。先选大洲和国家/地区，再查看对应类别；WHV 进阶专题放在下方，不占主流程。</p>
 <div class="card destination-controls">
@@ -189,50 +183,50 @@ button:hover,.button:hover{filter:brightness(1.06);transform:translateY(-2px);bo
 <label for="continentFilter">第 1 步｜选择大洲
 <select id="continentFilter"><option value="">请选择大洲</option><option value="asia">亚洲</option><option value="europe">欧洲</option><option value="north-america">北美洲</option><option value="south-america">南美洲</option><option value="africa">非洲</option><option value="oceania">大洋洲</option></select></label>
 <label for="countryFilter">第 2 步｜选择国家/地区
-<select id="countryFilter" disabled><option value="">请先选择大洲</option></select></label>
+<select disabled="" id="countryFilter"><option value="">请先选择大洲</option></select></label>
 <label for="visaTypeFilter">第 3 步｜选择签证类型
-<select id="visaTypeFilter" disabled><option value="">请先选择国家/地区</option><option value="tourism">🌴 旅游签证</option><option value="work">💼 工作签证</option></select></label>
+<select disabled="" id="visaTypeFilter"><option value="">请先选择国家/地区</option><option value="tourism">🌴 旅游签证</option><option value="work">💼 工作签证</option></select></label>
 </div>
-<div id="visaResult" class="card visa-result" aria-live="polite"><h3 id="visaResultTitle">从大洲开始选择</h3><p id="visaResultBody">选择国家后，可优先查看旅游签证或工作签证资料。澳新 WHV 进阶内容已单独收纳在下方专题。</p></div>
+<div class="visa-nationality-control"><label for="passportNationality">你的护照签发国家/地区（影响免签资格与材料清单）</label><select id="passportNationality"><option value="">暂不选择｜先看通用要求</option><option>中国</option><option>中国香港</option><option>中国澳门</option><option>日本</option><option>韩国</option><option>新加坡</option><option>马来西亚</option><option>美国</option><option>加拿大</option><option>英国</option><option>澳大利亚</option><option>新西兰</option><option>其他国家/地区</option></select><p class="smallprint">签证是否需要申请、可否电子签或免签，首先取决于护照国籍；不选国籍时，下面展示完整准备清单和目的地官方查询入口。</p></div>
+<div aria-live="polite" class="card visa-result" id="visaResult"><h3 id="visaResultTitle">从大洲开始选择</h3><p id="visaResultBody">选择国家后，可优先查看旅游签证或工作签证资料。澳新 WHV 进阶内容已单独收纳在下方专题。</p></div>
 </div>
 </section>
-
-<section id="travel-guide" class="travel-guide">
+<section class="travel-guide" id="travel-guide">
 <h2>旅游模式｜目的地推荐与导游式行程规划</h2>
 <p class="lead">可以告诉我们你想去哪里，也可以先选旅行偏好。系统会整理目的地灵感、每日行程、住宿区域建议，以及机场到住宿的多种交通路线。所有交通方式由你自己选择。</p>
 <div class="card">
-  <h3>第一步：告诉我们你的旅行想法</h3>
-  <div class="two">
-    <label>想去的国家/城市/景点（可留空让系统推荐）<input id="tripDestination" placeholder="例如：日本东京、意大利、想看海的地方"></label>
-    <label>从哪里出发 / 抵达机场<input id="tripAirport" placeholder="例如：成田国际机场 NRT"></label>
-    <label>酒店名称 / 地址（用于机场导航，可稍后填写）<input id="tripHotelAddress" placeholder="例如：巴黎歌剧院附近酒店或具体地址"></label>
-    <label>旅行天数<input id="tripDays" type="number" min="1" max="30" value="5"></label>
-    <label>住宿预算（每晚，金额和币种）<input id="tripHotelBudget" placeholder="例如：¥500–800 / 晚"></label>
-    <label>同行人数<select id="tripPeople"><option>1 人</option><option selected>2 人</option><option>3 人</option><option>4 人</option><option>5 人及以上</option></select></label>
-    <label>旅行节奏<select id="tripPace"><option value="easy">轻松慢游</option><option value="balanced" selected>经典均衡</option><option value="packed">特种兵打卡</option></select></label>
-  </div>
-  <label>旅行心愿单（每行一个，最多采用前 3 项）<small>例如：埃菲尔铁塔夜景、卢浮宫、塞纳河游船。系统会尽量安排在中间天数的下午。</small><textarea id="tripWishlist" rows="3" placeholder="写下这趟旅行最想完成的 1–3 件事"></textarea></label>
-  <p><b>你喜欢的旅行内容（可多选）</b></p>
-  <div class="interest-list">
-    <label><input type="checkbox" name="tripInterest" value="culture" checked> 历史文化 / 博物馆</label>
-    <label><input type="checkbox" name="tripInterest" value="food" checked> 美食 / 夜市</label>
-    <label><input type="checkbox" name="tripInterest" value="nature"> 自然风景 / 徒步</label>
-    <label><input type="checkbox" name="tripInterest" value="shopping"> 购物 / 潮流</label>
-    <label><input type="checkbox" name="tripInterest" value="family"> 亲子 / 轻松体验</label>
-    <label><input type="checkbox" name="tripInterest" value="photo"> 网红景点 / 拍照</label>
-  </div>
-  <div class="button-row"><button type="button" id="recommendTrip">推荐我去哪里</button><button type="button" id="buildTrip" class="primary-action">生成我的行程</button></div>
-  <div id="destinationIdeas" class="idea-grid" aria-live="polite"></div>
+<h3>第一步：告诉我们你的旅行想法</h3>
+<div class="two">
+<label>想去的国家/城市/景点（可留空让系统推荐）<input id="tripDestination" placeholder="例如：日本东京、意大利、想看海的地方"/></label>
+<label>从哪里出发 / 抵达机场<input id="tripAirport" placeholder="例如：成田国际机场 NRT"/></label>
+<label>酒店名称 / 地址（用于机场导航，可稍后填写）<input id="tripHotelAddress" placeholder="例如：巴黎歌剧院附近酒店或具体地址"/></label>
+<label>旅行天数<input id="tripDays" max="30" min="1" type="number" value="5"/></label>
+<label>出发日期<input id="tripStartDate" type="date"/></label>
+<label>返程日期<input id="tripEndDate" type="date"/></label>
+<label>住宿预算（每晚，金额和币种）<input id="tripHotelBudget" placeholder="例如：¥500–800 / 晚"/></label>
+<label>机票偏好<select id="tripFlightPreference"><option value="不限">不限｜优先综合性价比</option><option value="直飞">尽量直飞</option><option value="少转机">少转机</option><option value="低价优先">低价优先</option><option value="行李额度优先">行李额度优先</option></select></label>
+<label>酒店偏好<select id="tripHotelPreference"><option value="交通方便">交通方便</option><option value="经济型">经济型 / 青旅</option><option value="舒适型">舒适型</option><option value="高档酒店">高档酒店</option><option value="亲子友好">亲子友好</option></select></label>
+<label>同行人数<select id="tripPeople"><option>1 人</option><option selected="">2 人</option><option>3 人</option><option>4 人</option><option>5 人及以上</option></select></label>
+<label>旅行节奏<select id="tripPace"><option value="easy">轻松慢游</option><option selected="" value="balanced">经典均衡</option><option value="packed">特种兵打卡</option></select></label>
 </div>
-<div id="tripResults" aria-live="polite">
-  <div class="notice">填写目的地或点击“推荐我去哪里”，再生成行程。你可以随时修改输入并重新生成。</div>
+<label>旅行心愿单（每行一个，最多采用前 3 项）<small>例如：埃菲尔铁塔夜景、卢浮宫、塞纳河游船。系统会尽量安排在中间天数的下午。</small><textarea id="tripWishlist" placeholder="写下这趟旅行最想完成的 1–3 件事" rows="3"></textarea></label>
+<p><b>你喜欢的旅行内容（可多选）</b></p>
+<div class="interest-list">
+<label><input checked="" name="tripInterest" type="checkbox" value="culture"/> 历史文化 / 博物馆</label>
+<label><input checked="" name="tripInterest" type="checkbox" value="food"/> 美食 / 夜市</label>
+<label><input name="tripInterest" type="checkbox" value="nature"/> 自然风景 / 徒步</label>
+<label><input name="tripInterest" type="checkbox" value="shopping"/> 购物 / 潮流</label>
+<label><input name="tripInterest" type="checkbox" value="family"/> 亲子 / 轻松体验</label>
+<label><input name="tripInterest" type="checkbox" value="photo"/> 网红景点 / 拍照</label>
+</div>
+<div class="button-row"><button id="recommendTrip" type="button">推荐我去哪里</button><button class="primary-action" id="buildTrip" type="button">生成我的行程</button></div>
+<div aria-live="polite" class="idea-grid" id="destinationIdeas"></div>
+</div>
+<div aria-live="polite" id="tripResults">
+<div class="notice">填写目的地或点击“推荐我去哪里”，再生成行程。你可以随时修改输入并重新生成。</div>
 </div>
 <div class="notice smallprint"><b>价格与实时性说明：</b>此工具不会伪造实时车费、班次或酒店价格。地图链接用于查询当日路线和预计时间；票价/车费如未有可核实数据，会明确标为“需查询”，并提供可自行填写的预算栏。酒店区域是选址建议，不代表已核验房态或已预订。</div>
 </section>
-
-
-
-
 <details class="whv-reference"><summary>🧳 WHV 进阶专题｜澳大利亚 / 新西兰（可选，不是主线）</summary>
 <p class="whv-intro">WHV 适合符合年龄、国籍和项目条件的人群。本专题保留澳新资格、申请、工作权益与官方入口，日常旅游签证和一般工作签证无需阅读这一部分。</p>
 <details class="whv-more"><summary>展开完整 WHV 指南（资格、材料、求职、续签与官方链接）</summary>
@@ -252,7 +246,7 @@ button:hover,.button:hover{filter:brightness(1.06);transform:translateY(-2px);bo
 <tr><td>工作限制</td><td>通常同一雇主最多工作 6 个月，除非适用豁免或获批准；以签证条件为准</td><td>临时工作；同一雇主最多 6 个月；不能做永久职位或经营企业</td></tr>
 <tr><td>学习限制</td><td>通常最多学习/培训 4 个月</td><td>最多学习/培训 6 个月</td></tr>
 </table></div>
-<div class="notice danger"><b>重要：不要把资格自测当成签证批准。</b><br>年龄、学历、英语、资金、健康、品格、过往签证记录、申请地点和真实访问目的都可能影响结果。任何一项不确定，都应查官方细则或咨询持牌专业人士。</div>
+<div class="notice danger"><b>重要：不要把资格自测当成签证批准。</b><br/>年龄、学历、英语、资金、健康、品格、过往签证记录、申请地点和真实访问目的都可能影响结果。任何一项不确定，都应查官方细则或咨询持牌专业人士。</div>
 <h3>澳洲 462：2026–27 中国抽签状态</h3>
 <ul>
 <li>中国护照首签抽签登记期：2026 年 6 月 4 日至 6 月 25 日，已关闭。</li>
@@ -270,17 +264,15 @@ button:hover,.button:hover{filter:brightness(1.06);transform:translateY(-2px);bo
 <tr><td>2027-03-01 起</td><td>二签指定工作要求从 3 个月提高为 4 个月（官方以 120 天表述）；三签指定工作要求为 6 个月，具体按官方规则计算。</td></tr>
 </table></div>
 <p class="smallprint">过渡安排及新制度细节可能更新。尤其注意：新制度的登记开放日期、邀请日期、指定工作完成时间和正式递交日期是不同概念。请以澳洲内政部最新公告为准。</p>
-
 <h3>资格自测（仅供初步筛查）</h3>
 <div class="card">
-<div class="two"><label>选择国家<select id="country"><option value="au">澳大利亚 462</option><option value="nz">新西兰 China WHV</option></select></label><label>年龄<input id="age" type="number" min="0" max="100" placeholder="填写当前年龄"></label></div>
-<div id="quiz" class="checklist"></div>
+<div class="two"><label>选择国家<select id="country"><option value="au">澳大利亚 462</option><option value="nz">新西兰 China WHV</option></select></label><label>年龄<input id="age" max="100" min="0" placeholder="填写当前年龄" type="number"/></label></div>
+<div class="checklist" id="quiz"></div>
 <button id="checkEligibility" type="button">检查我的准备情况</button>
-<p id="quizResult" role="status" aria-live="polite"></p>
+<p aria-live="polite" id="quizResult" role="status"></p>
 <p class="smallprint">勾选表示你认为自己符合或已准备好，并非系统核验。正式资格以移民局审查为准。</p>
 </div>
 </section>
-
 <section id="process">
 <h2>二、申请流程与材料清单</h2>
 <h3>澳洲 462 首签申请流程</h3>
@@ -311,10 +303,9 @@ button:hover,.button:hover{filter:brightness(1.06);transform:translateY(-2px);bo
 <p><b>新西兰专项</b></p>
 <div id="nzList"></div>
 <p class="smallprint">勾选状态保存在当前浏览器的 localStorage；换设备或清除浏览器数据可能丢失。不要在公共电脑保存敏感材料。</p>
-<button type="button" id="clearChecks">清空本页勾选</button>
+<button id="clearChecks" type="button">清空本页勾选</button>
 </div>
 </section>
-
 <section id="specified">
 <h2>三、澳洲 462 指定工作（Specified Work）</h2>
 <p>指定工作是申请澳洲二签/三签时可能需要满足的工作条件。它不是“只要去农场工作就一定算”。必须同时核对行业类别、实际工作内容、工作地点/邮编、雇佣关系、工资合规和工作日期。</p>
@@ -328,10 +319,9 @@ button:hover,.button:hover{filter:brightness(1.06);transform:translateY(-2px);bo
 <tr><td>自然灾害恢复工作</td><td>必须是官方认可的受灾地区和规定时期内的相关恢复工作。</td></tr>
 </table></div>
 <div class="notice"><b>工作前必须做的 6 件事</b><ol><li>打开官方 Specified Work 页面，核对行业定义。</li><li>用官方邮编/地区规则核对工作地点，不只看城市名字。</li><li>向雇主确认 ABN、公司名称、工作地址和岗位职责。</li><li>保留合同、工资单、银行入账、排班、工时记录及税务记录。</li><li>确认工资符合澳洲法律和适用 Award，不接受无薪试工或非法现金工资。</li><li>在申请续签前重新核对天数计算方式和最新规则。</li></ol></div>
-<p><a href="https://immi.homeaffairs.gov.au/what-we-do/whm-program/specified-work-conditions/specified-work-462" target="_blank" rel="noopener">澳洲内政部：462 指定工作官方说明</a></p>
+<p><a href="https://immi.homeaffairs.gov.au/what-we-do/whm-program/specified-work-conditions/specified-work-462" rel="noopener" target="_blank">澳洲内政部：462 指定工作官方说明</a></p>
 <p class="smallprint">本页不提供“合格邮编白名单”，因为邮编和认可地区规则可能变化，且工作内容也必须符合定义。请直接使用官方页面核对。</p>
 </section>
-
 <section id="jobs">
 <h2>四、工作类型、求职渠道与劳动权益</h2>
 <div class="table-wrap"><table>
@@ -344,14 +334,13 @@ button:hover,.button:hover{filter:brightness(1.06);transform:translateY(-2px);bo
 </table></div>
 <h3>常见求职渠道</h3>
 <ul>
-<li>澳洲：<a href="https://www.seek.com.au/" target="_blank" rel="noopener">SEEK</a>、<a href="https://www.backpackerjobboard.com.au/" target="_blank" rel="noopener">Backpacker Job Board</a>、<a href="https://www.workforceaustralia.gov.au/" target="_blank" rel="noopener">Workforce Australia</a>。</li>
-<li>新西兰：<a href="https://www.seek.co.nz/" target="_blank" rel="noopener">SEEK NZ</a>、<a href="https://www.trademe.co.nz/a/jobs" target="_blank" rel="noopener">Trade Me Jobs</a>、<a href="https://www.picknz.co.nz/" target="_blank" rel="noopener">PickNZ</a>。</li>
+<li>澳洲：<a href="https://www.seek.com.au/" rel="noopener" target="_blank">SEEK</a>、<a href="https://www.backpackerjobboard.com.au/" rel="noopener" target="_blank">Backpacker Job Board</a>、<a href="https://www.workforceaustralia.gov.au/" rel="noopener" target="_blank">Workforce Australia</a>。</li>
+<li>新西兰：<a href="https://www.seek.co.nz/" rel="noopener" target="_blank">SEEK NZ</a>、<a href="https://www.trademe.co.nz/a/jobs" rel="noopener" target="_blank">Trade Me Jobs</a>、<a href="https://www.picknz.co.nz/" rel="noopener" target="_blank">PickNZ</a>。</li>
 </ul>
 <h3>面试前问清楚</h3>
 <ul><li>工资是时薪还是计件？最低保障如何计算？</li><li>每周大概有多少小时？淡季是否停工？</li><li>住宿是否强制？房租、水电、押金和交通如何扣费？</li><li>是否提供书面合同、工资单和税务记录？</li><li>如果涉及澳洲续签，雇主能否提供真实工作地址、岗位职责和工资记录？</li></ul>
-<div class="notice danger"><b>劳动权益底线</b><br>不要把护照交给雇主保管；不要为“买工作”或“保证续签”支付费用；不要接受虚假工时或伪造工资单；保留合同、工资单、银行流水和工作记录。雇主或中介承诺“包二签/包 PR”时要高度警惕。</div>
+<div class="notice danger"><b>劳动权益底线</b><br/>不要把护照交给雇主保管；不要为“买工作”或“保证续签”支付费用；不要接受虚假工时或伪造工资单；保留合同、工资单、银行流水和工作记录。雇主或中介承诺“包二签/包 PR”时要高度警惕。</div>
 </section>
-
 <section id="living">
 <h2>五、住房、饮食、交通与生活成本</h2>
 <p>以下是帮助做预算的粗略区间，不是实时租金或官方统计。城市、季节、房型、是否包水电和个人生活习惯都会造成明显差异。</p>
@@ -369,7 +358,6 @@ button:hover,.button:hover{filter:brightness(1.06);transform:translateY(-2px);bo
 <h3>交通与驾车</h3>
 <ul><li>澳新均靠左行驶；开车前熟悉当地道路规则、环岛、限速和酒驾法规。</li><li>中国驾照是否可使用、是否需要 NAATI 翻译或国际驾驶许可，取决于国家/州/地区规则；出发前查看当地交通主管部门。</li><li>购买二手车前查车辆登记、事故/欠款记录、道路适用检验、保险、维修成本和过户手续。</li><li>偏远地区工作先确认雇主接送、公共交通、油费和通勤时间，不要到了现场才发现无法上班。</li></ul>
 </section>
-
 <section id="arrival">
 <h2>六、落地后办理事项</h2>
 <div class="table-wrap"><table>
@@ -382,40 +370,38 @@ button:hover,.button:hover{filter:brightness(1.06);transform:translateY(-2px);bo
 </table></div>
 <h3>落地第一周 checklist</h3>
 <div class="card checklist" id="arrivalList">
-<label><input type="checkbox" data-key="arr-phone">购买本地 SIM 卡并保存紧急联系人</label>
-<label><input type="checkbox" data-key="arr-bank">开立银行账户并确认收款信息</label>
-<label><input type="checkbox" data-key="arr-tax">申请 TFN 或 IRD 税号</label>
-<label><input type="checkbox" data-key="arr-address">保存住址、雇主地址和紧急联系方式</label>
-<label><input type="checkbox" data-key="arr-insurance">确认医疗/旅行保险已生效、保障范围清楚</label>
-<label><input type="checkbox" data-key="arr-cv">准备英文简历、推荐人和工作经历证明</label>
-<label><input type="checkbox" data-key="arr-transport">确认上班路线、夜间交通和备用出行方案</label>
-<label><input type="checkbox" data-key="arr-visa">保存电子签证、批签信和签证条件副本</label>
+<label><input data-key="arr-phone" type="checkbox"/>购买本地 SIM 卡并保存紧急联系人</label>
+<label><input data-key="arr-bank" type="checkbox"/>开立银行账户并确认收款信息</label>
+<label><input data-key="arr-tax" type="checkbox"/>申请 TFN 或 IRD 税号</label>
+<label><input data-key="arr-address" type="checkbox"/>保存住址、雇主地址和紧急联系方式</label>
+<label><input data-key="arr-insurance" type="checkbox"/>确认医疗/旅行保险已生效、保障范围清楚</label>
+<label><input data-key="arr-cv" type="checkbox"/>准备英文简历、推荐人和工作经历证明</label>
+<label><input data-key="arr-transport" type="checkbox"/>确认上班路线、夜间交通和备用出行方案</label>
+<label><input data-key="arr-visa" type="checkbox"/>保存电子签证、批签信和签证条件副本</label>
 </div>
 <h3>租房注意事项</h3>
 <ul><li>尽量实地或视频看房，确认房东/中介身份和实际地址。</li><li>书面确认租金、押金、账单、入住人数、退租通知期和退款规则。</li><li>不要未看房就向陌生个人转账；保存付款凭证。</li><li>入住当天拍摄房间、家具和已有损坏情况。</li></ul>
 </section>
-
 <section id="calculator">
 <h2>旅行 / 工作 / 长期停留预算计算器</h2>
 <p>适用于旅游、留学、工作或长期停留的个人预算估算。可自行填写当地收入、税率和生活成本；结果仅为你输入数据的算术估算，不代表当地工资或税务标准。</p>
 <div class="calc">
 <label>预算币种<select id="calcCountry"><option value="JPY">日元 JPY</option><option value="USD">美元 USD</option><option value="EUR">欧元 EUR</option><option value="GBP">英镑 GBP</option><option value="CAD">加拿大元 CAD</option><option value="AUD">澳大利亚元 AUD</option><option value="NZD">新西兰元 NZD</option><option value="CNY">人民币 CNY</option><option value="OTHER">其他当地币种</option></select></label>
-<label>每周税前收入（当地币）<input id="weeklyGross" type="number" min="0" value=""></label>
-<label>估算综合扣税比例（%）<input id="taxRate" type="number" min="0" max="60" value=""></label>
-<label>每周房租（当地币）<input id="rent" type="number" min="0" value=""></label>
-<label>每周饮食（当地币）<input id="foodCost" type="number" min="0" value=""></label>
-<label>每周交通（当地币）<input id="transportCost" type="number" min="0" value=""></label>
-<label>每周手机/日用品/其他（当地币）<input id="otherCost" type="number" min="0" value=""></label>
-<label>一年实际工作周数<input id="workWeeks" type="number" min="0" max="52" value=""></label>
-<label>汇率估算：1 当地币 = 人民币（可自行修改）<input id="fx" type="number" min="0" step="0.01" value="0.047"></label>
-<label>目前存款（人民币）<input id="savings" type="number" min="0" value=""></label>
-<label>机票及行李（人民币）<input id="flight" type="number" min="0" value=""></label>
-<label>签证/保险/体检等一次性费用（人民币）<input id="startup" type="number" min="0" value=""></label>
-<output id="budgetOutput" aria-live="polite">输入数据后自动计算。</output>
+<label>每周税前收入（当地币）<input id="weeklyGross" min="0" type="number" value=""/></label>
+<label>估算综合扣税比例（%）<input id="taxRate" max="60" min="0" type="number" value=""/></label>
+<label>每周房租（当地币）<input id="rent" min="0" type="number" value=""/></label>
+<label>每周饮食（当地币）<input id="foodCost" min="0" type="number" value=""/></label>
+<label>每周交通（当地币）<input id="transportCost" min="0" type="number" value=""/></label>
+<label>每周手机/日用品/其他（当地币）<input id="otherCost" min="0" type="number" value=""/></label>
+<label>一年实际工作周数<input id="workWeeks" max="52" min="0" type="number" value=""/></label>
+<label>汇率估算：1 当地币 = 人民币（可自行修改）<input id="fx" min="0" step="0.01" type="number" value="0.047"/></label>
+<label>目前存款（人民币）<input id="savings" min="0" type="number" value=""/></label>
+<label>机票及行李（人民币）<input id="flight" min="0" type="number" value=""/></label>
+<label>签证/保险/体检等一次性费用（人民币）<input id="startup" min="0" type="number" value=""/></label>
+<output aria-live="polite" id="budgetOutput">输入数据后自动计算。</output>
 <p class="smallprint" style="grid-column:1/-1">计算逻辑：按每周税前收入乘以工作周数，再扣除你填写的估算税率和全年生活支出。未计入失业空档、押金损失、买车、维修、医疗自付额、汇率波动及突发回国费用。建议另留至少 2–3 个月生活费作为应急金。</p>
 </div>
 </section>
-
 <section id="future">
 <h2>八、WHV 之后的长期身份规划</h2>
 <p><b>WHV 是临时打工度假签证，不是永久居留签证，也不自动转 PR。</b>能否转向长期工作或居留，取决于职业、资历、英语、雇主、工资、年龄、职业评估和当时政策。</p>
@@ -431,7 +417,6 @@ button:hover,.button:hover{filter:brightness(1.06);transform:translateY(-2px);bo
 <ul><li>英文简历、学历、职业资格证书及正规英文翻译。</li><li>雇佣合同、岗位说明、工资单、银行工资入账、税务记录。</li><li>可核实的工作日期、工时、雇主联系方式和推荐信。</li><li>英语考试成绩、职业注册、技能评估所需的培训和工作证明。</li><li>签证批签信、出入境记录、住址和保险记录。</li></ul>
 <div class="notice">建议把“攒钱回国”“继续 WHV”“寻找合规长期工作”“读书转专业”作为不同方案分别计算成本与成功条件。不要为了一个未经核实的 PR 承诺支付中介费或接受虚假雇佣。</div>
 </section>
-
 <section id="safety">
 <h2>九、常见骗局、健康与人身安全</h2>
 <details><summary>求职诈骗</summary><ul><li>声称付费即可保证工作、续签或 PR。</li><li>要求先交押金、培训费、介绍费或购买虚假工时。</li><li>拒绝提供雇主名称、ABN（澳洲）、工作地址、书面合同或工资单。</li><li>要求交出护照、银行卡或网银密码。</li></ul></details>
@@ -439,55 +424,53 @@ button:hover,.button:hover{filter:brightness(1.06);transform:translateY(-2px);bo
 <details><summary>日常与户外安全</summary><ul><li>夜班尽量结伴，提前确认末班车和安全回家方式。</li><li>海边遵守救生旗和当地警示；强紫外线环境注意防晒和补水。</li><li>偏远地区出行提前告知同行者路线和预计返回时间。</li><li>澳洲紧急电话 000；新西兰紧急电话 111。</li></ul></details>
 <details><summary>入境检疫</summary><ul><li>澳新对食品、动植物、木制品和户外装备检疫严格。</li><li>不确定是否可携带时，主动申报并听从边检/检疫人员指示。</li><li>不要隐瞒或随意携带肉类、种子、植物、蜂蜜、泥土和露营装备上的泥土。</li></ul></details>
 </section>
-
 <section id="official">
 <h2>十、官方签证与权益网站（建议收藏）</h2>
 <h3>澳大利亚</h3>
 <ul>
-<li><a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-462" target="_blank" rel="noopener">澳洲内政部：Work and Holiday visa subclass 462 总览</a></li>
-<li><a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-462/first-work-holiday-462" target="_blank" rel="noopener">澳洲 462 首签：学历、Functional English、资金与申请步骤</a></li>
-<li><a href="https://immi.homeaffairs.gov.au/what-we-do/whm-program/latest-news/new-work-and-holiday-subclass-462-visa-pre-application-process" target="_blank" rel="noopener">澳洲 462 首签抽签：登记窗口、选取日期和规则</a></li>
-<li><a href="https://immi.homeaffairs.gov.au/what-we-do/whm-program/specified-work-conditions/specified-work-462" target="_blank" rel="noopener">澳洲 462 指定工作行业与地区</a></li>
-<li><a href="https://immi.homeaffairs.gov.au/what-we-do/whm-program/latest-news" target="_blank" rel="noopener">澳洲 WHM 最新公告</a></li>
-<li><a href="https://immi.homeaffairs.gov.au/visas/working-in-australia/work-rights-and-exploitation" target="_blank" rel="noopener">澳洲工作权利与剥削防范</a></li>
-<li><a href="https://www.fairwork.gov.au/" target="_blank" rel="noopener">Fair Work Ombudsman：工资与劳动权益</a></li>
-<li><a href="https://www.ato.gov.au/" target="_blank" rel="noopener">Australian Taxation Office：税务与 TFN</a></li>
+<li><a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-462" rel="noopener" target="_blank">澳洲内政部：Work and Holiday visa subclass 462 总览</a></li>
+<li><a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-462/first-work-holiday-462" rel="noopener" target="_blank">澳洲 462 首签：学历、Functional English、资金与申请步骤</a></li>
+<li><a href="https://immi.homeaffairs.gov.au/what-we-do/whm-program/latest-news/new-work-and-holiday-subclass-462-visa-pre-application-process" rel="noopener" target="_blank">澳洲 462 首签抽签：登记窗口、选取日期和规则</a></li>
+<li><a href="https://immi.homeaffairs.gov.au/what-we-do/whm-program/specified-work-conditions/specified-work-462" rel="noopener" target="_blank">澳洲 462 指定工作行业与地区</a></li>
+<li><a href="https://immi.homeaffairs.gov.au/what-we-do/whm-program/latest-news" rel="noopener" target="_blank">澳洲 WHM 最新公告</a></li>
+<li><a href="https://immi.homeaffairs.gov.au/visas/working-in-australia/work-rights-and-exploitation" rel="noopener" target="_blank">澳洲工作权利与剥削防范</a></li>
+<li><a href="https://www.fairwork.gov.au/" rel="noopener" target="_blank">Fair Work Ombudsman：工资与劳动权益</a></li>
+<li><a href="https://www.ato.gov.au/" rel="noopener" target="_blank">Australian Taxation Office：税务与 TFN</a></li>
 </ul>
 <h3>新西兰</h3>
 <ul>
-<li><a href="https://www.immigration.govt.nz/visas/china-working-holiday-visa/" target="_blank" rel="noopener">Immigration New Zealand：中国打工度假签证官方页面</a></li>
-<li><a href="https://www.immigration.govt.nz/" target="_blank" rel="noopener">Immigration New Zealand：签证与政策总入口</a></li>
-<li><a href="https://www.immigration.govt.nz/visas/china-working-holiday-visa/" target="_blank" rel="noopener">新西兰中国 WHV：英语、学历、资金、保险和入境条件</a></li>
-<li><a href="https://www.immigration.govt.nz/process-to-apply/applying-for-a-visa/providing-evidence-and-documents-to-support-your-visa-application/english-language-requirements/english-language-requirements-for-some-working-holiday-visas/" target="_blank" rel="noopener">新西兰部分 WHV 类别英语考试要求</a></li>
-<li><a href="https://www.employment.govt.nz/" target="_blank" rel="noopener">Employment New Zealand：劳动权益</a></li>
-<li><a href="https://www.ird.govt.nz/" target="_blank" rel="noopener">Inland Revenue：IRD 税号与税务</a></li>
-<li><a href="https://www.cssd.edu.cn/" target="_blank" rel="noopener">中国教育部 CSSD 学历验证信息入口（按 INZ 指引确认）</a></li>
+<li><a href="https://www.immigration.govt.nz/visas/china-working-holiday-visa/" rel="noopener" target="_blank">Immigration New Zealand：中国打工度假签证官方页面</a></li>
+<li><a href="https://www.immigration.govt.nz/" rel="noopener" target="_blank">Immigration New Zealand：签证与政策总入口</a></li>
+<li><a href="https://www.immigration.govt.nz/visas/china-working-holiday-visa/" rel="noopener" target="_blank">新西兰中国 WHV：英语、学历、资金、保险和入境条件</a></li>
+<li><a href="https://www.immigration.govt.nz/process-to-apply/applying-for-a-visa/providing-evidence-and-documents-to-support-your-visa-application/english-language-requirements/english-language-requirements-for-some-working-holiday-visas/" rel="noopener" target="_blank">新西兰部分 WHV 类别英语考试要求</a></li>
+<li><a href="https://www.employment.govt.nz/" rel="noopener" target="_blank">Employment New Zealand：劳动权益</a></li>
+<li><a href="https://www.ird.govt.nz/" rel="noopener" target="_blank">Inland Revenue：IRD 税号与税务</a></li>
+<li><a href="https://www.cssd.edu.cn/" rel="noopener" target="_blank">中国教育部 CSSD 学历验证信息入口（按 INZ 指引确认）</a></li>
 </ul>
-<div class="notice"><b>官方信息优先级</b><br>签证批签信与个人 eVisa 条件 ＞ 移民局当前签证页面/政策公告 ＞ 其他政府部门信息 ＞ 雇主/中介/社交媒体经验帖。若不同网站信息不一致，以主管移民机关对你申请时适用的规则为准。</div>
+<div class="notice"><b>官方信息优先级</b><br/>签证批签信与个人 eVisa 条件 ＞ 移民局当前签证页面/政策公告 ＞ 其他政府部门信息 ＞ 雇主/中介/社交媒体经验帖。若不同网站信息不一致，以主管移民机关对你申请时适用的规则为准。</div>
 </section>
-
 </details>
 </details>
-<section id="other-destinations" class="destination-overview">
-  <h2>全球国家/地区资料库</h2>
-  <p>更多国家与地区的签证资料、工作许可、旅游入境及长期居留信息将持续补充完善。</p>
-  <div class="notice">
-    <b>阅读说明</b><br>
+<section class="destination-overview" id="other-destinations">
+<h2>全球国家/地区资料库</h2>
+<p>更多国家与地区的签证资料、工作许可、旅游入境及长期居留信息将持续补充完善。</p>
+<div class="notice">
+<b>阅读说明</b><br/>
     本资料库以旅游签证和工作签证为主要查询方向。WHV 是独立的青年工作旅行类别，不等于一般工作签证。所有签证条件须以目的地政府和移民主管部门的最新规定为准。
   </div>
-  <p class="smallprint">请使用上方的三步选择器。以下国家资料作为页面数据源，不直接展示整张表格。</p>
-  <div class="table-wrap destination-table-wrap" hidden aria-hidden="true">
-    <table class="destination-table">
-      <thead>
-        <tr>
-          <th scope="col">国家/地区</th>
-          <th scope="col">打工度假 / WHV</th>
-          <th scope="col">工作签证</th>
-          <th scope="col">旅游签证</th>
-          <th scope="col">长期居留 / 移民</th>
-        </tr>
-      </thead>
-      <tbody id="destinationDirectory">
+<p class="smallprint">请使用上方的三步选择器。以下国家资料作为页面数据源，不直接展示整张表格。</p>
+<div aria-hidden="true" class="table-wrap destination-table-wrap" hidden="">
+<table class="destination-table">
+<thead>
+<tr>
+<th scope="col">国家/地区</th>
+<th scope="col">打工度假 / WHV</th>
+<th scope="col">工作签证</th>
+<th scope="col">旅游签证</th>
+<th scope="col">长期居留 / 移民</th>
+</tr>
+</thead>
+<tbody id="destinationDirectory">
 <tr data-continent="asia"><th scope="row">中国香港 <small>亚洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
 <tr data-continent="asia"><th scope="row">中国澳门 <small>亚洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作许可类别、雇主担保、职业限制及申请材料须按该国官方规则核实。</td><td>请核实中国护照是否需签证、允许停留期限、入境条件及官方申请材料。</td><td>长期居留、家庭团聚、学习转工作或其他路径须按个人情况及当地法律核实。</td></tr>
 <tr data-continent="asia"><th scope="row">新加坡 <small>亚洲</small></th><td>需按该国家/地区当期政策核实是否存在适用于中国护照的打工度假或青年流动类别。</td><td>工作准证类别包括 Employment Pass、S Pass、Work Permit 等；资格、薪资门槛、配额和行业限制依类别而定。</td><td>中国普通护照入境需按当前免签/签证安排核实；短期访问通常涉及入境卡、返程安排和停留条件。</td><td>可按工作准证、家属准证、学生准证或永久居民资格等路径评估；不同路径条件差异很大。</td></tr>
@@ -540,18 +523,15 @@ button:hover,.button:hover{filter:brightness(1.06);transform:translateY(-2px);bo
 <tr data-continent="africa"><th scope="row">非洲其他国家/地区 <small>非洲</small></th><td>按具体国家逐一核实；不作统一 WHV 资格判断。</td><td>按目的地国家的雇佣、工作许可和行业规定核实。</td><td>按目的地国家的签证、入境和停留规则核实。</td><td>按目的地国家的长期居留、家庭或投资政策核实。</td></tr>
 <tr data-continent="oceania"><th scope="row">澳大利亚 <small>大洋洲</small></th><td><a href="#visa">Work and Holiday visa（subclass 462）</a>；中国护照首签抽签安排及资格见本页澳洲专题。</td><td>待核实：雇主担保、技术移民相关工作签证等其他类别。</td><td>待核实：访客签证类别及适用条件。</td><td><a href="#future">查看本页长期身份规划</a>；具体永居路径须按个人情况核验。</td></tr>
 <tr data-continent="oceania"><th scope="row">新西兰 <small>大洋洲</small></th><td><a href="#visa">China Working Holiday Visa</a>；中国专属类别及申请条件见本页新西兰专题。</td><td>待核实：雇主担保、认证雇主工作签证等其他类别。</td><td>待核实：访客签证及入境、停留条件。</td><td><a href="#future">查看本页长期身份规划</a>；具体居留路径须按个人情况核验。</td></tr>
-</tbody>
+<tr data-continent="asia"><th scope="row">中国大陆</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="asia"><th scope="row">柬埔寨</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="asia"><th scope="row">老挝</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="asia"><th scope="row">缅甸</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="asia"><th scope="row">孟加拉国</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="asia"><th scope="row">蒙古</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="asia"><th scope="row">哈萨克斯坦</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="asia"><th scope="row">乌兹别克斯坦</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="asia"><th scope="row">沙特阿拉伯</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="asia"><th scope="row">卡塔尔</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="asia"><th scope="row">阿曼</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="asia"><th scope="row">巴林</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="asia"><th scope="row">约旦</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="asia"><th scope="row">以色列</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="asia"><th scope="row">格鲁吉亚</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="asia"><th scope="row">亚美尼亚</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="asia"><th scope="row">阿塞拜疆</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="asia"><th scope="row">马尔代夫</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="asia"><th scope="row">不丹</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="asia"><th scope="row">文莱</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="europe"><th scope="row">罗马尼亚</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="europe"><th scope="row">保加利亚</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="europe"><th scope="row">克罗地亚</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="europe"><th scope="row">匈牙利</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="europe"><th scope="row">斯洛伐克</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="europe"><th scope="row">斯洛文尼亚</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="europe"><th scope="row">爱沙尼亚</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="europe"><th scope="row">拉脱维亚</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="europe"><th scope="row">立陶宛</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="europe"><th scope="row">塞浦路斯</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="europe"><th scope="row">马耳他</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="europe"><th scope="row">塞尔维亚</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="europe"><th scope="row">阿尔巴尼亚</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="europe"><th scope="row">黑山</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="europe"><th scope="row">波黑</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="europe"><th scope="row">北马其顿</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="europe"><th scope="row">乌克兰</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="europe"><th scope="row">列支敦士登</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="north-america"><th scope="row">哥斯达黎加</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="north-america"><th scope="row">巴拿马</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="north-america"><th scope="row">危地马拉</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="north-america"><th scope="row">古巴</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="north-america"><th scope="row">多米尼加共和国</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="north-america"><th scope="row">牙买加</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="north-america"><th scope="row">巴哈马</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="south-america"><th scope="row">智利</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="south-america"><th scope="row">厄瓜多尔</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="south-america"><th scope="row">玻利维亚</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="south-america"><th scope="row">巴拉圭</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="south-america"><th scope="row">圭亚那</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="south-america"><th scope="row">苏里南</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="africa"><th scope="row">坦桑尼亚</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="africa"><th scope="row">乌干达</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="africa"><th scope="row">加纳</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="africa"><th scope="row">尼日利亚</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="africa"><th scope="row">埃塞俄比亚</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="africa"><th scope="row">博茨瓦纳</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="africa"><th scope="row">纳米比亚</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="africa"><th scope="row">赞比亚</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="africa"><th scope="row">津巴布韦</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="africa"><th scope="row">塞舌尔</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="africa"><th scope="row">突尼斯</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="africa"><th scope="row">阿尔及利亚</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="africa"><th scope="row">卢旺达</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="africa"><th scope="row">塞内加尔</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="oceania"><th scope="row">巴布亚新几内亚</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="oceania"><th scope="row">萨摩亚</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="oceania"><th scope="row">汤加</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="oceania"><th scope="row">瓦努阿图</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr><tr data-continent="oceania"><th scope="row">所罗门群岛</th><td>青年流动/WHV 是否开放取决于双方协议、年龄、国籍及年度名额；请查官方项目清单。</td><td>通常须先确认具体工作类别、雇主担保/工作许可要求、岗位资格及是否需要入境签证。</td><td>先按护照国籍查询免签、电子签或领馆签证；再核对停留期限、入境次数和入境口岸。</td><td>长期居留通常分工作、学习、家庭、投资等法定路径，须符合各类别独立条件。</td></tr></tbody>
 </table>
 </div>
-
 <p class="smallprint">提示：本表是国家/地区信息索引，不是签证资格结论。各国政策、配额和申请窗口可能变化；“待核实”内容在完成官方来源核验前，不应作为递交申请的依据。</p>
 </section>
-
 <div class="notice visa-material-reminder">📌 签证材料建议：请确保银行流水健康、护照有效期大于6个月。具体细则请以该国大使馆官网为准。</div>
 <div class="budget-next-step"><a href="#calculator" onclick="const d=document.querySelector('.whv-reference'); if(d) d.open=true;">🧮 下一步：先查看行程 / 工作 / 长期停留预算计算器</a></div>
-
 <section class="survival-box" id="travel-survival-box">
-  <style>
+<style>
     .survival-box {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
         "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -699,167 +679,145 @@ button:hover,.button:hover{filter:brightness(1.06);transform:translateY(-2px);bo
       .survival-card, .survival-main-btn { transition: none; }
     }
   </style>
-
-  <header class="survival-header">
-    <p class="survival-bridge">行程规划好了？接下来把机票、住宿、网络和落地交通安排妥当，让出发前的准备一步到位 👇</p>
-    <h2>🌍 出国必备：旅行者生存百宝箱</h2>
-    <p>机票、住宿、流量、接送机到当地玩乐，一站式搞定出国大小事。</p>
-  </header>
-
-  <div class="survival-grid">
-
-    <!-- 1 机票 -->
-    <article class="survival-card" style="--card-color:#ff7957;--tag-bg:#fff0e9;--tag-color:#e65d37;">
-      <div class="survival-top">
-        <h3 class="survival-title">✈️ 机票：搞定说走就走的底气</h3>
-        <span class="survival-tag">🔥 省钱必看</span>
-      </div>
-      <p class="survival-desc">别急着下单，先比比价，争取把路费省下来。</p>
-      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#ff704d,#ffad50)"
-         href="https://t.ctrip.cn/eEZVsYy" target="_blank" rel="noopener noreferrer">
+<header class="survival-header">
+<p class="survival-bridge">行程规划好了？接下来把机票、住宿、网络和落地交通安排妥当，让出发前的准备一步到位 👇</p>
+<h2>🌍 出国必备：旅行者生存百宝箱</h2>
+<p>机票、住宿、流量、接送机到当地玩乐，一站式搞定出国大小事。</p>
+</header>
+<div class="survival-grid">
+<!-- 1 机票 -->
+<article class="survival-card" style="--card-color:#ff7957;--tag-bg:#fff0e9;--tag-color:#e65d37;">
+<div class="survival-top">
+<h3 class="survival-title">✈️ 机票：搞定说走就走的底气</h3>
+<span class="survival-tag">🔥 省钱必看</span>
+</div>
+<p class="survival-desc">别急着下单，先比比价，争取把路费省下来。</p>
+<a class="survival-main-btn" href="https://t.ctrip.cn/eEZVsYy" rel="noopener noreferrer" style="--btn-bg:linear-gradient(110deg,#ff704d,#ffad50)" target="_blank">
         ✈️ 挖一挖全网最低价机票
       </a>
-      <div class="survival-alt">
-        <a href="https://intui.tpx.lt/59UVtl4X" target="_blank" rel="noopener noreferrer">查查特价包机/小众航线</a>
-      </div>
-    </article>
-
-    <!-- 2 住宿 -->
-    <article class="survival-card" style="--card-color:#e8a34d;--tag-bg:#fff5df;--tag-color:#a66b1d;">
-      <div class="survival-top">
-        <h3 class="survival-title">🏨 住宿：今晚睡个好觉</h3>
-        <span class="survival-tag">🛏️ 盲盒避坑</span>
-      </div>
-      <p class="survival-desc">高性价比酒店和民宿，提前预订更从容。</p>
-      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#e6a044,#f2bd62)"
-         href="https://t.ctrip.cn/z2eOu7C" target="_blank" rel="noopener noreferrer">
+<div class="survival-alt">
+<a href="https://intui.tpx.lt/59UVtl4X" rel="noopener noreferrer" target="_blank">查查特价包机/小众航线</a>
+</div>
+</article>
+<!-- 2 住宿 -->
+<article class="survival-card" style="--card-color:#e8a34d;--tag-bg:#fff5df;--tag-color:#a66b1d;">
+<div class="survival-top">
+<h3 class="survival-title">🏨 住宿：今晚睡个好觉</h3>
+<span class="survival-tag">🛏️ 盲盒避坑</span>
+</div>
+<p class="survival-desc">高性价比酒店和民宿，提前预订更从容。</p>
+<a class="survival-main-btn" href="https://t.ctrip.cn/z2eOu7C" rel="noopener noreferrer" style="--btn-bg:linear-gradient(110deg,#e6a044,#f2bd62)" target="_blank">
         🏨 帮我找个性价比最高的窝
       </a>
-      <div class="survival-alt">
-        <a href="https://economybookings.tpx.lt/JgHvejh9" target="_blank" rel="noopener noreferrer">打工人经济型住宿</a>
-      </div>
-    </article>
-
-    <!-- 3 流量卡 -->
-    <article class="survival-card" style="--card-color:#42b9a1;--tag-bg:#e6faf5;--tag-color:#168b75;">
-      <div class="survival-top">
-        <h3 class="survival-title">📱 流量卡：落地不失联</h3>
-        <span class="survival-tag">🎁 新人羊毛</span>
-      </div>
-      <p class="survival-desc">落地就能联网，报平安、查地图、发朋友圈。</p>
-      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#26ad96,#50c9b0)"
-         href="https://yesim.tpx.lt/EUoODoz5" target="_blank" rel="noopener noreferrer">
+<div class="survival-alt">
+<a href="https://economybookings.tpx.lt/JgHvejh9" rel="noopener noreferrer" target="_blank">打工人经济型住宿</a>
+</div>
+</article>
+<!-- 3 流量卡 -->
+<article class="survival-card" style="--card-color:#42b9a1;--tag-bg:#e6faf5;--tag-color:#168b75;">
+<div class="survival-top">
+<h3 class="survival-title">📱 流量卡：落地不失联</h3>
+<span class="survival-tag">🎁 新人羊毛</span>
+</div>
+<p class="survival-desc">落地就能联网，报平安、查地图、发朋友圈。</p>
+<a class="survival-main-btn" href="https://yesim.tpx.lt/EUoODoz5" rel="noopener noreferrer" style="--btn-bg:linear-gradient(110deg,#26ad96,#50c9b0)" target="_blank">
         📱 领 20% 羊毛券，买全球 eSIM
       </a>
-      <div class="survival-alt sim-dual-options">
-        <a href="https://yesim.tpx.lt/EUoODoz5" target="_blank" rel="noopener noreferrer">📲 eSIM 虚拟卡（秒发邮箱，免物流）</a>
-        <a href="https://klook.tpx.lt/5uLJYDBG" target="_blank" rel="noopener noreferrer">💳 实体 SIM 卡（可邮寄/落地自提）</a>
-        <p class="smallprint">经常打电话选实体卡，落地即用选 eSIM 👇</p>
-        <a href="https://airalo.tpx.lt/YoRs3j51" target="_blank" rel="noopener noreferrer">Airalo 全球大牌卡</a>
-        <a href="https://saily.tpx.lt/B0TiVyPY" target="_blank" rel="noopener noreferrer">Saily 轻量流量卡</a>
-        <a href="https://drimsim.tpx.lt/C5i53OEB" target="_blank" rel="noopener noreferrer">Drimsim 实体卡</a>
-        <a href="https://gigsky.tpx.lt/daCTUBX6" target="_blank" rel="noopener noreferrer">⏳ GigSky 限时优惠</a>
-      </div>
-    </article>
-
-    <!-- 4 接送机 -->
-    <article class="survival-card" style="--card-color:#5b9ce8;--tag-bg:#eaf3ff;--tag-color:#3475c4;">
-      <div class="survival-top">
-        <h3 class="survival-title">🚕 接送机：拒绝落地抓瞎被宰</h3>
-        <span class="survival-tag">🧳 落地不慌</span>
-      </div>
-      <p class="survival-desc">提前安排机场接送，拖着行李也能轻松抵达。</p>
-      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#438de0,#68b6f2)"
-         href="https://kiwitaxi.tpx.lt/jbmsGg3y" target="_blank" rel="noopener noreferrer">
+<div class="survival-alt sim-dual-options">
+<a href="https://yesim.tpx.lt/EUoODoz5" rel="noopener noreferrer" target="_blank">📲 eSIM 虚拟卡（秒发邮箱，免物流）</a>
+<a href="https://klook.tpx.lt/5uLJYDBG" rel="noopener noreferrer" target="_blank">💳 实体 SIM 卡（可邮寄/落地自提）</a>
+<p class="smallprint">经常打电话选实体卡，落地即用选 eSIM 👇</p>
+<a href="https://airalo.tpx.lt/YoRs3j51" rel="noopener noreferrer" target="_blank">Airalo 全球大牌卡</a>
+<a href="https://saily.tpx.lt/B0TiVyPY" rel="noopener noreferrer" target="_blank">Saily 轻量流量卡</a>
+<a href="https://drimsim.tpx.lt/C5i53OEB" rel="noopener noreferrer" target="_blank">Drimsim 实体卡</a>
+<a href="https://gigsky.tpx.lt/daCTUBX6" rel="noopener noreferrer" target="_blank">⏳ GigSky 限时优惠</a>
+</div>
+</article>
+<!-- 4 接送机 -->
+<article class="survival-card" style="--card-color:#5b9ce8;--tag-bg:#eaf3ff;--tag-color:#3475c4;">
+<div class="survival-top">
+<h3 class="survival-title">🚕 接送机：拒绝落地抓瞎被宰</h3>
+<span class="survival-tag">🧳 落地不慌</span>
+</div>
+<p class="survival-desc">提前安排机场接送，拖着行李也能轻松抵达。</p>
+<a class="survival-main-btn" href="https://kiwitaxi.tpx.lt/jbmsGg3y" rel="noopener noreferrer" style="--btn-bg:linear-gradient(110deg,#438de0,#68b6f2)" target="_blank">
         🚕 预订靠谱老司机接机
       </a>
-      <div class="survival-alt">
-        <a href="https://tpx.lt/7fTqcC5G" target="_blank" rel="noopener noreferrer">Welcome Pickups 保姆级接机</a>
-        <a href="https://gettransfer.tpx.lt/89I4SKIg" target="_blank" rel="noopener noreferrer">城际拼车/包车</a>
-      </div>
-    </article>
-
-    <!-- 5 租车 -->
-    <article class="survival-card" style="--card-color:#8c79d9;--tag-bg:#f0edff;--tag-color:#6d58bd;">
-      <div class="survival-top">
-        <h3 class="survival-title">🚗 租车：把方向盘握在自己手里</h3>
-        <span class="survival-tag">😎 老司机带路</span>
-      </div>
-      <p class="survival-desc">深度游、自驾旅行或工作旅行，出行更自由。</p>
-      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#806bd0,#a08be9)"
-         href="https://localrent.tpx.lt/Jacgn7Op" target="_blank" rel="noopener noreferrer">
+<div class="survival-alt">
+<a href="https://tpx.lt/7fTqcC5G" rel="noopener noreferrer" target="_blank">Welcome Pickups 保姆级接机</a>
+<a href="https://gettransfer.tpx.lt/89I4SKIg" rel="noopener noreferrer" target="_blank">城际拼车/包车</a>
+</div>
+</article>
+<!-- 5 租车 -->
+<article class="survival-card" style="--card-color:#8c79d9;--tag-bg:#f0edff;--tag-color:#6d58bd;">
+<div class="survival-top">
+<h3 class="survival-title">🚗 租车：把方向盘握在自己手里</h3>
+<span class="survival-tag">😎 老司机带路</span>
+</div>
+<p class="survival-desc">深度游、自驾旅行或工作旅行，出行更自由。</p>
+<a class="survival-main-btn" href="https://localrent.tpx.lt/Jacgn7Op" rel="noopener noreferrer" style="--btn-bg:linear-gradient(110deg,#806bd0,#a08be9)" target="_blank">
         🚗 找一台便宜好开的自驾神车
       </a>
-      <div class="survival-alt">
-        <a href="https://qeeq.tpx.lt/D79wSWDL" target="_blank" rel="noopener noreferrer">QEEQ 中文友好租车</a>
-        <a href="https://getrentacar.tpx.lt/dJlmL4Np" target="_blank" rel="noopener noreferrer">GetRentacar</a>
-        <a href="https://bikesbooking.tpx.lt/gWbufroF" target="_blank" rel="noopener noreferrer">摩托车/小电驴租赁</a>
-      </div>
-    </article>
-
-    <!-- 6 玩乐门票 -->
-    <article class="survival-card" style="--card-color:#e56b9d;--tag-bg:#fff0f6;--tag-color:#c34d7e;">
-      <div class="survival-top">
-        <h3 class="survival-title">🎫 玩乐门票：别把时间浪费在排队上</h3>
-        <span class="survival-tag">🎢 沉浸式体验</span>
-      </div>
-      <p class="survival-desc">景点门票、一日游和当地体验，提前安排更省心。</p>
-      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#df6092,#f18bb2)"
-         href="https://klook.tpx.lt/sIs76y7S" target="_blank" rel="noopener noreferrer">
+<div class="survival-alt">
+<a href="https://qeeq.tpx.lt/D79wSWDL" rel="noopener noreferrer" target="_blank">QEEQ 中文友好租车</a>
+<a href="https://getrentacar.tpx.lt/dJlmL4Np" rel="noopener noreferrer" target="_blank">GetRentacar</a>
+<a href="https://bikesbooking.tpx.lt/gWbufroF" rel="noopener noreferrer" target="_blank">摩托车/小电驴租赁</a>
+</div>
+</article>
+<!-- 6 玩乐门票 -->
+<article class="survival-card" style="--card-color:#e56b9d;--tag-bg:#fff0f6;--tag-color:#c34d7e;">
+<div class="survival-top">
+<h3 class="survival-title">🎫 玩乐门票：别把时间浪费在排队上</h3>
+<span class="survival-tag">🎢 沉浸式体验</span>
+</div>
+<p class="survival-desc">景点门票、一日游和当地体验，提前安排更省心。</p>
+<a class="survival-main-btn" href="https://klook.tpx.lt/sIs76y7S" rel="noopener noreferrer" style="--btn-bg:linear-gradient(110deg,#df6092,#f18bb2)" target="_blank">
         🎫 提前买票，免排队直接进
       </a>
-      <div class="survival-alt">
-        <a href="https://kkday.tpx.lt/35PZSgNM" target="_blank" rel="noopener noreferrer">KKday 亚太神仙玩法</a>
-        <a href="https://tiqets.tpx.lt/FA5vBkV3" target="_blank" rel="noopener noreferrer">Tiqets 欧洲博物馆通票</a>
-        <a href="https://gocity.tpx.lt/mOCt2yks" target="_blank" rel="noopener noreferrer">Go City 城市通票</a>
-        <a href="https://wegotrip.tpx.lt/6MVbNwEp" target="_blank" rel="noopener noreferrer">WeGoTrip 边走边听导览</a>
-      </div>
-    </article>
-
-    <!-- 7 行李寄存 -->
-    <article class="survival-card" style="--card-color:#35aaa9;--tag-bg:#e7f8f7;--tag-color:#168180;">
-      <div class="survival-top">
-        <h3 class="survival-title">🧳 行李寄存：退房后还能撒欢玩</h3>
-        <span class="survival-tag">🛅 隐藏痛点</span>
-      </div>
-      <p class="survival-desc">不用拖着行李逛街，轻装上阵多玩几个地方。</p>
-      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#299e9e,#50c4bc)"
-         href="https://radicalstorage.tpx.lt/qLfJU5u2" target="_blank" rel="noopener noreferrer">
+<div class="survival-alt">
+<a href="https://kkday.tpx.lt/35PZSgNM" rel="noopener noreferrer" target="_blank">KKday 亚太神仙玩法</a>
+<a href="https://tiqets.tpx.lt/FA5vBkV3" rel="noopener noreferrer" target="_blank">Tiqets 欧洲博物馆通票</a>
+<a href="https://gocity.tpx.lt/mOCt2yks" rel="noopener noreferrer" target="_blank">Go City 城市通票</a>
+<a href="https://wegotrip.tpx.lt/6MVbNwEp" rel="noopener noreferrer" target="_blank">WeGoTrip 边走边听导览</a>
+</div>
+</article>
+<!-- 7 行李寄存 -->
+<article class="survival-card" style="--card-color:#35aaa9;--tag-bg:#e7f8f7;--tag-color:#168180;">
+<div class="survival-top">
+<h3 class="survival-title">🧳 行李寄存：退房后还能撒欢玩</h3>
+<span class="survival-tag">🛅 隐藏痛点</span>
+</div>
+<p class="survival-desc">不用拖着行李逛街，轻装上阵多玩几个地方。</p>
+<a class="survival-main-btn" href="https://radicalstorage.tpx.lt/qLfJU5u2" rel="noopener noreferrer" style="--btn-bg:linear-gradient(110deg,#299e9e,#50c4bc)" target="_blank">
         🧳 一键找附近的行李寄存点
       </a>
-    </article>
-
-    <!-- 8 延误索赔 -->
-    <article class="survival-card" style="--card-color:#d6a13b;--tag-bg:#fff6df;--tag-color:#a87916;">
-      <div class="survival-top">
-        <h3 class="survival-title">⚖️ 延误索赔：别忘了维护自己的权益</h3>
-        <span class="survival-tag">🎁 意外之财</span>
-      </div>
-      <p class="survival-desc">航班延误或取消？先查询适用规则和索赔资格。</p>
-      <a class="survival-main-btn" style="--btn-bg:linear-gradient(110deg,#d39a2e,#edbd54)"
-         href="https://airhelp.tpx.lt/W0UFx5hW" target="_blank" rel="noopener noreferrer">
+</article>
+<!-- 8 延误索赔 -->
+<article class="survival-card" style="--card-color:#d6a13b;--tag-bg:#fff6df;--tag-color:#a87916;">
+<div class="survival-top">
+<h3 class="survival-title">⚖️ 延误索赔：别忘了维护自己的权益</h3>
+<span class="survival-tag">🎁 意外之财</span>
+</div>
+<p class="survival-desc">航班延误或取消？先查询适用规则和索赔资格。</p>
+<a class="survival-main-btn" href="https://airhelp.tpx.lt/W0UFx5hW" rel="noopener noreferrer" style="--btn-bg:linear-gradient(110deg,#d39a2e,#edbd54)" target="_blank">
         ⚖️ 航班延误？查查你能拿多少赔偿
       </a>
-      <div class="survival-alt">
-        <a href="https://compensair.tpx.lt/aZPph6hb" target="_blank" rel="noopener noreferrer">Compensair 索赔专家</a>
-      </div>
-    </article>
-
-  </div>
-
-  <p class="survival-footnote">
+<div class="survival-alt">
+<a href="https://compensair.tpx.lt/aZPph6hb" rel="noopener noreferrer" target="_blank">Compensair 索赔专家</a>
+</div>
+</article>
+</div>
+<p class="survival-footnote">
     温馨提示：部分链接可能包含推广或联盟追踪参数。实际价格、优惠资格、服务范围及退款条件，以各平台页面显示为准。
   </p>
 </section>
 <footer class="footer">
-  <p>🌍 旅行任意门｜全球签证与一站式落地规划</p>
-  <p>本网页为独立开发项目，提供公开信息整理、旅行规划和预算估算工具。签证与工作许可信息仅供参考，最终以各国政府及移民主管部门的最新规定为准。</p>
-  <p>部分第三方服务链接可能为推广链接；用户通过链接购买服务，可能为本站带来佣金，不影响用户支付价格（具体以平台规则为准）。</p>
-  <p>© 2026 旅行任意门 · 独立开发与维护</p>
+<p>🌍 旅行任意门｜全球签证与一站式落地规划</p>
+<p>本网页为独立开发项目，提供公开信息整理、旅行规划和预算估算工具。签证与工作许可信息仅供参考，最终以各国政府及移民主管部门的最新规定为准。</p>
+<p>部分第三方服务链接可能为推广链接；用户通过链接购买服务，可能为本站带来佣金，不影响用户支付价格（具体以平台规则为准）。</p>
+<p>© 2026 旅行任意门 · 独立开发与维护</p>
 </footer>
-
 </main>
-
 <script>
 /* WHV 资格自测：作为折叠专题保留，不干扰旅游/工作签证主流程 */
 (function(){
@@ -1129,6 +1087,13 @@ button:hover,.button:hover{filter:brightness(1.06);transform:translateY(-2px);bo
     const hotel=document.getElementById('tripHotelAddress')?.value.trim()||destination+' 酒店/住宿地址（请在地图中确认）';
     const days=Math.max(1,Math.min(30,Number(document.getElementById('tripDays')?.value)||5));
     const hotelBudget=document.getElementById('tripHotelBudget')?.value.trim()||'按预算筛选';
+    const startDate=document.getElementById('tripStartDate')?.value||'';
+    const endDate=document.getElementById('tripEndDate')?.value||'';
+    if(startDate&&endDate&&endDate<startDate){results.innerHTML='<div class="notice danger">返程日期不能早于出发日期，请调整日期后重新生成行程。</div>';return;}
+    const startDateLabel=startDate||'待选择日期';
+    const endDateLabel=endDate||'待选择日期';
+    const flightPreference=document.getElementById('tripFlightPreference')?.value||'不限';
+    const hotelPreference=document.getElementById('tripHotelPreference')?.value||'交通方便';
     const people=document.getElementById('tripPeople')?.value||'2 人';
     const pace=document.getElementById('tripPace')?.value||'balanced';
     const interests=getInterests();
@@ -1141,7 +1106,7 @@ button:hover,.button:hover{filter:brightness(1.06);transform:translateY(-2px);bo
     const airportSearch=tripSearchUrl(airport+' 到 '+hotel+' 机场交通');
     results.innerHTML=
       '<section class="card"><h3>🧭 你的旅行规划概览</h3><div class="trip-meta"><span>'+escapeHtml(destination)+'</span><span>'+days+' 天</span><span>'+escapeHtml(people)+'</span><span>'+paceLabel(pace)+'</span></div>'+
-      '<p><b>兴趣偏好：</b>'+escapeHtml(interestText)+'</p><p><b>住宿预算：</b>'+escapeHtml(hotelBudget)+'</p><p><b>心愿单：</b>'+ (wishes.length?wishes.map(escapeHtml).join('、'):'未填写')+'</p><p>以下是可调整的行程框架和查询入口，不是已预订行程。</p></section>'+
+      '<p><b>旅行日期：</b>'+escapeHtml(startDateLabel)+' 至 '+escapeHtml(endDateLabel)+'</p><p><b>兴趣偏好：</b>'+escapeHtml(interestText)+'</p><p><b>住宿预算：</b>'+escapeHtml(hotelBudget)+'</p><p><b>心愿单：</b>'+ (wishes.length?wishes.map(escapeHtml).join('、'):'未填写')+'</p><p>以下是可调整的行程框架和预订入口，不是已预订行程；你可以先规划，稍后再购买。</p></section>'+
       '<section class="card"><h3>🗓️ 每日行程时间轴</h3>'+dailyPlan(destination,days,pace,interests,wishes,airport,hotel)+'</section>'+
       '<section class="card"><h3>🚕 机场到酒店交通指南</h3><p>起点：'+escapeHtml(airport)+'；终点：'+escapeHtml(hotel)+'。</p><div class="transport-options">'+
       '<article class="transport-card"><h4>🚐 提前约接机</h4><p>适合夜间抵达、多人同行或行李较多；预订前核对车型、等候时间与取消政策。</p><a href="https://kiwitaxi.tpx.lt/jbmsGg3y" target="_blank" rel="noopener noreferrer">查看 Kiwitaxi 接机服务</a></article>'+
@@ -1150,7 +1115,12 @@ button:hover,.button:hover{filter:brightness(1.06);transform:translateY(-2px);bo
       '<article class="transport-card"><h4>🚶 步行</h4><p>仅在距离短、道路安全且行李适合步行时考虑。</p>'+mapMenu(airport,hotel,'walking','查看步行路线')+'</article>'+
       '</div><p class="smallprint">后三种方式会打开地图平台选择菜单；实际路线、票价与可用交通方式以当地地图和运营方为准。</p></section>'+
       '<section class="card"><h3>🏨 住宿区域怎么选</h3><p>'+escapeHtml(stayArea)+'</p><p><a href="'+staySearch+'" target="_blank" rel="noopener noreferrer">搜索 '+escapeHtml(destination)+' 推荐住宿区域</a></p><p><a href="'+hotelSearch+'" target="_blank" rel="noopener noreferrer">按预算查询酒店与房价</a></p><p><a class="button primary-action" href="https://t.ctrip.cn/z2eOu7C" target="_blank" rel="noopener noreferrer">🏨 打开酒店预订入口</a></p><p class="smallprint">请核对税费、押金、取消政策、入住时间和真实评价。</p></section>'+
-      '<section class="card"><h3>✈️ 机票预订入口</h3><p>确认行程日期、行李额度、转机时间和退改规则后再购买。</p><a class="button primary-action" href="https://t.ctrip.cn/eEZVsYy" target="_blank" rel="noopener noreferrer">✈️ 查询 / 预订机票</a></section>'+
+      '<section class="card"><h3>🛒 把这趟旅行变成可预订的计划</h3><p>先把日期、预算和偏好选好，再分别比较机票、酒店和当地体验。下面的入口会带你去查询/预订；当前网页不读取实时库存或实时成交价，也不会替你下单。</p><div class="booking-grid">'+
+      '<article class="booking-card"><h4>✈️ 机票推荐</h4><p>路线：'+escapeHtml(document.getElementById('tripAirport')?.value.trim()||'选择出发城市')+' → '+escapeHtml(destination)+'<br>日期：'+escapeHtml(startDateLabel)+' 至 '+escapeHtml(endDateLabel)+'<br>偏好：'+escapeHtml(flightPreference)+'</p><p class="booking-meta">购买前比较直飞/转机、行李、退改签和抵达机场。</p><a class="button primary-action" href="https://t.ctrip.cn/eEZVsYy" target="_blank" rel="noopener noreferrer">携程查询机票</a> <a href="'+tripSearchUrl('Google Flights flights from '+(document.getElementById('tripAirport')?.value.trim()||'')+' to '+destination+' '+startDateLabel+' '+endDateLabel)+'" target="_blank" rel="noopener noreferrer">比价查看航班</a></article>'+
+      '<article class="booking-card"><h4>🏨 酒店推荐</h4><p>区域：'+escapeHtml(stayArea)+'<br>入住：'+escapeHtml(startDateLabel)+'<br>预算：'+escapeHtml(hotelBudget)+'<br>偏好：'+escapeHtml(hotelPreference)+'</p><p class="booking-meta">优先选可免费取消、交通便利、评价稳定的住宿。</p><a class="button primary-action" href="https://t.ctrip.cn/z2eOu7C" target="_blank" rel="noopener noreferrer">携程查询酒店</a> <a href="'+tripSearchUrl(destination+' '+hotelPreference+' hotel '+startDateLabel+' '+endDateLabel+' '+hotelBudget)+'" target="_blank" rel="noopener noreferrer">比较住宿选择</a></article>'+
+      '<article class="booking-card"><h4>🎟️ 景点门票 / 一日游</h4><p>按你的心愿单和兴趣安排当地体验，建议先确认开放日期、入场时段和取消政策。</p><p class="booking-meta">目的地：'+escapeHtml(destination)+'；人数：'+escapeHtml(people)+'</p><a class="button primary-action" href="https://klook.tpx.lt/o7QtY3pG" target="_blank" rel="noopener noreferrer">Klook 查询门票与体验</a> <a href="'+tripSearchUrl(destination+' tours attraction tickets '+startDateLabel)+'" target="_blank" rel="noopener noreferrer">搜索当地体验</a></article>'+
+      '<article class="booking-card"><h4>🚐 机场接送 / 当地交通</h4><p>根据抵达机场、酒店地址和抵达时间比较接机、网约车、铁路与公共交通。</p><p class="booking-meta">接机服务需要另行核对航班号、接机点、等候时间和车型。</p><a class="button" href="https://kiwitaxi.tpx.lt/jbmsGg3y" target="_blank" rel="noopener noreferrer">查询机场接送</a></article>'+
+      '</div><p class="smallprint">你可以先生成计划、收藏日期和预算，等确定要出行时再购买；无需在生成行程时就买机票或酒店。</p></section>'+
       '<section class="card"><h3>🗺️ 地图与景点查询</h3><p><a href="'+mapUrl(destination)+'" target="_blank" rel="noopener noreferrer">在 Google 地图打开目的地</a></p><p><a href="'+tripSearchUrl(destination+' 必去景点')+'" target="_blank" rel="noopener noreferrer">搜索当地热门景点</a></p><p><a href="'+tripSearchUrl(destination+' 当地美食 推荐')+'" target="_blank" rel="noopener noreferrer">搜索当地美食推荐</a></p></section>';
     results.scrollIntoView({behavior:'smooth',block:'start'});
   }
@@ -1181,85 +1151,305 @@ button:hover,.button:hover{filter:brightness(1.06);transform:translateY(-2px);bo
   document.getElementById('buildTrip')?.addEventListener('click',buildTripPlan);
   showIdeasIfEmpty();
 })();</script>
-      <script>
-/* 全球目的地三步筛选器 */
+<script>
+/* 全球目的地签证资料库：国籍提示、具体清单及官方政府入口 */
 (function(){
-  const continent=document.getElementById('continentFilter');
-  const country=document.getElementById('countryFilter');
-  const type=document.getElementById('visaTypeFilter');
-  const title=document.getElementById('visaResultTitle');
-  const body=document.getElementById('visaResultBody');
-  const rows=Array.from(document.querySelectorAll('#destinationDirectory tr'));
+ const continent=document.getElementById('continentFilter'),country=document.getElementById('countryFilter'),type=document.getElementById('visaTypeFilter');
+ const title=document.getElementById('visaResultTitle'),body=document.getElementById('visaResultBody'),nationality=document.getElementById('passportNationality');
+ const rows=Array.from(document.querySelectorAll('#destinationDirectory tr')); if(!continent||!country||!type||!title||!body)return;
+ const official={
+ '日本':['https://www.mofa.go.jp/j_info/visit/visa/index.html','https://www.moj.go.jp/isa/applications/status/index.html','日本外务省签证信息','出入国在留管理厅：在留资格与居留手续','短期停留：旅游、探亲、商务等；工作须先取得允许就业的在留资格。常见工作类别含技术・人文知识・国际业务、技能、特定技能、高度专门职等。'],
+ '韩国':['https://www.visa.go.kr/','https://www.hikorea.go.kr/','韩国签证门户：签证类别与申请','Hi Korea：外国人居留及就业手续','常见工作类别包括 E-1 至 E-7 等；须核对岗位、学历/经验、雇主资格及是否需要签证签发认定书。'],
+ '新加坡':['https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements','https://www.mom.gov.sg/passes-and-permits','ICA：入境与签证要求','人力部：Employment Pass、S Pass、Work Permit','工作准证由雇主/就业代理按类别申请；EP、S Pass 与 Work Permit 的薪资、配额、行业和资格门槛不同。'],
+ '泰国':['https://www.thaievisa.go.th/','https://www.mfa.go.th/','泰国官方电子签证','泰国外交部','工作通常需合适的 Non-Immigrant 签证及工作许可；旅游/免签身份不能作为在泰就业许可。'],
+ '马来西亚':['https://malaysiavisa.imi.gov.my/','https://www.imi.gov.my/','马来西亚官方 eVISA','移民局：签证与入境政策','受雇工作常涉及 Employment Pass、Temporary Employment Visit Pass 等；一般由雇主办理，岗位、薪资、行业和审批机关影响条件。'],
+ '印度尼西亚':['https://evisa.imigrasi.go.id/','https://www.imigrasi.go.id/','印尼官方 eVisa','印尼移民总局','旅游可按适用国籍申请 e-VOA/访问签证；工作须对应工作居留类别及雇主手续，旅游签不得工作。'],
+ '越南':['https://evisa.gov.vn/','https://xuatnhapcanh.gov.vn/','越南官方电子签证','越南出入境管理局','工作许可通常由雇主协助，需核对专家/技术人员/管理人员等资格、学历经验、健康及无犯罪证明或豁免条件。'],
+ '菲律宾':['https://evisa.gov.ph/','https://immigration.gov.ph/','菲律宾 eVisa','菲律宾移民局','受雇通常涉及 9(g) 工作签证及 AEP 外籍就业许可；雇主、岗位和许可先后顺序应按官方流程核实。'],
+ '印度':['https://indianvisaonline.gov.in/','https://boi.gov.in/','印度官方签证申请','印度移民局','Employment Visa 通常面向符合条件的专业/技术岗位，需雇佣合同、资历及达到适用薪酬标准；电子签资格按国籍清单核实。'],
+ '斯里兰卡':['https://www.eta.gov.lk/','https://www.immigration.gov.lk/','斯里兰卡 ETA','移民与出入境局','就业需取得相应入境签证和居留/工作批准；不得以旅游 ETA 从事当地就业。'],
+ '尼泊尔':['https://nepaliport.immigration.gov.np/','https://www.immigration.gov.np/','尼泊尔官方签证门户','尼泊尔移民局','工作须取得相应工作许可及签证；旅游落地签与工作身份不同。'],
+ '阿联酋':['https://icp.gov.ae/','https://www.mohre.gov.ae/','联邦身份、公民、海关与港口安全局','人力资源与酋长国化部：工作许可','多数雇佣情形由雇主办理工作许可与居留；自由区、政府部门、家政及普通私营部门规则不同。'],
+ '土耳其':['https://www.evisa.gov.tr/','https://www.csgb.gov.tr/uigm/','土耳其官方 e-Visa','劳动与社会保障部：工作许可','受雇工作通常需雇主配合申请工作许可；电子旅游签只适用于符合国籍条件的短期访问。'],
+ '英国':['https://www.gov.uk/check-uk-visa','https://www.gov.uk/browse/visas-immigration/work-visas','GOV.UK：查询是否需要签证','GOV.UK：工作签证类别','Skilled Worker 通常要求获批担保雇主、合资格职位、达到适用薪资标准及英语要求；访客身份不得受雇工作。'],
+ '法国':['https://france-visas.gouv.fr/','https://administration-etrangers-en-france.interieur.gouv.fr/','France-Visas 官方签证门户','法国内政部外国人居留服务','短期申根访问一般按 90/180 天规则；受雇工作通常需雇主先取得工作许可，再办理适用长期签证/居留手续。'],
+ '德国':['https://digital.diplo.de/visa','https://www.make-it-in-germany.com/en/visa-residence','德国外交部签证门户','Make it in Germany：工作与居留官方信息','可评估 EU Blue Card、技术人员、职业培训或机会卡等；学历认可、职位、薪资和语言要求随类别不同。'],
+ '意大利':['https://vistoperitalia.esteri.it/','https://www.interno.gov.it/','意大利外交部签证查询','意大利内政部','不少受雇工作类别受年度配额 Decreto Flussi 约束；雇主通常须先申请工作入境许可，获批后再办签证及居留。'],
+ '西班牙':['https://www.exteriores.gob.es/en/ServiciosAlCiudadano/Paginas/Visados.aspx','https://www.inclusion.gob.es/web/migraciones','西班牙外交部签证信息','移民事务官方门户','一般受雇工作通常由雇主申请初始工作与居留许可；高技能、研究、企业内部调动等另有类别。'],
+ '葡萄牙':['https://vistos.mne.gov.pt/en/','https://aima.gov.pt/','葡萄牙外交部签证门户','AIMA：移民与居留局','工作居留需按受雇、独立工作或高技能等类别准备合同/服务关系、住宿及其他证明；以当期法律为准。'],
+ '荷兰':['https://ind.nl/en','https://www.netherlandsworldwide.nl/','荷兰移民归化局 IND','Netherlands Worldwide：签证与领事信息','高技能移民通常要求 IND 认可担保人、符合薪资标准及雇佣合同；其他受雇类别另有许可要求。'],
+ '瑞士':['https://www.sem.admin.ch/sem/en/home/themen/einreise.html','https://www.ch.ch/en/work/working-in-switzerland-as-a-foreign-national/','瑞士国家移民秘书处 SEM','瑞士政府：外国人工作条件','非 EU/EFTA 公民通常受配额和优先本地/欧盟劳动力规则限制，主要面向高技能人员；雇主承担申请责任。'],
+ '爱尔兰':['https://www.irishimmigration.ie/','https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/','爱尔兰移民局','就业许可官方信息','主要包括 Critical Skills 与 General Employment Permit；职位清单、最低薪酬、雇主及申请人条件不同。'],
+ '澳大利亚':['https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-finder','https://immi.homeaffairs.gov.au/visas/working-in-australia','内政部 Visa Finder','内政部：在澳工作','工作类别包括雇主担保、技术移民、临时技能等；职位、职业清单、英语、技能评估、薪资及雇主资格按子类别核对。'],
+ '新西兰':['https://www.immigration.govt.nz/new-zealand-visas','https://www.immigration.govt.nz/new-zealand-visas/visas/visa/accredited-employer-work-visa','Immigration New Zealand：签证查询','认证雇主工作签证官方页面','常见路径为 Accredited Employer Work Visa；通常需要认证雇主的合规工作邀请、岗位/薪资条件及申请人技能/经验。'],
+ '美国':['https://travel.state.gov/content/travel/en/us-visas.html','https://www.uscis.gov/working-in-the-united-states','美国国务院：签证信息','USCIS：在美工作类别','常见临时工作类别含 H、L、O、P 等，多数须雇主先提交申请；B1/B2 访客签证不得在美国就业。'],
+ '加拿大':['https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada.html','https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada.html','IRCC：访客签证与入境','IRCC：工作许可','工作许可分雇主指定和开放式；部分岗位需要 LMIA，另有豁免类别。雇主、职位、资格和许可条件必须逐项匹配。'],
+ '墨西哥':['https://www.gob.mx/sre/acciones-y-programas/visas-para-extranjeros','https://www.gob.mx/inm','外交部：外国人签证','国家移民局 INM','受雇通常需墨西哥雇主向 INM 申请工作许可相关授权，再到领馆办理签证及入境后的居留卡。'],
+ '巴西':['https://www.gov.br/mre/pt-br/assuntos/portal-consular/vistos','https://portaldeimigracao.mj.gov.br/','巴西外交部：签证','司法与公共安全部：移民门户','工作居留需按移民决议类别办理，常涉及雇佣/服务合同、雇主或机构申请及资格证明。'],
+ '阿根廷':['https://www.argentina.gob.ar/interior/migraciones','https://cancilleria.gob.ar/en/services/visas','阿根廷国家移民局','外交部：签证信息','工作居留通常需要雇主登记、工作合同及适用的入境签证；须确认临时居留类别和材料。'],
+ '南非':['https://www.dha.gov.za/','https://www.vfsglobal.com/southafrica/','南非内政部','签证申请服务入口','工作签证包括 General Work、Critical Skills、Intra-company Transfer 等；职位、资格、雇主及劳动力市场证明要求不同。'],
+ '摩洛哥':['https://www.acces-maroc.ma/','https://www.diplomatie.ma/','摩洛哥电子签证/入境门户','外交部','外国雇员通常需雇主办理劳动合同外国人签证/批准并取得适用居留身份。'],
+ '埃及':['https://visa2egypt.gov.eg/','https://www.moi.gov.eg/','埃及官方 eVisa','埃及内政部','就业需核实工作许可与居留许可的配套要求；旅游电子签证不授权工作。'],
+ '肯尼亚':['https://www.etakenya.go.ke/','https://immigration.go.ke/','肯尼亚官方 eTA','肯尼亚移民局','就业通常需相应 Class D 等工作许可，由雇主/申请人按类别提交资历、职位和雇佣证明。'],
+ '中国香港':['https://www.immd.gov.hk/eng/services/visas/','https://www.immd.gov.hk/eng/services/visas/employment-entry-visa.html','香港入境事务处：签证服务','输入内地人才/一般就业政策等就业入境安排','就业类别可能包括一般就业政策、输入内地人才计划、优秀人才入境计划等；申请人资格、雇主职位和薪酬须符合相应政策。'],
+ '中国澳门':['https://www.gov.mo/en/services/ps-1474/','https://www.fsm.gov.mo/','澳门特区政府：居留及逗留服务','治安警察局','外地雇员须由雇主依法申请聘用许可；获批后按规定办理逗留特别许可等手续。'],
 
-  if(!continent||!country||!type||!title||!body||!rows.length)return;
-
-  let selectedRow=null;
-
-  function resetCountry(){
-    country.innerHTML='<option value="">请选择国家/地区</option>';
-    country.disabled=true;
-    type.value='';
-    type.disabled=true;
-    selectedRow=null;
-    title.textContent='请选择国家/地区';
-    body.textContent='选择国家后，再选择旅游签证或工作签证。';
+ '中国大陆':['https://s.nia.gov.cn/','https://en.nia.gov.cn/','国家移民管理局：出入境服务','国家移民管理局：外国人签证与居留信息','外国人在华工作通常需先取得外国人工作许可，再按规定申请工作类居留证件；具体由用人单位办理相关手续。'],
+ '柬埔寨':['https://www.evisa.gov.kh/','https://www.fia.gov.kh/','柬埔寨官方 eVisa','柬埔寨投资与移民相关政府信息','工作须按当地劳动与移民规定办理工作许可/就业卡及适用签证；旅游电子签证不允许就业。'],
+ '老挝':['https://laoevisa.gov.la/','https://www.immigration.gov.la/','老挝官方 eVisa','老挝移民部门','受雇工作需雇主协助办理工作许可及相应居留/签证手续。'],
+ '缅甸':['https://evisa.moip.gov.mm/','https://www.mip.gov.mm/','缅甸官方 eVisa','缅甸投资与公司管理局','工作须核实适用商务/工作签证、居留和雇主审批要求；旅游签证不授权就业。'],
+ '孟加拉国':['https://visa.gov.bd/','https://www.dip.gov.bd/','孟加拉国官方签证门户','移民与护照部门','工作通常需雇主邀请及主管部门批准，并申请适用的工作签证/工作许可。'],
+ '蒙古':['https://evisa.mn/','https://immigration.gov.mn/','蒙古官方电子签证','蒙古移民局','外国人受雇需按工作岗位类别取得工作许可及相应入境/居留身份。'],
+ '哈萨克斯坦':['https://www.vmp.gov.kz/','https://www.gov.kz/memleket/entities/migration?lang=en','哈萨克斯坦签证与移民门户','政府移民事务信息','受雇通常涉及雇主许可/配额（如适用）、C3 工作签证及邀请手续；豁免和例外按国籍与岗位核实。'],
+ '乌兹别克斯坦':['https://e-visa.gov.uz/','https://gov.uz/en/migration','乌兹别克斯坦官方 eVisa','移民事务政府门户','工作须按雇主、工作许可及工作签证规定办理，电子旅游签不允许当地受雇。'],
+ '沙特阿拉伯':['https://visa.visitsaudi.com/','https://visa.mofa.gov.sa/','沙特旅游签证官方门户','沙特外交部签证平台','工作签证通常由沙特雇主发起，涉及工作签证授权、合同、职业/学历匹配及入境后居留身份。'],
+ '卡塔尔':['https://portal.moi.gov.qa/','https://www.mol.gov.qa/','卡塔尔内政部签证服务','卡塔尔劳动部','受雇通常由雇主办理工作入境许可及居留手续；合同、雇主和职业须符合当地规定。'],
+ '阿曼':['https://evisa.rop.gov.om/','https://www.rop.gov.om/','阿曼皇家警察 eVisa','阿曼皇家警察','工作签证一般由雇主申请并须符合劳动许可、职业和雇佣条件。'],
+ '巴林':['https://www.evisa.gov.bh/','https://www.lmra.gov.bh/','巴林官方 eVisa','劳动力市场监管局 LMRA','工作许可由雇主通过 LMRA 办理，须核对雇佣合同、许可有效期及居留身份。'],
+ '约旦':['https://eservices.moi.gov.jo/','https://moi.gov.jo/','约旦内政部电子服务','约旦内政部','受雇需按行业和岗位取得工作许可及适用居留/入境签证，雇主通常参与申请。'],
+ '以色列':['https://www.gov.il/en/departments/population_and_immigration_authority/govil-landing-page','https://www.gov.il/en/departments/ministry_of_interior/govil-landing-page','以色列人口与移民局','以色列内政部','外国人受雇须取得适用 B/1 工作签证和许可；通常由雇主先申请，行业类别和资格要求严格。'],
+ '格鲁吉亚':['https://www.geoconsul.gov.ge/en','https://sda.gov.ge/?lang=en','格鲁吉亚外交部领事门户','公共服务发展局','工作/长期停留须按适用 D 类签证、居留许可及当地就业规定核实。'],
+ '亚美尼亚':['https://evisa.mfa.am/','https://migration.e-gov.am/','亚美尼亚官方 eVisa','亚美尼亚移民与公民服务平台','雇主需按规定办理外国人就业许可/工作基础，部分类别可能豁免。'],
+ '阿塞拜疆':['https://evisa.gov.az/en/','https://migration.gov.az/en','阿塞拜疆 ASAN eVisa','阿塞拜疆国家移民局','受雇通常需要工作许可及临时居留许可；雇主须符合当地担保规定。'],
+ '马尔代夫':['https://immigration.gov.mv/','https://www.immigration.gov.mv/','马尔代夫移民局','马尔代夫移民局','外国人就业须有雇主担保及有效工作许可/工作签证；旅游入境不得就业。'],
+ '不丹':['https://immi.gov.bt/','https://www.mfa.gov.bt/','不丹移民服务','不丹外交部','工作须由雇主按规定申请工作许可和入境批准；旅游签证与工作许可分开。'],
+ '文莱':['https://www.immigration.gov.bn/','https://www.labour.gov.bn/','文莱移民与国民登记局','文莱劳工局','外国雇员通常须由雇主申请配额/许可及工作签证，具体依行业和岗位要求。'],
+ '罗马尼亚':['https://igi.mai.gov.ro/en/','https://eviza.mae.ro/','罗马尼亚移民总监察局','罗马尼亚外交部 eVisa','受雇通常由雇主先申请就业许可，再办理长期工作签证及居留许可；部分类别有例外。'],
+ '保加利亚':['https://www.mfa.bg/en/services-travel/consular-services/travel-bulgaria','https://www.mvr.bg/migration/en','保加利亚外交部签证信息','保加利亚内政部移民局','受雇需核对单一居留与工作许可、欧盟蓝卡或其他类别的雇主和薪资条件。'],
+ '克罗地亚':['https://mup.gov.hr/aliens-281621/stay-and-work/281622','https://mvep.gov.hr/consular-information-22802/visas-22807/22807','克罗地亚内政部：居留与工作','克罗地亚外交部：签证','一般受雇需居留与工作许可，部分职业/短缺岗位适用不同程序。'],
+ '匈牙利':['https://oif.gov.hu/','https://konzinfo.mfa.gov.hu/en','匈牙利国家外国人警察总局','匈牙利领事服务','工作居留类别受国籍、雇主、岗位和许可类型限制；新规可能限制特定国籍/岗位，必须按官方最新类别核对。'],
+ '斯洛伐克':['https://www.minv.sk/?residence-of-foreigners','https://www.mzv.sk/en/web/en/consular_info','斯洛伐克内政部：外国人居留','斯洛伐克外交部','常见为单一居留与工作许可程序，需雇主提供岗位及合同资料。'],
+ '斯洛文尼亚':['https://www.gov.si/en/topics/entry-and-residence/','https://www.ess.gov.si/en/','斯洛文尼亚政府：入境与居留','斯洛文尼亚就业服务局','受雇通常申请 single residence and work permit，雇主与劳动市场条件按岗位核实。'],
+ '爱沙尼亚':['https://www.politsei.ee/en/instructions/working-in-estonia','https://www.vm.ee/en/consular-visa-and-travel-information','爱沙尼亚警察与边境管理局：在爱工作','爱沙尼亚外交部签证信息','短期工作登记与长期居留许可有不同规则；须核对雇主登记、薪酬门槛和停留期限。'],
+ '拉脱维亚':['https://www.pmlp.gov.lv/en','https://www.mfa.gov.lv/en/consular-information','拉脱维亚公民与移民事务局','拉脱维亚外交部','工作通常需雇主邀请/担保、长期签证或居留许可及适用工作权利。'],
+ '立陶宛':['https://www.migracija.lt/en/','https://keliauk.urm.lt/en/','立陶宛移民局 MIGRIS','立陶宛外交部旅行与签证信息','受雇路径按工作居留类别、雇主中介资格、职业和薪资条件确定。'],
+ '塞浦路斯':['https://www.moi.gov.cy/moi/CRMD/crmd.nsf/index_en/index_en','https://mfa.gov.cy/','塞浦路斯民事登记与移民局','塞浦路斯外交部','非欧盟公民受雇通常需雇主申请入境/居留与就业许可，类别和行业限制需核对。'],
+ '马耳他':['https://identita.gov.mt/expatriates-unit/','https://foreignandeu.gov.mt/','马耳他 Identità：外籍人士服务','马耳他外交与欧洲事务部','受雇通常需 Single Permit，由雇主和申请人按流程申请；岗位、薪资和劳动力市场条件可能适用。'],
+ '塞尔维亚':['https://welcometoserbia.gov.rs/','https://www.mfa.gov.rs/en/citizens/travel-serbia/visas-and-states','塞尔维亚外国人门户','塞尔维亚外交部签证信息','外国人受雇需单一居留与工作许可或符合条件的统一程序，雇主及合同材料必不可少。'],
+ '阿尔巴尼亚':['https://e-albania.al/','https://punetejashtme.gov.al/en/visa-regime-for-foreigners/','阿尔巴尼亚 e-Albania 政务门户','阿尔巴尼亚外交部签证制度','工作通常需适用 D 类签证/单一许可及雇佣合同，具体由主管机关审批。'],
+ '黑山':['https://www.gov.me/en/mup','https://www.gov.me/en/mvp','黑山内政部','黑山外交部','外国人受雇需临时居留与工作许可，按年度配额/岗位和雇主要求核对。'],
+ '波黑':['https://sps.gov.ba/?lang=en','https://www.mvp.gov.ba/','波黑外国人事务服务局','波黑外交部','工作许可通常由实体/州级主管机关按配额与岗位审批，获批后办理临时居留。'],
+ '北马其顿':['https://mvr.gov.mk/','https://mfa.gov.mk/en','北马其顿内政部','北马其顿外交部','受雇需取得工作许可/居留批准，雇主和岗位资格按当地程序核验。'],
+ '乌克兰':['https://dmsu.gov.ua/en-home.html','https://mfa.gov.ua/en','乌克兰国家移民局','乌克兰外交部','外国人工作通常需雇主申请就业许可，再按规定办理 D 类签证及临时居留；安全与旅行限制须另行关注。'],
+ '哥斯达黎加':['https://www.migracion.go.cr/','https://www.rree.go.cr/','哥斯达黎加移民总局','哥斯达黎加外交部','工作居留按类别申请，通常需雇主/合同及移民局批准；旅游身份不允许一般受雇。'],
+ '巴拿马':['https://www.migracion.gob.pa/','https://www.mire.gob.pa/','巴拿马国家移民局','巴拿马外交部','工作许可由劳动主管部门按雇佣类别办理，移民身份与工作许可可能需分别满足。'],
+ '危地马拉':['https://igm.gob.gt/','https://www.minex.gob.gt/','危地马拉移民局','危地马拉外交部','就业需符合移民身份和劳动许可要求，雇主及岗位文件按主管机关规定准备。'],
+ '古巴':['https://www.minint.gob.cu/','https://misiones.cubaminrex.cu/en','古巴内政部','古巴外交部','受雇须取得适用工作/居留批准；旅游入境身份不自动赋予工作权。'],
+ '多米尼加共和国':['https://migracion.gob.do/','https://mirex.gob.do/','多米尼加移民总局','多米尼加外交部','工作通常需临时工作居留类别及雇佣证明，申请程序和文件依国籍/岗位确定。'],
+ '牙买加':['https://www.pica.gov.jm/','https://mfaft.gov.jm/','牙买加护照、移民与公民事务局','牙买加外交与外贸部','外国人工作通常需工作许可及适用入境身份，雇主须按劳动部门规定申请。'],
+ '巴哈马':['https://www.immigration.gov.bs/','https://mofa.gov.bs/','巴哈马移民局','巴哈马外交部','就业须先取得工作许可，通常由雇主申请并证明职位与聘用符合当地规定。'],
+ '智利':['https://serviciomigraciones.cl/','https://www.consulado.gob.cl/','智利国家移民局','智利外交部领事服务','工作可按有偿活动临时居留等类别办理，通常需合同/服务合同及雇主或委托方资料。'],
+ '厄瓜多尔':['https://www.gob.ec/mremh','https://www.cancilleria.gob.ec/','厄瓜多尔政府签证服务','厄瓜多尔外交与人类流动部','工作居留类别与雇佣、专业资格或投资基础相关，按相应签证类别递交。'],
+ '玻利维亚':['https://migracion.gob.bo/','https://cancilleria.gob.bo/','玻利维亚移民总局','玻利维亚外交部','受雇需按临时/目的特定居留类别及劳动规定办理，准备雇主合同和身份材料。'],
+ '巴拉圭':['https://www.migraciones.gov.py/','https://www.mre.gov.py/','巴拉圭国家移民局','巴拉圭外交部','工作和长期居留按临时/永久居留类别申请，须核对当地文件认证及背景材料要求。'],
+ '圭亚那':['https://mha.gov.gy/','https://minfor.gov.gy/','圭亚那内政部','圭亚那外交部','受雇需取得工作许可及适用居留/入境批准，雇主通常需提供职位和合同资料。'],
+ '苏里南':['https://gov.sr/ministeries/ministerie-van-justitie-en-politie/','https://foreignaffairs.gov.sr/','苏里南司法与警察部','苏里南外交部','就业需取得相应工作许可及居留批准，材料由雇主和申请人按类别提交。'],
+ '坦桑尼亚':['https://visa.immigration.go.tz/','https://www.immigration.go.tz/','坦桑尼亚官方 eVisa','坦桑尼亚移民局','受雇通常需 Class B 等工作许可及居留许可；由雇主提供岗位、合同和资格材料。'],
+ '乌干达':['https://visas.immigration.go.ug/','https://immigration.go.ug/','乌干达官方电子签证','乌干达移民局','工作需相应 Class G 等工作许可及居留身份，雇主与申请人资历须符合规定。'],
+ '加纳':['https://ghanaimmigration.org/','https://mfa.gov.gh/','加纳移民局','加纳外交部','就业通常需工作配额/许可和居留许可，雇主担保及职位文件是关键。'],
+ '尼日利亚':['https://immigration.gov.ng/','https://visa.immigration.gov.ng/','尼日利亚移民局','尼日利亚官方签证门户','工作常涉及 Subject to Regularization (STR) 入境签证及配额/居留手续，由雇主提供批准文件。'],
+ '埃塞俄比亚':['https://www.evisa.gov.et/','https://immigration.gov.et/','埃塞俄比亚官方 eVisa','埃塞俄比亚移民与公民服务','工作需适用工作许可及工作签证，雇主和岗位审批按当地规定办理。'],
+ '博茨瓦纳':['https://www.gov.bw/','https://www.gov.bw/ministries/ministry-nationality-immigration-and-gender-affairs','博茨瓦纳政府服务门户','国籍、移民与性别事务部','外国人受雇需工作/居留许可，雇主需证明职位和申请人资历符合要求。'],
+ '纳米比亚':['https://eservices.mhaiss.gov.na/','https://mhaiss.gov.na/','纳米比亚内政部电子服务','纳米比亚内政部','工作签证/就业许可按岗位、合同和申请人资格审批，雇主需提供支持文件。'],
+ '赞比亚':['https://eservices.zambiaimmigration.gov.zm/','https://www.zambiaimmigration.gov.zm/','赞比亚移民局电子服务','赞比亚移民局','受雇通常需 Employment Permit，雇主需提交职位、合同及申请人资历文件。'],
+ '津巴布韦':['https://www.zimimmigration.gov.zw/','https://www.zim.gov.zw/','津巴布韦移民局','津巴布韦政府门户','工作需相应临时就业许可及居留身份，通常由雇主提供合同和资格证明。'],
+ '塞舌尔':['https://seychelles.govtas.com/','https://www.ics.gov.sc/','塞舌尔旅行授权系统','塞舌尔移民与公民身份部门','外国人工作通常需 Gainful Occupation Permit (GOP)，由雇主/申请人按要求申请。'],
+ '突尼斯':['https://www.e-visa.tn/','https://www.interieur.gov.tn/','突尼斯官方 eVisa 信息','突尼斯内政部','受雇需符合劳动合同签证/批准和居留卡规定，依岗位与雇主情况核实。'],
+ '阿尔及利亚':['https://www.mfa.gov.dz/','https://interieur.gov.dz/','阿尔及利亚外交部签证信息','阿尔及利亚内政部','就业通常需工作许可及相应工作签证，雇主和主管劳动部门参与审批。'],
+ '卢旺达':['https://irembo.gov.rw/','https://www.migration.gov.rw/','卢旺达政府电子服务','卢旺达移民与移民事务局','工作居留按职位/技能类别申请，需雇主资料、合同及学历经验证明。'],
+ '塞内加尔':['https://www.servicepublic.gouv.sn/','https://www.diplomatie.gouv.sn/','塞内加尔政府公共服务门户','塞内加尔外交部','外国人就业需遵守劳动合同、居留及工作许可要求，按岗位和国籍核实。'],
+ '巴布亚新几内亚':['https://ica.gov.pg/','https://www.immigration.gov.pg/','巴布亚新几内亚移民与公民局','移民局','外国人工作需雇主担保并取得适用工作许可/签证，岗位和本地劳动力要求须核对。'],
+ '萨摩亚':['https://www.samoa.travel/','https://www.mfat.gov.ws/','萨摩亚政府/入境信息入口','萨摩亚外交与贸易部','就业需取得适用工作许可和入境批准，雇主合同及主管部门审批为关键。'],
+ '汤加':['https://www.gov.to/','https://www.mic.gov.to/','汤加政府门户','汤加移民与商务部门','受雇需核实工作许可、居留和雇主担保要求。'],
+ '瓦努阿图':['https://immigration.gov.vu/','https://www.gov.vu/','瓦努阿图移民局','瓦努阿图政府门户','外国人就业需工作许可及相应居留身份，按职位、雇主和当地劳工规定审批。'],
+ '所罗门群岛':['https://www.commerce.gov.sb/','https://www.mfaet.gov.sb/','所罗门群岛政府部门入口','外交与外贸部','工作需雇主担保并取得工作许可/入境批准，按当地劳工和移民规定核实。']
+ 
+ };
+ Object.assign(official,{
+ '中国大陆':['https://s.nia.gov.cn/','https://en.nia.gov.cn/','国家移民管理局出入境服务','国家移民管理局外国人签证与居留信息','外国人在华工作通常需先取得外国人工作许可，再按规定申请工作类居留证件。'],
+ '柬埔寨':['https://www.evisa.gov.kh/','https://www.fia.gov.kh/','柬埔寨官方 eVisa','柬埔寨政府投资与移民信息','工作须按当地劳动与移民规定办理工作许可/就业卡及适用签证；旅游电子签证不允许就业。'],
+ '老挝':['https://laoevisa.gov.la/','https://www.immigration.gov.la/','老挝官方 eVisa','老挝移民部门','受雇工作需雇主协助办理工作许可及相应居留/签证手续。'],
+ '缅甸':['https://evisa.moip.gov.mm/','https://www.mip.gov.mm/','缅甸官方 eVisa','缅甸投资与公司管理局','工作须核实适用签证、居留和雇主审批要求；旅游签证不授权就业。'],
+ '孟加拉国':['https://visa.gov.bd/','https://www.dip.gov.bd/','孟加拉国官方签证门户','移民与护照部门','工作通常需雇主邀请及主管部门批准，并申请适用的工作签证/工作许可。'],
+ '蒙古':['https://evisa.mn/','https://immigration.gov.mn/','蒙古官方电子签证','蒙古移民局','外国人受雇需按工作岗位类别取得工作许可及相应入境/居留身份。'],
+ '哈萨克斯坦':['https://www.vmp.gov.kz/','https://www.gov.kz/memleket/entities/migration?lang=en','哈萨克斯坦签证与移民门户','政府移民事务信息','受雇通常涉及雇主许可/配额（如适用）、C3 工作签证及邀请手续。'],
+ '乌兹别克斯坦':['https://e-visa.gov.uz/','https://gov.uz/en/migration','乌兹别克斯坦官方 eVisa','移民事务政府门户','工作须按雇主、工作许可及工作签证规定办理，电子旅游签不允许当地受雇。'],
+ '沙特阿拉伯':['https://visa.visitsaudi.com/','https://visa.mofa.gov.sa/','沙特旅游签证官方门户','沙特外交部签证平台','工作签证通常由沙特雇主发起，涉及工作签证授权、合同、职业/学历匹配及入境后居留身份。'],
+ '卡塔尔':['https://portal.moi.gov.qa/','https://www.mol.gov.qa/','卡塔尔内政部签证服务','卡塔尔劳动部','受雇通常由雇主办理工作入境许可及居留手续；合同、雇主和职业须符合当地规定。'],
+ '阿曼':['https://evisa.rop.gov.om/','https://www.rop.gov.om/','阿曼皇家警察 eVisa','阿曼皇家警察','工作签证一般由雇主申请并须符合劳动许可、职业和雇佣条件。'],
+ '巴林':['https://www.evisa.gov.bh/','https://www.lmra.gov.bh/','巴林官方 eVisa','劳动力市场监管局 LMRA','工作许可由雇主通过 LMRA 办理，须核对雇佣合同、许可有效期及居留身份。'],
+ '约旦':['https://eservices.moi.gov.jo/','https://moi.gov.jo/','约旦内政部电子服务','约旦内政部','受雇需按行业和岗位取得工作许可及适用居留/入境签证，雇主通常参与申请。'],
+ '以色列':['https://www.gov.il/en/departments/population_and_immigration_authority/govil-landing-page','https://www.gov.il/en/departments/population_and_immigration_authority/govil-landing-page','以色列人口与移民局','以色列人口与移民局','外国人受雇须取得适用 B/1 工作签证和许可；通常由雇主先申请，行业类别和资格要求严格。'],
+ '格鲁吉亚':['https://www.geoconsul.gov.ge/en','https://sda.gov.ge/?lang=en','格鲁吉亚外交部领事门户','公共服务发展局','工作/长期停留须按适用 D 类签证、居留许可及当地就业规定核实。'],
+ '亚美尼亚':['https://evisa.mfa.am/','https://migration.e-gov.am/','亚美尼亚官方 eVisa','亚美尼亚移民与公民服务平台','雇主需按规定办理外国人就业许可/工作基础，部分类别可能豁免。'],
+ '阿塞拜疆':['https://evisa.gov.az/en/','https://migration.gov.az/en','阿塞拜疆 ASAN eVisa','阿塞拜疆国家移民局','受雇通常需要工作许可及临时居留许可；雇主须符合当地担保规定。'],
+ '马尔代夫':['https://immigration.gov.mv/','https://immigration.gov.mv/','马尔代夫移民局','马尔代夫移民局','外国人就业须有雇主担保及有效工作许可/工作签证；旅游入境不得就业。'],
+ '不丹':['https://immi.gov.bt/','https://www.mfa.gov.bt/','不丹移民服务','不丹外交部','工作须由雇主按规定申请工作许可和入境批准；旅游签证与工作许可分开。'],
+ '文莱':['https://www.immigration.gov.bn/','https://www.labour.gov.bn/','文莱移民与国民登记局','文莱劳工局','外国雇员通常须由雇主申请配额/许可及工作签证，具体依行业和岗位要求。'],
+ '罗马尼亚':['https://igi.mai.gov.ro/en/','https://eviza.mae.ro/','罗马尼亚移民总监察局','罗马尼亚外交部 eVisa','受雇通常由雇主先申请就业许可，再办理长期工作签证及居留许可。'],
+ '保加利亚':['https://www.mfa.bg/en/services-travel/consular-services/travel-bulgaria','https://www.mvr.bg/migration/en','保加利亚外交部签证信息','保加利亚内政部移民局','受雇需核对单一居留与工作许可、欧盟蓝卡或其他类别的雇主和薪资条件。'],
+ '克罗地亚':['https://mup.gov.hr/aliens-281621/stay-and-work/281622','https://mvep.gov.hr/consular-information-22802/visas-22807/22807','克罗地亚内政部居留与工作','克罗地亚外交部签证','一般受雇需居留与工作许可，部分职业/短缺岗位适用不同程序。'],
+ '匈牙利':['https://oif.gov.hu/','https://konzinfo.mfa.gov.hu/en','匈牙利国家外国人警察总局','匈牙利领事服务','工作居留类别受国籍、雇主、岗位和许可类型限制，须按官方最新类别核对。'],
+ '斯洛伐克':['https://www.minv.sk/?residence-of-foreigners','https://www.mzv.sk/en/web/en/consular_info','斯洛伐克内政部外国人居留','斯洛伐克外交部','常见为单一居留与工作许可程序，需雇主提供岗位及合同资料。'],
+ '斯洛文尼亚':['https://www.gov.si/en/topics/entry-and-residence/','https://www.ess.gov.si/en/','斯洛文尼亚政府入境与居留','斯洛文尼亚就业服务局','受雇通常申请 single residence and work permit，雇主与劳动市场条件按岗位核实。'],
+ '爱沙尼亚':['https://www.politsei.ee/en/instructions/working-in-estonia','https://www.vm.ee/en/consular-visa-and-travel-information','爱沙尼亚警察与边境管理局','爱沙尼亚外交部签证信息','短期工作登记与长期居留许可有不同规则；须核对雇主登记、薪酬门槛和停留期限。'],
+ '拉脱维亚':['https://www.pmlp.gov.lv/en','https://www.mfa.gov.lv/en/consular-information','拉脱维亚公民与移民事务局','拉脱维亚外交部','工作通常需雇主邀请/担保、长期签证或居留许可及适用工作权利。'],
+ '立陶宛':['https://www.migracija.lt/en/','https://keliauk.urm.lt/en/','立陶宛移民局 MIGRIS','立陶宛外交部签证信息','受雇路径按工作居留类别、雇主资格、职业和薪资条件确定。'],
+ '塞浦路斯':['https://www.moi.gov.cy/moi/CRMD/crmd.nsf/index_en/index_en','https://mfa.gov.cy/','塞浦路斯民事登记与移民局','塞浦路斯外交部','非欧盟公民受雇通常需雇主申请入境/居留与就业许可，类别和行业限制需核对。'],
+ '马耳他':['https://identita.gov.mt/expatriates-unit/','https://foreignandeu.gov.mt/','马耳他 Identità 外籍人士服务','马耳他外交与欧洲事务部','受雇通常需 Single Permit，由雇主和申请人按流程申请；岗位、薪资和劳动力市场条件可能适用。'],
+ '塞尔维亚':['https://welcometoserbia.gov.rs/','https://www.mfa.gov.rs/en/citizens/travel-serbia/visas-and-states','塞尔维亚外国人门户','塞尔维亚外交部签证信息','外国人受雇需单一居留与工作许可或符合条件的统一程序，雇主及合同材料必不可少。'],
+ '阿尔巴尼亚':['https://e-albania.al/','https://punetejashtme.gov.al/en/visa-regime-for-foreigners/','阿尔巴尼亚 e-Albania 政务门户','阿尔巴尼亚外交部签证制度','工作通常需适用 D 类签证/单一许可及雇佣合同，具体由主管机关审批。'],
+ '黑山':['https://www.gov.me/en/mup','https://www.gov.me/en/mvp','黑山内政部','黑山外交部','外国人受雇需临时居留与工作许可，按年度配额/岗位和雇主要求核对。'],
+ '波黑':['https://sps.gov.ba/?lang=en','https://www.mvp.gov.ba/','波黑外国人事务服务局','波黑外交部','工作许可通常由实体/州级主管机关按配额与岗位审批，获批后办理临时居留。'],
+ '北马其顿':['https://mvr.gov.mk/','https://mfa.gov.mk/en','北马其顿内政部','北马其顿外交部','受雇需取得工作许可/居留批准，雇主和岗位资格按当地程序核验。'],
+ '乌克兰':['https://dmsu.gov.ua/en-home.html','https://mfa.gov.ua/en','乌克兰国家移民局','乌克兰外交部','外国人工作通常需雇主申请就业许可，再按规定办理 D 类签证及临时居留；安全限制须另行关注。'],
+ '哥斯达黎加':['https://www.migracion.go.cr/','https://www.rree.go.cr/','哥斯达黎加移民总局','哥斯达黎加外交部','工作居留按类别申请，通常需雇主/合同及移民局批准；旅游身份不允许一般受雇。'],
+ '巴拿马':['https://www.migracion.gob.pa/','https://www.mire.gob.pa/','巴拿马国家移民局','巴拿马外交部','工作许可由劳动主管部门按雇佣类别办理，移民身份与工作许可可能需分别满足。'],
+ '危地马拉':['https://igm.gob.gt/','https://www.minex.gob.gt/','危地马拉移民局','危地马拉外交部','就业需符合移民身份和劳动许可要求，雇主及岗位文件按主管机关规定准备。'],
+ '古巴':['https://www.minint.gob.cu/','https://misiones.cubaminrex.cu/en','古巴内政部','古巴外交部','受雇须取得适用工作/居留批准；旅游入境身份不自动赋予工作权。'],
+ '多米尼加共和国':['https://migracion.gob.do/','https://mirex.gob.do/','多米尼加移民总局','多米尼加外交部','工作通常需临时工作居留类别及雇佣证明，申请程序依国籍/岗位确定。'],
+ '牙买加':['https://www.pica.gov.jm/','https://mfaft.gov.jm/','牙买加护照、移民与公民事务局','牙买加外交与外贸部','外国人工作通常需工作许可及适用入境身份，雇主须按劳动部门规定申请。'],
+ '巴哈马':['https://www.immigration.gov.bs/','https://mofa.gov.bs/','巴哈马移民局','巴哈马外交部','就业须先取得工作许可，通常由雇主申请并证明职位与聘用符合当地规定。'],
+ '智利':['https://serviciomigraciones.cl/','https://www.consulado.gob.cl/','智利国家移民局','智利外交部领事服务','工作可按有偿活动临时居留等类别办理，通常需合同/服务合同及雇主资料。'],
+ '厄瓜多尔':['https://www.gob.ec/mremh','https://www.cancilleria.gob.ec/','厄瓜多尔政府签证服务','厄瓜多尔外交与人类流动部','工作居留类别与雇佣、专业资格或投资基础相关，按相应签证类别递交。'],
+ '玻利维亚':['https://migracion.gob.bo/','https://cancilleria.gob.bo/','玻利维亚移民总局','玻利维亚外交部','受雇需按临时/目的特定居留类别及劳动规定办理，准备雇主合同和身份材料。'],
+ '巴拉圭':['https://www.migraciones.gov.py/','https://www.mre.gov.py/','巴拉圭国家移民局','巴拉圭外交部','工作和长期居留按临时/永久居留类别申请，须核对文件认证及背景材料要求。'],
+ '圭亚那':['https://mha.gov.gy/','https://minfor.gov.gy/','圭亚那内政部','圭亚那外交部','受雇需取得工作许可及适用居留/入境批准，雇主需提供职位和合同资料。'],
+ '苏里南':['https://gov.sr/ministeries/ministerie-van-justitie-en-politie/','https://foreignaffairs.gov.sr/','苏里南司法与警察部','苏里南外交部','就业需取得相应工作许可及居留批准，材料由雇主和申请人按类别提交。'],
+ '坦桑尼亚':['https://visa.immigration.go.tz/','https://www.immigration.go.tz/','坦桑尼亚官方 eVisa','坦桑尼亚移民局','受雇通常需工作许可及居留许可；由雇主提供岗位、合同和资格材料。'],
+ '乌干达':['https://visas.immigration.go.ug/','https://immigration.go.ug/','乌干达官方电子签证','乌干达移民局','工作需相应工作许可及居留身份，雇主与申请人资历须符合规定。'],
+ '加纳':['https://ghanaimmigration.org/','https://mfa.gov.gh/','加纳移民局','加纳外交部','就业通常需工作配额/许可和居留许可，雇主担保及职位文件是关键。'],
+ '尼日利亚':['https://immigration.gov.ng/','https://visa.immigration.gov.ng/','尼日利亚移民局','尼日利亚官方签证门户','工作常涉及 STR 入境签证及配额/居留手续，由雇主提供批准文件。'],
+ '埃塞俄比亚':['https://www.evisa.gov.et/','https://immigration.gov.et/','埃塞俄比亚官方 eVisa','埃塞俄比亚移民与公民服务','工作需适用工作许可及工作签证，雇主和岗位审批按当地规定办理。'],
+ '博茨瓦纳':['https://www.gov.bw/','https://www.gov.bw/','博茨瓦纳政府服务门户','博茨瓦纳政府','外国人受雇需工作/居留许可，雇主需证明职位和申请人资历符合要求。'],
+ '纳米比亚':['https://eservices.mhaiss.gov.na/','https://mhaiss.gov.na/','纳米比亚内政部电子服务','纳米比亚内政部','工作签证/就业许可按岗位、合同和申请人资格审批，雇主需提供支持文件。'],
+ '赞比亚':['https://eservices.zambiaimmigration.gov.zm/','https://www.zambiaimmigration.gov.zm/','赞比亚移民局电子服务','赞比亚移民局','受雇通常需 Employment Permit，雇主需提交职位、合同及申请人资历文件。'],
+ '津巴布韦':['https://www.zimimmigration.gov.zw/','https://www.zim.gov.zw/','津巴布韦移民局','津巴布韦政府门户','工作需相应临时就业许可及居留身份，通常由雇主提供合同和资格证明。'],
+ '塞舌尔':['https://seychelles.govtas.com/','https://www.ics.gov.sc/','塞舌尔旅行授权系统','塞舌尔移民与公民身份部门','外国人工作通常需 Gainful Occupation Permit (GOP)，由雇主/申请人按要求申请。'],
+ '突尼斯':['https://www.e-visa.tn/','https://www.interieur.gov.tn/','突尼斯官方 eVisa 信息','突尼斯内政部','受雇需符合劳动合同签证/批准和居留卡规定，依岗位与雇主情况核实。'],
+ '阿尔及利亚':['https://www.mfa.gov.dz/','https://interieur.gov.dz/','阿尔及利亚外交部签证信息','阿尔及利亚内政部','就业通常需工作许可及相应工作签证，雇主和主管劳动部门参与审批。'],
+ '卢旺达':['https://irembo.gov.rw/','https://www.migration.gov.rw/','卢旺达政府电子服务','卢旺达移民与移民事务局','工作居留按职位/技能类别申请，需雇主资料、合同及学历经验证明。'],
+ '塞内加尔':['https://www.servicepublic.gouv.sn/','https://www.diplomatie.gouv.sn/','塞内加尔政府公共服务门户','塞内加尔外交部','外国人就业需遵守劳动合同、居留及工作许可要求，按岗位和国籍核实。'],
+ '巴布亚新几内亚':['https://ica.gov.pg/','https://www.immigration.gov.pg/','巴布亚新几内亚移民与公民局','移民局','外国人工作需雇主担保并取得适用工作许可/签证，岗位和本地劳动力要求须核对。'],
+ '萨摩亚':['https://www.mfat.gov.ws/','https://www.gov.ws/','萨摩亚外交与贸易部','萨摩亚政府门户','就业需取得适用工作许可和入境批准，雇主合同及主管部门审批为关键。'],
+ '汤加':['https://www.gov.to/','https://www.mic.gov.to/','汤加政府门户','汤加移民与商务部门','受雇需核实工作许可、居留和雇主担保要求。'],
+ '瓦努阿图':['https://immigration.gov.vu/','https://www.gov.vu/','瓦努阿图移民局','瓦努阿图政府门户','外国人就业需工作许可及相应居留身份，按职位、雇主和当地劳工规定审批。'],
+ '所罗门群岛':['https://www.commerce.gov.sb/','https://www.mfaet.gov.sb/','所罗门群岛政府部门入口','外交与外贸部','工作需雇主担保并取得工作许可/入境批准，按当地劳工和移民规定核实。']
+ });
+ const passportVisaRules={
+  '日本':{
+    '美国':{kind:'免签入境',stay:'最多 90 天',detail:'美国普通护照可按日本短期停留免签安排入境，适用于旅游等不从事有偿活动的短期访问。超过允许停留期或从事有偿工作，须提前办理相应在留资格/签证。',url:'https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html'},
+    '加拿大':{kind:'免签入境',stay:'最多 90 天',detail:'加拿大普通护照适用日本短期停留免签安排；不得从事有偿工作。',url:'https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html'},
+    '英国':{kind:'免签入境',stay:'通常最多 90 天（符合条件可申请延长至 6 个月）',detail:'英国普通护照适用日本短期停留免签安排；如计划工作或长期居留，须另办相应资格。',url:'https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html'},
+    '法国':{kind:'免签入境',stay:'最多 90 天（短期停留；部分双边安排可适用更长上限）',detail:'法国普通护照适用日本短期停留免签安排。具体获准停留期限以入境许可为准。',url:'https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html'},
+    '德国':{kind:'免签入境',stay:'最多 90 天（短期停留；部分双边安排可适用更长上限）',detail:'德国普通护照适用日本短期停留免签安排。',url:'https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html'},
+    '中国':{kind:'需要提前申请签证',stay:'以获批签证上标注的停留天数为准',detail:'中国普通护照通常须提前申请日本短期停留签证。旅游申请类别、单次/多次、是否可经 JAPAN eVISA 申请，会受居住地、申请领区及指定代办安排影响；中国境内居住者按日本驻华使领馆指定旅行社/代办渠道办理。',url:'https://www.mofa.go.jp/j_info/visit/visa/index.html'},
+    '中国香港':{kind:'免签入境',stay:'最多 90 天',detail:'持香港特别行政区护照者适用日本短期停留免签安排；须确保持有符合条件的 SAR 护照。',url:'https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html'},
+    '中国澳门':{kind:'免签入境',stay:'最多 90 天',detail:'持澳门特别行政区护照者适用日本短期停留免签安排。',url:'https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html'},
+    '日本':{kind:'无需签证',stay:'日本公民',detail:'日本公民返回日本不需要申请日本签证。',url:'https://www.mofa.go.jp/j_info/visit/visa/index.html'}
+  },
+  '英国':{
+    '美国':{kind:'需先申请 ETA（不是访客签证）',stay:'每次访问最多 6 个月',detail:'美国普通护照旅客赴英国短期访问通常须在出发前取得 UK ETA。ETA 不是签证，仍须符合 Standard Visitor 访客条件；不得以访客身份在英国受雇工作。',url:'https://www.gov.uk/guidance/check-when-you-can-get-an-electronic-travel-authorisation-eta'},
+    '加拿大':{kind:'需先申请 ETA（不是访客签证）',stay:'每次访问最多 6 个月',detail:'加拿大普通护照旅客赴英国短期访问通常须先取得 UK ETA；仍须符合访客入境条件。',url:'https://www.gov.uk/guidance/check-when-you-can-get-an-electronic-travel-authorisation-eta'},
+    '日本':{kind:'需先申请 ETA（不是访客签证）',stay:'每次访问最多 6 个月',detail:'日本普通护照旅客赴英国短期访问通常须先取得 UK ETA；ETA 获批不保证入境，边境官仍可核查访客资格。',url:'https://www.gov.uk/guidance/check-when-you-can-get-an-electronic-travel-authorisation-eta'},
+    '法国':{kind:'需先申请 ETA（不是访客签证）',stay:'每次访问最多 6 个月',detail:'法国普通护照旅客赴英国短期访问通常须先取得 UK ETA；仍须符合 Standard Visitor 访客规则。',url:'https://www.gov.uk/guidance/check-when-you-can-get-an-electronic-travel-authorisation-eta'},
+    '德国':{kind:'需先申请 ETA（不是访客签证）',stay:'每次访问最多 6 个月',detail:'德国普通护照旅客赴英国短期访问通常须先取得 UK ETA；仍须符合访客规则。',url:'https://www.gov.uk/guidance/check-when-you-can-get-an-electronic-travel-authorisation-eta'},
+    '中国':{kind:'需要提前申请 Standard Visitor visa',stay:'通常每次最多 6 个月',detail:'中国普通护照旅客赴英国旅游通常须提前在线申请 Standard Visitor visa，并预约签证申请中心采集生物信息。官方要求申请人证明访问目的真实、会按期离境，并有能力承担行程及返程费用。',url:'https://www.gov.uk/standard-visitor/apply-standard-visitor-visa'},
+    '中国香港':{kind:'需先申请 ETA（不是访客签证）',stay:'每次访问最多 6 个月',detail:'香港特区护照持有人短期访英通常走 ETA 路径；以护照签发地/类型及英国官方检查器结果为准。',url:'https://www.gov.uk/check-uk-visa'},
+    '中国澳门':{kind:'需先申请 ETA（不是访客签证）',stay:'每次访问最多 6 个月',detail:'澳门特区护照持有人短期访英通常走 ETA 路径；以英国官方检查器结果为准。',url:'https://www.gov.uk/check-uk-visa'},
+    '英国':{kind:'无需签证',stay:'英国公民',detail:'英国公民返回英国无需申请访问签证或 ETA。',url:'https://www.gov.uk/check-uk-visa'}
+  },
+  '申根区':{
+    '美国':{kind:'免签入境',stay:'任意 180 天内最多 90 天（申根区合计）',detail:'美国普通护照短期旅游通常免办申根签证。90/180 天按整个申根区合计计算，不是每个国家各有 90 天；免签不赋予工作权。出发前核对届时是否适用 ETIAS 等旅行授权。',url:'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/eu-visa-policy_en'},
+    '加拿大':{kind:'免签入境',stay:'任意 180 天内最多 90 天（申根区合计）',detail:'加拿大普通护照短期访问通常免办申根签证；所有申根国家合计计算 90/180 天。工作或超过 90 天须办理国家长期签证/居留许可。',url:'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/eu-visa-policy_en'},
+    '日本':{kind:'免签入境',stay:'任意 180 天内最多 90 天（申根区合计）',detail:'日本普通护照短期访问通常免办申根签证；停留天数按整个申根区合计。',url:'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/eu-visa-policy_en'},
+    '英国':{kind:'免签入境',stay:'任意 180 天内最多 90 天（申根区合计）',detail:'英国普通护照短期访问申根区通常免办申根签证；工作、长期学习或超过 90 天须另办相应国家许可。',url:'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/eu-visa-policy_en'},
+    '澳大利亚':{kind:'免签入境',stay:'任意 180 天内最多 90 天（申根区合计）',detail:'澳大利亚普通护照短期访问通常免办申根签证；停留天数按整个申根区合计。',url:'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/eu-visa-policy_en'},
+    '新西兰':{kind:'免签入境',stay:'任意 180 天内最多 90 天（申根区合计）',detail:'新西兰普通护照短期访问通常免办申根签证；停留天数按整个申根区合计。',url:'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/eu-visa-policy_en'},
+    '新加坡':{kind:'免签入境',stay:'任意 180 天内最多 90 天（申根区合计）',detail:'新加坡普通护照短期访问通常免办申根签证；停留天数按整个申根区合计。',url:'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/eu-visa-policy_en'},
+    '韩国':{kind:'免签入境',stay:'任意 180 天内最多 90 天（申根区合计）',detail:'韩国普通护照短期访问通常免办申根签证；停留天数按整个申根区合计。',url:'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/eu-visa-policy_en'},
+    '中国':{kind:'需要提前申请申根 C 类短期签证',stay:'获批签证通常受 90/180 天上限约束，实际以签证贴纸为准',detail:'中国普通护照通常须申请申根短期签证。若访问多个申根国家，向停留时间最长国家的领馆申请；停留时间相同则向首入境国申请。获签后可在签证有效期及获准停留天数内访问其他申根国家，不需每个国家单独办一张短期签证。',url:'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en'},
+    '中国香港':{kind:'免签入境',stay:'任意 180 天内最多 90 天（申根区合计）',detail:'香港特区护照短期访问通常免办申根签证；停留天数按整个申根区合计。',url:'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/eu-visa-policy_en'},
+    '中国澳门':{kind:'免签入境',stay:'任意 180 天内最多 90 天（申根区合计）',detail:'澳门特区护照短期访问通常免办申根签证；停留天数按整个申根区合计。',url:'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/eu-visa-policy_en'},
+    '法国':{kind:'无需申根签证',stay:'欧盟公民权利',detail:'法国公民在法国及其他欧盟/申根国家享有欧盟公民自由流动权，不按第三国短期访客签证处理。',url:'https://europa.eu/youreurope/citizens/travel/entry-exit/index_en.htm'},
+    '德国':{kind:'无需申根签证',stay:'欧盟公民权利',detail:'德国公民在德国及其他欧盟/申根国家享有欧盟公民自由流动权，不按第三国短期访客签证处理。',url:'https://europa.eu/youreurope/citizens/travel/entry-exit/index_en.htm'}
   }
-
-  function updateCountries(){
-    resetCountry();
-    const value=continent.value;
-    if(!value)return;
-
-    rows.forEach((row,index)=>{
-      if(row.dataset.continent!==value)return;
-      const option=document.createElement('option');
-      option.value=String(index);
-      option.textContent=row.cells[0]?.innerText.trim()||'未命名地区';
-      country.appendChild(option);
-    });
-
-    country.disabled=country.options.length<=1;
-    if(!country.disabled){
-      country.options[0].textContent='请选择国家/地区';
-    }
+ };
+ const schengenCountries=new Set(['法国','德国','意大利','西班牙','葡萄牙','荷兰','瑞士','奥地利','比利时','希腊','波兰','捷克','丹麦','瑞典','芬兰','挪威','冰岛','匈牙利','克罗地亚','罗马尼亚','保加利亚','斯洛伐克','斯洛文尼亚','爱沙尼亚','拉脱维亚','立陶宛','卢森堡','马耳他','列支敦士登']);
+ const passportAliases={'美国':'美国','加拿大':'加拿大','英国':'英国','法国':'法国','德国':'德国','日本':'日本','韩国':'韩国','新加坡':'新加坡','澳大利亚':'澳大利亚','新西兰':'新西兰','中国':'中国','中国香港':'中国香港','中国澳门':'中国澳门','马来西亚':'马来西亚'};
+ function passportRuleFor(destination,nat){const key=schengenCountries.has(destination)?'申根区':destination;return passportVisaRules[key]?.[passportAliases[nat]||nat]||null;}
+ function renderPassportRule(destination,nat,isWork){
+  if(!nat)return '<div class="visa-status info"><b>先选择护照签发国家/地区</b><p>免签、落地签、电子签和贴纸签取决于护照国籍。选好护照后，系统才会显示适用结果。</p></div>';
+  if(isWork)return '<div class="visa-status need"><b>工作目的不能套用旅游免签</b><p>即使该护照旅游免签，也不代表可以在当地受雇。工作必须按目的地工作许可类别办理。</p></div>';
+  const rule=passportRuleFor(destination,nat);
+  if(!rule)return '<div class="visa-status info"><b>暂未建立这组护照与目的地的已核验签证规则</b><p>不会猜测你是否免签。请使用下面的官方国籍查询入口核对；在规则库补齐前，不能把通用材料清单当作你必须申请签证的证明。</p></div>';
+  const need=rule.kind.includes('需要提前');
+  return `<div class="visa-status ${need?'need':''}"><b>${rule.kind}｜${rule.stay}</b><p>${rule.detail}</p><p><a href="${rule.url}" target="_blank" rel="noopener">↗ 查看对应官方政策原文</a></p></div>`;
+ }
+ const countrySpecific={
+  '日本':{
+   tourism:'<div class="visa-specific"><h4>日本旅游签证｜日本官方申请逻辑</h4><ul><li>短期停留一般涵盖观光、探亲、商务等非有偿活动；计划在日本工作或停留超过短期范围，应走长期在留资格流程。</li><li>中国境内申请人：按日本驻华使领馆管辖领区及指定旅行社/代办机构递交；不是所有申请人都能自行在 eVISA 网站直接递交。</li><li>常见材料按申请类别准备：护照、申请表、证件照、行程表、往返交通资料、住宿信息、资金/收入证明；多次签证还可能需额外证明。</li><li>日本 eVISA 适用范围与居住地有关；符合资格者可申请旅游单次电子签，停留天数以签发结果为准。</li></ul><p><a href="https://www.mofa.go.jp/j_info/visit/visa/visaonline.html" target="_blank" rel="noopener">日本 eVISA 官方适用资格与流程</a> · <a href="https://www.mofa.go.jp/j_info/visit/visa/index.html" target="_blank" rel="noopener">日本外务省签证总入口</a></p></div>',
+   work:'<div class="visa-specific"><h4>日本工作签证｜先确定在留资格，不是拿到 offer 就能工作</h4><ol><li>确认岗位对应的在留资格，例如「技術・人文知識・国際業務」「技能」「特定技能」「高度専門職」等。</li><li>通常由日本接收机构/雇主准备材料，向出入国在留管理厅申请在留资格认定证明书（COE；具体类别与个案可能不同）。</li><li>申请人持 COE 等材料向居住地管辖的日本使领馆申请签证。</li><li>入境后按在留卡上的资格、期限及就劳限制活动；换工作、兼职或超出许可范围前先核实资格外活动/变更手续。</li></ol><p><a href="https://www.moj.go.jp/isa/applications/status/index.html" target="_blank" rel="noopener">出入国在留管理厅：在留资格清单</a></p></div>'
+  },
+  '英国':{
+   tourism:'<div class="visa-specific"><h4>英国 Standard Visitor｜官方判断与材料重点</h4><ul><li>需证明访问目的属于允许活动、访问结束会离境、能负担本人及随行家属费用，并能支付返程/续程费用。</li><li>在线申请会询问旅行日期、住宿地点、预计花费、住址、收入及相关个人背景；个案可能要求近年旅行史、雇主资料、资助人资料等。</li><li>如需签证，在线填表后预约签证申请中心，按通知提交护照并采集照片/指纹；非英文或威尔士文文件需提供合规认证翻译。</li><li>不要在获签前购买不可退的机票/酒店；官方明确提示递交材料不保证获签或获准入境。</li></ul><p><a href="https://www.gov.uk/standard-visitor/apply-standard-visitor-visa" target="_blank" rel="noopener">Standard Visitor 官方申请材料</a> · <a href="https://www.gov.uk/government/publications/visitor-visa-guide-to-supporting-documents" target="_blank" rel="noopener">访客签证支持文件指南</a></p></div>',
+   work:'<div class="visa-specific"><h4>英国 Skilled Worker｜核心门槛</h4><ul><li>必须有获批担保机构提供的合资格工作，并取得 Certificate of Sponsorship（CoS）。</li><li>岗位须符合职业代码及技能要求；工资须达到该岗位适用的一般门槛或 going rate，按个人情形可能有折减规则。</li><li>按申请时规则满足英语要求，并准备 CoS 编号、护照、职位/薪资资料及可能要求的资金、学历、TB 检测或无犯罪证明。</li><li>签证获批前不能开始工作；换雇主或职位变更通常需要更新/重新申请许可。</li></ul><p><a href="https://www.gov.uk/skilled-worker-visa" target="_blank" rel="noopener">Skilled Worker 官方要求</a></p></div>'
+  },
+  '法国':{
+   tourism:'<div class="visa-specific"><h4>法国 / 申根短期旅游｜统一申根规则</h4><ul><li>短期申根 C 类签证适用于 180 天内不超过 90 天；获签后可在签证有效期及获准停留天数内访问其他申根成员国。</li><li>多国行程向停留时间最长的国家申请；若各国停留时间相同，向首个入境国家申请。</li><li>材料通常包括护照、申请表、照片、行程、住宿、资金、旅行医疗保险及与申请人情况相符的证明；法国申请须按实际居住地领区和 France-Visas 生成的清单为准。</li><li>申根签证不允许当地就业；超过 90 天或工作/学习须走法国国家长期签证类别。</li></ul><p><a href="https://france-visas.gouv.fr/" target="_blank" rel="noopener">France-Visas 官方签证向导</a> · <a href="https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en" target="_blank" rel="noopener">欧盟申根签证统一规则</a></p></div>',
+   work:'<div class="visa-specific"><h4>法国工作签证｜雇主许可与长期签证</h4><ul><li>受雇工作通常先由法国雇主申请工作许可（autorisation de travail），是否需要劳动力市场测试取决于职位、行业和例外。</li><li>获批后，申请人按工作合同/岗位类别申请适用长期签证；入境后按签证说明完成验证或居留手续。</li><li>人才护照（Passeport talent）等高技能类别另有学历、薪酬、项目或雇佣合同门槛，不能与普通雇员类别混为一谈。</li></ul><p><a href="https://france-visas.gouv.fr/" target="_blank" rel="noopener">France-Visas</a> · <a href="https://administration-etrangers-en-france.interieur.gouv.fr/" target="_blank" rel="noopener">法国居留手续官方入口</a></p></div>'
+  },
+  '德国':{
+   tourism:'<div class="visa-specific"><h4>德国 / 申根短期旅游｜统一申根规则</h4><ul><li>短期停留适用 90/180 天规则，申根区总停留日数合并计算。</li><li>如行程主要在德国，向德国主管使领馆申请；多国行程按停留最长国/停留相同的首入境国确定申请地。</li><li>准备护照、申请表、行程、住宿、资金、旅行医疗保险及个人情况证明；德国使领馆会根据申请地生成材料清单。</li><li>申根短期签证不允许受雇工作，超过 90 天须申请德国国家签证/居留许可。</li></ul><p><a href="https://digital.diplo.de/visa" target="_blank" rel="noopener">德国外交部数字签证门户</a> · <a href="https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en" target="_blank" rel="noopener">欧盟申根签证规则</a></p></div>',
+   work:'<div class="visa-specific"><h4>德国工作路径｜按职业和资历选类别</h4><ul><li>EU Blue Card：适用于符合条件的高等教育资历/可比资格与合格工作岗位，并须达到申请年度适用薪资门槛；短缺职业/新入职者可能适用不同门槛。</li><li>技术人员工作居留：通常要证明外国学历/职业资格在德国得到认可或符合规定，并有具体工作合同。</li><li>机会卡（Chancenkarte）是求职居留路径，不等于已获全职工作许可；需符合资格或积分及资金条件。</li><li>申请前先做学历认可、职业监管检查、工资门槛核对，再按居住地向德国使领馆/线上门户申请。</li></ul><p><a href="https://www.make-it-in-germany.com/en/visa-residence" target="_blank" rel="noopener">德国官方工作与居留类别说明</a> · <a href="https://digital.diplo.de/visa" target="_blank" rel="noopener">德国签证门户</a></p></div>'
+  },
+  '韩国':{
+   tourism:'<div class="visa-specific"><h4>韩国短期旅游｜C-3 类与免签/电子旅行许可判断</h4><ul><li>先按护照国籍、访问目的和申请地查询是否免签、是否适用 K-ETA、或需要 C-3 短期访问签证；不同国籍/居住地的规则不同。</li><li>如需签证，按韩国签证门户生成的类别清单准备护照、申请表、照片、行程、住宿、资金及在职/在学等材料。</li><li>入境前核对电子入境申报、允许停留期限及是否需要返程/续程证明。</li></ul><p><a href="https://www.visa.go.kr/" target="_blank" rel="noopener">韩国签证门户</a> · <a href="https://www.immigration.go.kr/immigration_eng/index.do" target="_blank" rel="noopener">韩国出入境官方信息</a></p></div>',
+   work:'<div class="visa-specific"><h4>韩国工作签证｜按 E/D 类别匹配岗位</h4><ul><li>先确认职位对应的签证类别，例如 E-1 至 E-7 专业/就业类别；类别取决于工作内容、学历经验及雇主条件。</li><li>部分申请由韩国雇主先申请签证签发认定书，再由申请人在居住地使领馆申请签证。</li><li>获批后按要求办理外国人登录/居留手续；未经许可不得从事类别外工作或随意变更雇主。</li></ul><p><a href="https://www.visa.go.kr/" target="_blank" rel="noopener">韩国签证门户</a> · <a href="https://www.hikorea.go.kr/" target="_blank" rel="noopener">Hi Korea 居留与工作手续</a></p></div>'
+  },
+  '新加坡':{
+   tourism:'<div class="visa-specific"><h4>新加坡短期访问｜签证与入境卡是两件事</h4><ul><li>先按护照国籍核对是否需要 Entry Visa；需要签证者按 ICA 指定渠道递交。</li><li>符合条件的旅客通常还须在抵达前规定时间内提交 SG Arrival Card；它不是签证，也不保证获准入境。</li><li>边境官决定实际准许停留期，查看电子 Visit Pass（e-Pass）上的期限。</li></ul><p><a href="https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements" target="_blank" rel="noopener">ICA：按国籍查询签证要求</a></p></div>',
+   work:'<div class="visa-specific"><h4>新加坡工作准证｜由雇主按岗位申请</h4><ul><li>Employment Pass 面向符合薪资与资格要求的专业人士；通常还涉及 COMPASS 评估（适用时）。</li><li>S Pass 面向符合条件的中级技术岗位，受薪资、配额和雇主 levy 规则约束。</li><li>Work Permit 主要适用于规定行业/来源地及岗位，雇主受配额、保险和其他义务约束。</li><li>一般须由雇主或就业代理向 MOM 递交申请，获批后按通知完成入境与发卡手续。</li></ul><p><a href="https://www.mom.gov.sg/passes-and-permits" target="_blank" rel="noopener">MOM：工作准证类别与要求</a></p></div>'
+  },
+  '泰国':{
+   tourism:'<div class="visa-specific"><h4>泰国旅游入境｜免签、落地签与 e-Visa 按国籍区分</h4><ul><li>先在泰国官方签证门户按护照国籍和旅行目的判断免签、Visa on Arrival 或需提前申请 e-Visa；不要把不同国籍规则混为一谈。</li><li>核对单次/多次入境、停留期限、指定口岸及延期规定；入境卡/电子申报要求也需在出发前核对。</li><li>旅游身份不允许在泰国从事未经许可的工作。</li></ul><p><a href="https://www.thaievisa.go.th/" target="_blank" rel="noopener">泰国官方 e-Visa</a> · <a href="https://www.mfa.go.th/" target="_blank" rel="noopener">泰国外交部</a></p></div>',
+   work:'<div class="visa-specific"><h4>泰国工作｜Non-Immigrant B 与 Work Permit</h4><ul><li>常见受雇路径涉及 Non-Immigrant B 签证及工作许可，雇主需提供公司、岗位和聘用资料。</li><li>签证和工作许可是不同审批环节；入境后须按规定完成工作许可及延期/居留手续。</li><li>不得持旅游免签、落地签或旅游签证开始当地受雇工作。</li></ul><p><a href="https://www.thaievisa.go.th/" target="_blank" rel="noopener">泰国官方 e-Visa</a></p></div>'
+  },
+  '澳大利亚':{
+   tourism:'<div class="visa-specific"><h4>澳大利亚旅游｜访客签证子类别</h4><ul><li>常见访客路径包括 Visitor visa（subclass 600）；部分护照可能适用 ETA（601）或 eVisitor（651），须按护照国籍及申请地点判断。</li><li>600 类申请通常需要说明真实短期访问目的、资金来源、行程及离境意图；可能要求健康、品格或补充材料。</li><li>访客签证通常不允许在澳大利亚工作；学习也受时长限制。</li></ul><p><a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-finder" target="_blank" rel="noopener">澳大利亚内政部 Visa Finder</a> · <a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600" target="_blank" rel="noopener">Visitor visa 600 官方条件</a></p></div>',
+   work:'<div class="visa-specific"><h4>澳大利亚工作｜雇主担保与技术路线</h4><ul><li>雇主担保常见路径包括 Skills in Demand（subclass 482）等，须由符合条件的雇主担保/提名岗位。</li><li>核对职业、技能经验、英语、薪资门槛、雇主担保资格及可能的职业评估要求。</li><li>独立技术/州担保路线与雇主担保不同，可能涉及职业清单、EOI 邀请、年龄和积分要求。</li></ul><p><a href="https://immi.homeaffairs.gov.au/visas/working-in-australia" target="_blank" rel="noopener">澳大利亚工作签证官方总览</a></p></div>'
+  },
+  '新西兰':{
+   tourism:'<div class="visa-specific"><h4>新西兰旅游｜Visitor Visa 与 NZeTA 区分</h4><ul><li>按护照国籍判断需要 Visitor Visa 还是可申请 NZeTA；免签国家旅客通常仍须在出发前取得 NZeTA。</li><li>Visitor Visa 申请常需证明真实访问目的、资金或担保、离境安排及符合健康/品格要求。</li><li>访客身份不能从事新西兰当地受雇工作；允许学习时长也有限制。</li></ul><p><a href="https://www.immigration.govt.nz/new-zealand-visas" target="_blank" rel="noopener">Immigration New Zealand 签证查询</a></p></div>',
+   work:'<div class="visa-specific"><h4>新西兰 Accredited Employer Work Visa（AEWV）</h4><ul><li>通常需要认证雇主提供真实工作邀请，岗位及雇佣条件须满足移民局要求。</li><li>申请人需满足岗位技能/经验、健康和品格要求；部分职位还可能有英语或职业注册要求。</li><li>签证条件可能限定雇主、职位、地点和工资；变更工作前须按规定申请变更条件或新签证。</li></ul><p><a href="https://www.immigration.govt.nz/new-zealand-visas/visas/visa/accredited-employer-work-visa" target="_blank" rel="noopener">AEWV 官方申请要求</a></p></div>'
+  },
+  '加拿大':{
+   tourism:'<div class="visa-specific"><h4>加拿大短期访问｜Visitor Visa 或 eTA</h4><ul><li>是否需要 Visitor Visa 或 eTA 取决于国籍、旅行方式和身份；不能仅按居住地判断。</li><li>Visitor Visa 申请通常要证明访问目的、资金、与居住地联系及会在获准停留期结束时离境。</li><li>入境官决定实际停留期限；访客身份通常不允许在加拿大工作。</li></ul><p><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada.html" target="_blank" rel="noopener">IRCC：访问加拿大</a></p></div>',
+   work:'<div class="visa-specific"><h4>加拿大工作许可｜雇主指定与开放式许可</h4><ul><li>雇主指定工作许可通常需要雇主提供 offer，并在适用情况下先取得 LMIA；豁免类别需符合对应法规。</li><li>开放式工作许可只适用于特定人群/项目，并非所有申请人都能自由申请。</li><li>准备雇佣文件、资格经验、语言/体检/无犯罪（如要求），并核对雇主、岗位和许可限制。</li></ul><p><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada.html" target="_blank" rel="noopener">IRCC：在加拿大工作</a></p></div>'
+  },
+  '美国':{
+   tourism:'<div class="visa-specific"><h4>美国旅游｜B 类签证或 Visa Waiver / ESTA</h4><ul><li>部分国籍旅客可在符合条件时通过 Visa Waiver Program 申请 ESTA；其他旅客通常需要 B-1/B-2 访客签证。</li><li>B-1/B-2 不能用于在美国受雇工作；签证有效期不等于每次入境可停留期限，实际停留期以入境记录为准。</li><li>申请签证时通常需 DS-160、缴费、面谈（视情况）及支持访问目的/资金/回国联系的材料。</li></ul><p><a href="https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html" target="_blank" rel="noopener">美国国务院：访客签证</a> · <a href="https://esta.cbp.dhs.gov/" target="_blank" rel="noopener">ESTA 官方系统</a></p></div>',
+   work:'<div class="visa-specific"><h4>美国工作签证｜雇主/项目类别决定路径</h4><ul><li>临时工作类别包括 H-1B、L-1、O-1、P 等，各自对岗位、雇主、专业能力或调派关系有不同要求。</li><li>多数类别需要雇主先向 USCIS 提交 petition 并获批，之后申请人再按要求申请签证/入境。</li><li>访客身份和 ESTA 不授权当地就业；未经许可工作可能影响后续签证和入境。</li></ul><p><a href="https://www.uscis.gov/working-in-the-united-states" target="_blank" rel="noopener">USCIS：在美工作类别</a></p></div>'
   }
-
-  function updateVisa(){
-    if(!selectedRow||!type.value)return;
-
-    const name=selectedRow.cells[0]?.innerText.trim()||'所选目的地';
-    const contentIndex=type.value==='work'?2:3;
-    const content=selectedRow.cells[contentIndex];
-
-    title.textContent=(type.value==='work'?'💼 ':'🌴 ')+name+
-      (type.value==='work'?'｜工作签证':'｜旅游签证');
-
-    body.innerHTML=content
-      ? content.innerHTML
-      : '<p>该目的地资料正在整理中，请以官方信息为准。</p>';
-  }
-
-  continent.addEventListener('change',updateCountries);
-
-  country.addEventListener('change',()=>{
-    const index=Number(country.value);
-    selectedRow=Number.isInteger(index)?rows[index]:null;
-    type.value='';
-    type.disabled=!selectedRow;
-
-    title.textContent=selectedRow
-      ? (selectedRow.cells[0]?.innerText.trim()||'已选择目的地')
-      : '请选择国家/地区';
-
-    body.textContent=selectedRow
-      ? '国家已选好，请继续选择旅游签证或工作签证。'
-      : '请先选择国家/地区。';
-  });
-
-  type.addEventListener('change',updateVisa);
-  resetCountry();
+ };
+ const commonTour=(n,nat)=>`<h4>一、先判断你是否需要签证</h4><ul><li>以<strong>${nat||'你的护照签发国籍'}</strong>为判断依据，查询免签、落地签、电子签或使领馆贴纸签；不要只按目的地国家判断。</li><li>核对允许停留天数、签证有效期、单次/多次入境、可入境口岸，以及是否允许过境。</li><li>确认是否需提前申请、预约采集生物信息、递交护照原件或通过指定签证中心办理。</li></ul><h4>二、旅游/短期访问常见材料清单</h4><ol><li>有效护照：检查空白页、有效期及旧护照/过往签证记录。</li><li>签证申请表：按官方系统填写，姓名、护照号、行程日期保持一致。</li><li>证件照片：按尺寸、背景、近期拍摄等官方规格准备。</li><li>行程证明：往返/续程交通预订单、每日行程、访问目的说明；不要提交虚假订单。</li><li>住宿证明：酒店预订或邀请方住宿地址、邀请信及邀请人身份资料（如适用）。</li><li>资金证明：近期银行流水、存款/收入或资助人材料；金额和流水期限以该签证类别官方要求为准。</li><li>在职/在学/经营证明：雇主准假信、在职证明、营业执照或在学证明；自由职业者可准备业务与收入证据。</li><li>旅行医疗保险：目的地/申根类别要求时，须满足最低保额、覆盖地域和全程日期。</li><li>补充材料：未成年人监护人同意、亲属关系、邀请函、翻译件/公证件等按个人情况提供。</li></ol><h4>三、办理流程</h4><ol><li>进入官方签证查询器，按护照国籍、访问目的和停留时间确认类别。</li><li>阅读该类别材料清单及费用说明，确认是否必须在居住地领区申请。</li><li>在线填表、预约、缴费并按要求递交材料/录指纹。</li><li>等待审理；如收到补件或面试通知，按期限回应。</li><li>获签后检查姓名、有效期、入境次数和备注；入境时携带行程、住宿和资金证明备查。</li></ol><h4>四、入境前再核对</h4><ul><li>电子入境卡/海关申报/健康申报是否适用。</li><li>返程或续程安排、住宿地址、可证明旅行资金。</li><li>是否禁止工作、远程工作、学习或从事商务活动；访客身份通常不等于工作许可。</li></ul>`;
+ const commonWork=(n,nat,route)=>`<h4>一、先确定你要申请哪种工作身份</h4><p>${route||'先区分雇主担保工作、技术/高技能工作、季节性工作、企业内部调动、自雇/创业等类别。'} 不同类别的学历、经验、工资、雇主资格和名额要求差别很大。</p><h4>二、常见申请资格</h4><ul><li>有真实且符合签证类别的工作邀请/劳动合同；核验雇主是否具备担保或聘用外国人的资格。</li><li>职位符合职业清单、技能等级、行业及最低薪酬要求（如适用）。</li><li>满足学历、职业资格、相关工作经验或技能评估要求；必要时提供认证/注册。</li><li>满足语言要求（若该类别规定）；准备认可考试成绩。</li><li>满足健康、品格/无犯罪、保险及安全审查要求；部分申请人需体检或提供警方证明。</li><li>有足够资金支付申请费、体检、翻译、公证、搬迁和初期生活费用。</li><li>家属随行需确认配偶工作权、子女就学及家属签证资格，不能默认自动获批。</li></ul><h4>三、常见材料清单</h4><ol><li>护照、证件照、完整个人履历及过往出入境/签证记录。</li><li>雇佣合同、职位说明、工作地点、工资和工时信息。</li><li>雇主担保/许可/劳动市场测试或政府预审批文件（该类别要求时）。</li><li>学历证书、成绩单、职业资格、执照及官方认可/技能评估结果。</li><li>工作经验证明：雇主推荐信、职责描述、工资单、税单、社保或银行入账记录。</li><li>语言成绩、无犯罪记录、体检报告、医疗保险及资金证明（按类别要求）。</li><li>非英语/目的地官方语言文件的认证翻译、公证或认证件。</li><li>家属材料：结婚/出生证明、关系证明、家属护照及相应申请表（如随行）。</li></ol><h4>四、办理步骤与顺序</h4><ol><li>先选定工作签证类别，核实雇主和岗位是否满足担保条件。</li><li>由雇主先完成劳工市场测试、担保资格、工作许可或预批准（如适用）。</li><li>申请人准备学历/经验/语言/健康/品格文件并完成认证翻译。</li><li>在线递交签证或居留许可申请、缴费、预约生物信息/面试。</li><li>获批后核对入境期限、雇主/职位限制、工作地点、家属权利及报到要求。</li><li>入境后按规定办理居留卡、税号、社保、住址登记等手续。</li></ol><h4>五、重要限制</h4><ul><li>不要持旅游/访客身份开始当地受雇工作；即使有工作邀请，也须先取得适用许可。</li><li>换雇主、换岗位、降薪、失业或长期离境可能影响许可，先查变更/通知规则。</li><li>工作签证不等于永久居留；转永居需满足独立的居住年限、收入、语言和品格条件。</li></ul>`;
+ let selected=null;
+ function cleanName(row){const th=row.cells[0];return (th?.childNodes[0]?.textContent||th?.textContent||'').trim().replace(/\s+/g,' ')}
+ function reset(){country.innerHTML='<option value="">请选择国家/地区</option>';country.disabled=true;type.innerHTML='<option value="">请先选择国家/地区</option><option value="tourism">🌴 旅游签证</option><option value="work">💼 工作签证</option>';type.disabled=true;selected=null;title.textContent='请选择国家/地区';body.textContent='先选国家，再选择签证类型。这里会展示材料清单、申请流程、常见限制及官方政府入口。'}
+ function updateCountries(){reset();if(!continent.value)return;rows.forEach((r,i)=>{if(r.dataset.continent!==continent.value)return;const o=document.createElement('option');o.value=String(i);o.textContent=cleanName(r);country.appendChild(o)});country.disabled=country.options.length<=1}
+ function updateVisa(){if(!selected||!type.value)return;const name=cleanName(selected),d=official[name],nat=nationality?.value||'';const isWork=type.value==='work';title.textContent=(isWork?'💼 ':'🌴 ')+name+(isWork?'｜工作签证':'｜旅游签证');
+ const route=d?.[4]||selected.cells[2]?.textContent||'须按目的地官方公布的工作许可类别核对雇主、职位及申请人条件。';
+ const links=d?`<div class="official-links"><h4>官方原始资料｜建议优先查看</h4><p><a href="${d[0]}" target="_blank" rel="noopener">↗ ${d[2]}</a></p><p><a href="${d[1]}" target="_blank" rel="noopener">↗ ${d[3]}</a></p><p class="smallprint">以上为政府/主管机关入口。若链接跳转到总入口，请在官网内按签证类别继续查询。</p></div>`:`<div class="official-links"><h4>官方原始资料</h4><p>该国官方直达链接仍待逐项核验。请从该国外交部、移民局或驻申请人居住地使领馆官网进入；不要通过非官方代办网站付款。</p></div>`;
+ const passportNote=nat?`<div class="notice"><b>护照国籍：</b>${nat}。免签/签证类别必须以此国籍在官方查询器中的结果为准；网站不会把其他护照的政策套用到你身上。</div>`:'<div class="notice"><b>请注意：</b>你尚未选择护照国籍，因此不能准确判断免签资格、签证类别或费用。先按下方清单准备，再在官方查询器选择护照国籍核实。建议在页面上方补选护照签发国家/地区。</div>';
+ const content=isWork?commonWork(name,nat,route):commonTour(name,nat);
+ const passportResult=renderPassportRule(name,nat,isWork);
+ const special=countrySpecific[name]?.[isWork?'work':'tourism']||'';
+ const sourceNote=`<div class="notice"><b>目的地官方类别：</b>${isWork?route:(selected.cells[3]?.textContent||'短期访问类别和材料按护照国籍、停留目的及申请地点确定。')}</div>`;
+ body.innerHTML=passportResult+sourceNote+special+content+links+`<p class="smallprint">资料用途：申请准备指南，不构成签证批准或法律意见。只有明确标注为已核验的护照组合才会给出免签/签证结论；其他组合请以官方查询器为准。申请费、处理时间、保险额度、资金门槛及材料有效期可能变动；以你递交当日官方类别页面和使领馆清单为准。</p>`;
+ }
+ continent.addEventListener('change',updateCountries);country.addEventListener('change',()=>{const i=Number(country.value);selected=Number.isInteger(i)?rows[i]:null;type.value='';type.disabled=!selected;title.textContent=selected?cleanName(selected)+'｜请选择签证类型':'请选择国家/地区';body.textContent=selected?'国家已选好。请选择旅游签证或工作签证，查看详细材料清单、申请流程和官方入口。':'请先选择国家/地区。'});type.addEventListener('change',updateVisa);nationality?.addEventListener('change',()=>{if(selected&&type.value)updateVisa()});reset();
 })();
 </script>
-
 </body>
 </html>
