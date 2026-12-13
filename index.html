@@ -404,8 +404,44 @@ a[href]:not(.brand){transition:color .25s ease,opacity .25s ease,text-decoration
 @media(max-width:680px){.trip-date-row{grid-template-columns:1fr 1fr}.trip-date-row label:last-child{grid-column:1/-1}.idea-filter-row{grid-template-columns:1fr}.survival-toolbox-fold>summary{flex-wrap:wrap}.survival-toolbox-fold>summary small{margin-left:0;width:100%;order:3}.survival-toolbox-fold>summary b{margin-left:auto}}
 </style>
 
+\n<style id="welcome-performance-upgrade">
+/* Welcome opening: restrained editorial typography, short and skippable. */
+#welcome-intro{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#254c43 0%,#142e2a 44%,#0c1d1b 100%);color:#f8f4e9;opacity:1;visibility:visible;transition:opacity .7s ease,visibility .7s ease}
+#welcome-intro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.welcome-grain{position:absolute;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E")}
+.welcome-center{position:relative;text-align:center;padding:28px;max-width:780px;width:100%}.welcome-kicker{font-size:10px;letter-spacing:.32em;color:#d4c69f;opacity:0;animation:welcomeFade .8s .15s forwards}.welcome-word{display:flex;justify-content:center;gap:clamp(2px,1vw,12px);margin:22px 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:clamp(48px,12vw,112px);font-weight:400;letter-spacing:.12em;line-height:1.05}.welcome-word span{display:inline-block;opacity:0;transform:translateY(26px) rotateX(35deg);animation:welcomeLetter .65s cubic-bezier(.2,.75,.25,1) forwards}.welcome-word span:nth-child(1){animation-delay:.22s}.welcome-word span:nth-child(2){animation-delay:.34s}.welcome-word span:nth-child(3){animation-delay:.46s}.welcome-word span:nth-child(4){animation-delay:.58s}.welcome-word span:nth-child(5){animation-delay:.70s}.welcome-word span:nth-child(6){animation-delay:.82s}.welcome-word span:nth-child(7){animation-delay:.94s}.welcome-cn{font-family:'Songti SC','Noto Serif CJK SC',serif;font-size:clamp(20px,4vw,30px);letter-spacing:.42em;padding-left:.42em;color:#f1e9d7;opacity:0;animation:welcomeFade .8s 1.25s forwards}.welcome-line{height:1px;width:0;margin:22px auto;background:linear-gradient(90deg,transparent,#c9b98f,transparent);animation:welcomeLine .8s 1.45s forwards}.welcome-center p{font-size:14px;letter-spacing:.12em;color:#d1d8ce;opacity:0;animation:welcomeFade .8s 1.6s forwards}.welcome-center #welcome-enter{margin-top:20px;border:1px solid rgba(231,220,190,.62);background:rgba(255,255,255,.08);color:#fff8e8;border-radius:999px;padding:10px 25px;letter-spacing:.12em;opacity:0;animation:welcomeFade .7s 1.8s forwards}.welcome-center #welcome-enter span{margin-left:10px}.welcome-center #welcome-skip{display:block;margin:12px auto 0;border:0;background:transparent;color:#c4c9bf;font-size:12px;opacity:0;animation:welcomeFade .5s 2s forwards}.welcome-center button:hover{transform:translateY(-2px)}
+@keyframes welcomeLetter{to{opacity:1;transform:translateY(0) rotateX(0)}}@keyframes welcomeFade{to{opacity:1}}@keyframes welcomeLine{to{width:min(300px,65vw)}}
+/* Rendering performance: defer off-screen sections; avoid expensive blanket transforms and blur. */
+@supports(content-visibility:auto){main>section,main>details,main>footer{content-visibility:auto;contain-intrinsic-size:auto 700px}}
+.card,.notice,.calc,.idea-card,.booking-card,.timeline-slot,.transport-card,.trip-image-card,.survival-card{backface-visibility:hidden}
+@media(hover:hover) and (pointer:fine){.card:hover,.idea-card:hover,.booking-card:hover,.timeline-slot:hover,.transport-card:hover,.trip-image-card:hover,.survival-card:hover{transform:translateY(-2px)}}
+@media(max-width:700px){#welcome-intro{padding:20px}.welcome-word{letter-spacing:.07em}.welcome-center{padding:20px}.welcome-center p{font-size:13px;line-height:1.8}}
+@media(prefers-reduced-motion:reduce){#welcome-intro *,#welcome-intro *:before{animation:none!important;transition:none!important}.welcome-kicker,.welcome-cn,.welcome-center p,.welcome-center #welcome-enter,.welcome-center #welcome-skip{opacity:1}.welcome-word span{opacity:1;transform:none}.welcome-line{width:min(300px,65vw)}}
+</style>\n<style id="performance-safety-overrides">
+/* Keep visual character but remove continuously animated large blurred layers. */
+#overview::before{animation:none!important;filter:none!important;opacity:.42!important}
+#immersive-nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(250,252,248,.96)!important}
+.premium-reveal{transform:none!important;transition:opacity .35s ease!important}
+.premium-reveal.premium-visible{transform:none!important}
+@media(max-width:700px){.premium-reveal{transition-duration:.22s!important}.card,.notice,.calc,.idea-card,.booking-card,.timeline-slot,.transport-card,.trip-image-card,.survival-card{transition:box-shadow .2s ease,border-color .2s ease!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.premium-reveal{opacity:1!important;transition:none!important}}
+</style>
+
 </head>
 <body>
+<div id="welcome-intro" aria-label="Welcome to 旅行任意门" role="dialog" aria-modal="true">
+  <div class="welcome-grain" aria-hidden="true"></div>
+  <div class="welcome-center">
+    <div class="welcome-kicker">A JOURNEY BEGINS WITH A FEELING</div>
+    <div class="welcome-word" aria-label="WELCOME"><span>W</span><span>E</span><span>L</span><span>C</span><span>O</span><span>M</span><span>E</span></div>
+    <div class="welcome-cn">旅行任意门</div>
+    <div class="welcome-line"></div>
+    <p>世界很大，先从你向往的那一处开始。</p>
+    <button id="welcome-enter" type="button">开启旅程 <span aria-hidden="true">↗</span></button>
+    <button id="welcome-skip" type="button">跳过动画</button>
+  </div>
+</div>
+
 <div class="status-strip" role="status"><span>🌍 全球出境游研发测试中</span><i aria-hidden="true">·</i><span>🏡 国内游排队开发中</span><nav aria-label="页面快捷导航" class="screen-reader-nav">
 <a href="#overview">首页概览</a><a href="#global-category">签证类型</a><a href="#travel-guide">旅游导览</a><a href="#other-destinations">国家签证目录</a><a href="#calculator">通用预算工具</a><a href="#safety">风险提示</a><a href="#other-destinations">全球目的地</a>
 </nav></div>
@@ -1332,7 +1368,26 @@ a[href]:not(.brand){transition:color .25s ease,opacity .25s ease,text-decoration
     {name:'加拿大多伦多',country:'加拿大',days:5,interests:['food','culture','shopping'],moods:['city','food'],description:'多元文化街区、湖滨步道与城市美食。'},
     {name:'智利巴塔哥尼亚',country:'智利',days:8,interests:['nature','photo'],moods:['nature'],description:'冰川、群山、徒步路线与辽阔荒野。'},
     {name:'埃及开罗',country:'埃及',days:5,interests:['culture','photo'],moods:['culture','adventure'],description:'古文明遗迹、博物馆与尼罗河城市风景。'},
-    {name:'阿曼马斯喀特',country:'阿曼',days:5,interests:['culture','nature','photo'],moods:['culture','nature','sea'],description:'海岸山脉、传统市集、清真寺与沙漠风光。'}
+    {name:'日本北海道',country:'日本',days:6,interests:['nature','food','photo'],moods:['nature','food','romance'],description:'雪景、花田、温泉、小樽运河与海鲜。'},
+    {name:'日本福冈',country:'日本',days:4,interests:['food','culture','shopping'],moods:['city','food'],description:'博多美食、太宰府、大濠公园与城市漫游。'},
+    {name:'日本冲绳',country:'日本',days:5,interests:['beach','nature','photo'],moods:['sea','nature','family'],description:'海岛海滩、水族馆、古迹与海边咖啡馆。'},
+    {name:'韩国釜山',country:'韩国',days:4,interests:['beach','food','photo'],moods:['sea','food','city'],description:'海云台、甘川文化村、海鲜市场与海岸列车。'},
+    {name:'韩国济州岛',country:'韩国',days:5,interests:['nature','beach','photo'],moods:['nature','sea','romance'],description:'火山海岸、海女文化、汉拿山与海边公路。'},
+    {name:'泰国清迈',country:'泰国',days:5,interests:['culture','food','nature'],moods:['culture','nature','budget'],description:'古城寺庙、夜市、山林与咖啡馆。'},
+    {name:'泰国普吉岛',country:'泰国',days:5,interests:['beach','food','photo'],moods:['sea','romance','family'],description:'海滩、海岛出海、老镇与日落观景点。'},
+    {name:'越南胡志明市',country:'越南',days:4,interests:['food','culture','shopping'],moods:['city','food','budget'],description:'法式建筑、咖啡文化、市场与街头美食。'},
+    {name:'马来西亚槟城',country:'马来西亚',days:4,interests:['food','culture','photo'],moods:['food','culture','budget'],description:'乔治市壁画、娘惹文化与多元街头美食。'},
+    {name:'印度尼西亚巴厘岛',country:'印度尼西亚',days:6,interests:['beach','nature','culture'],moods:['sea','nature','romance'],description:'梯田、寺庙、海滩、瑜伽与日落。'},
+    {name:'英国伦敦',country:'英国',days:5,interests:['culture','shopping','food'],moods:['city','culture','food'],description:'博物馆、剧院、皇家地标与街区市集。'},
+    {name:'荷兰阿姆斯特丹',country:'荷兰',days:4,interests:['culture','photo','food'],moods:['culture','romance','city'],description:'运河、艺术博物馆、自行车与特色街区。'},
+    {name:'美国洛杉矶',country:'美国',days:5,interests:['beach','shopping','photo'],moods:['city','sea','family'],description:'海滩、电影文化、艺术馆与城市景观。'},
+    {name:'美国纽约',country:'美国',days:5,interests:['culture','food','shopping'],moods:['city','culture','food'],description:'经典天际线、百老汇、博物馆与多元街区。'},
+    {name:'加拿大温哥华',country:'加拿大',days:5,interests:['nature','food','photo'],moods:['nature','city','sea'],description:'海湾、公园、山景与城市咖啡馆。'},
+    {name:'阿联酋迪拜',country:'阿联酋',days:4,interests:['shopping','culture','photo'],moods:['city','adventure','family'],description:'摩天楼、沙漠体验、老城与购物中心。'},
+    {name:'土耳其伊斯坦布尔',country:'土耳其',days:5,interests:['culture','food','photo'],moods:['culture','food','city'],description:'清真寺、宫殿、香料市集与博斯普鲁斯海峡。'},
+    {name:'西班牙巴塞罗那',country:'西班牙',days:5,interests:['culture','beach','food'],moods:['culture','sea','food'],description:'高迪建筑、哥特区、海滩与小吃文化。'},
+    {name:'葡萄牙里斯本',country:'葡萄牙',days:4,interests:['culture','food','photo'],moods:['culture','romance','city'],description:'复古电车、瓷砖街区、海岸线与葡式蛋挞。'},
+    {name:'南非开普敦',country:'南非',days:6,interests:['nature','beach','photo'],moods:['nature','sea','adventure'],description:'桌山、好望角、海岸公路与植物园。'}
   ];
   const interestNames={culture:'历史文化 / 博物馆',food:'美食 / 夜市',nature:'自然风景 / 徒步',shopping:'购物 / 潮流',family:'亲子 / 轻松体验',photo:'网红景点 / 拍照'};
   const ideas=document.getElementById('destinationIdeas');
@@ -1428,6 +1483,34 @@ a[href]:not(.brand){transition:color .25s ease,opacity .25s ease,text-decoration
     {match:/奥克兰|auckland/i,city:'奥克兰',data:{cafe:{quiet:['Daily Bread','Ozone Coffee Roasters','Bestie Café'],lively:['Commercial Bay 咖啡馆','Ponsonby 咖啡街']},beach:{quiet:['Mission Bay Beach','Takapuna Beach'],lively:['Piha Beach（远郊）','周边海滨步道']},attraction:{quiet:['奥克兰博物馆','奥克兰美术馆','Wintergardens'],lively:['天空塔','Viaduct Harbour','Waiheke Island']},food:{quiet:['Parnell 餐饮街','Wynyard Quarter'],lively:['Britomart 餐饮区','Commercial Bay','Ponsonby Road']},shopping:{quiet:['Parnell 精品店','Commercial Bay'],lively:['Queen Street','Newmarket']},park:{quiet:['奥克兰植物园','Cornwall Park'],lively:['奥克兰海滨公园','Albert Park']}}},
     {match:/京都|大阪|kyoto|osaka/i,city:'京都 / 大阪',data:{cafe:{quiet:['京都：%E5%85%AB%E5%9D%82%E8%8C%B6%E5%B1%8B','京都：%E5%92%96%E5%95%A1%E5%BA%97%20%E5%B0%8F%E5%B7%9D','大阪：Brooklyn Roasting Company'],lively:['京都：%E6%B2%B3%E5%8E%9F%E7%94%BA%E5%92%96%E5%95%A1%E8%A1%97','大阪：心斋桥咖啡街']},beach:{quiet:['大阪：二色滨海水浴场','京都：天桥立海滩'],lively:['大阪：须磨海岸（跨城）','大阪：舞洲海滨公园']},attraction:{quiet:['京都：南禅寺','京都：银阁寺','大阪：大阪生活今昔馆'],lively:['京都：伏见稻荷大社','大阪：大阪城','大阪：道顿堀']},food:{quiet:['京都：锦市场周边小巷','大阪：黑门市场外围'],lively:['大阪：道顿堀美食街','大阪：新世界串炸街','京都：祇园餐饮街']},shopping:{quiet:['京都：寺町通','大阪：中崎町'],lively:['大阪：心斋桥筋商店街','大阪：难波','京都：四条河原町']},park:{quiet:['京都：京都御苑','大阪：中之岛公园'],lively:['大阪：大阪城公园','京都：鸭川河岸']}}}
   ];
+  /* 热门国家与地区景点补充目录：以城市/地区为单位，覆盖常见搜索词 */
+  venueCatalog.push(
+    {match:/北海道|札幌|小樽|富良野|函馆|hokkaido|sapporo/i,city:'北海道',data:{attraction:{quiet:['北海道大学银杏大道','美瑛青池','富良野花田','小樽运河','函馆山夜景'],lively:['札幌市钟楼','大通公园','狸小路商店街','旭山动物园','登别地狱谷']},park:{quiet:['莫埃来沼公园','中岛公园','五棱郭公园'],lively:['大通公园','旭山动物园']},food:{quiet:['二条市场周边','小樽寿司街'],lively:['札幌拉面横丁','札幌场外市场']},shopping:{quiet:['札幌 Stellar Place','小樽堺町通'],lively:['狸小路商店街','札幌地下街']},beach:{quiet:['积丹半岛海岸','小樽海岸'],lively:['钱函海水浴场']},cafe:{quiet:['札幌圆山咖啡馆街','美瑛咖啡馆'],lively:['札幌站周边咖啡馆']}}},
+    {match:/福冈|fukuoka/i,city:'福冈',data:{attraction:{quiet:['大濠公园','舞鹤公园','福冈市博物馆','海之中道海滨公园'],lively:['博多运河城','太宰府天满宫','福冈塔','栉田神社']},park:{quiet:['大濠公园','舞鹤公园'],lively:['海之中道海滨公园']},food:{quiet:['柳桥连合市场','药院餐饮街'],lively:['中洲屋台','博多拉面街','天神美食街']},shopping:{quiet:['博多阪急','六本松421'],lively:['天神地下街','博多运河城']},beach:{quiet:['志贺岛海岸','百道海滨'],lively:['百道海滨公园']},cafe:{quiet:['药院咖啡街','六本松咖啡馆'],lively:['天神咖啡馆街']}}},
+    {match:/冲绳|那霸|宫古岛|石垣岛|okinawa/i,city:'冲绳',data:{attraction:{quiet:['斋场御岳','玉泉洞','万座毛','古宇利岛'],lively:['首里城公园','美丽海水族馆','国际通','美国村']},park:{quiet:['福州园','名护自然动植物公园'],lively:['海洋博公园']},food:{quiet:['第一牧志公设市场周边','濑长岛餐饮区'],lively:['国际通屋台村','泊港鱼市场']},shopping:{quiet:['壶屋Yachimun通','瀬长岛Umikaji Terrace'],lively:['国际通','美国村']},beach:{quiet:['古宇利海滩','新原海滩'],lively:['万座海滩','残波海滩']},cafe:{quiet:['濑长岛海景咖啡馆','读谷村咖啡馆'],lively:['美国村海滨咖啡馆']}}},
+    {match:/釜山|busan/i,city:'釜山',data:{attraction:{quiet:['太宗台','釜山博物馆','冬柏岛步道','甘川文化村'],lively:['海云台海水浴场','广安里海水浴场','札嘎其市场','松岛海上缆车']},park:{quiet:['二妓台都市自然公园','龙头山公园'],lively:['APEC世峰楼公园']},food:{quiet:['田浦咖啡街','草梁故事路周边'],lively:['札嘎其市场','富平罐头市场','南浦洞美食街']},shopping:{quiet:['田浦咖啡街','Centum City'],lively:['南浦洞','西面地下街']},beach:{quiet:['松亭海水浴场','多大浦海水浴场'],lively:['海云台海水浴场','广安里海水浴场']},cafe:{quiet:['田浦咖啡街','影岛海景咖啡馆'],lively:['广安里海景咖啡馆']}}},
+    {match:/济州|jeju/i,city:'济州岛',data:{attraction:{quiet:['涉地可支','城山日出峰','思连伊林荫道','挟才海水浴场'],lively:['东门市场','柱状节理带','汉拿山国立公园','月汀里海边']},park:{quiet:['思连伊林荫道','汉拿山国立公园'],lively:['山君不离']},food:{quiet:['西归浦每日偶来市场周边','涯月海岸餐饮街'],lively:['东门传统市场','黑猪肉一条街']},shopping:{quiet:['七星路购物街'],lively:['莲洞购物街','东门市场']},beach:{quiet:['金陵海水浴场','细花海边'],lively:['咸德海水浴场','月汀里海边']},cafe:{quiet:['涯月海岸咖啡馆','翰林海景咖啡馆'],lively:['月汀里海景咖啡馆']}}},
+    {match:/清迈|chiang mai/i,city:'清迈',data:{attraction:{quiet:['帕辛寺','清迈大学湖','悟孟寺','素贴山观景台'],lively:['双龙寺','塔佩门','清迈夜间动物园','清迈古城寺庙群']},park:{quiet:['皇家植物园','Huay Tung Tao湖'],lively:['清迈大学湖']},food:{quiet:['瓦洛洛市场周边','宁曼路巷弄餐馆'],lively:['周日夜市','长康路夜市','清迈门夜市']},shopping:{quiet:['宁曼路文创店','One Nimman'],lively:['周日步行街','长康路夜市']},beach:{quiet:['湄登河谷自然区'],lively:['Huay Tung Tao湖畔']},cafe:{quiet:['宁曼路独立咖啡馆','古城庭院咖啡馆'],lively:['One Nimman咖啡馆']}}},
+    {match:/普吉|phuket/i,city:'普吉岛',data:{attraction:{quiet:['普吉老镇','普吉大佛','查龙寺','攀牙湾一日游码头'],lively:['芭东海滩','卡塔观景台','神仙半岛','班赞海鲜市场']},park:{quiet:['考帕泰奥国家公园','普吉植物园'],lively:['普吉大佛观景区']},food:{quiet:['普吉老镇周末市集','拉威海鲜市场'],lively:['班赞海鲜市场','芭东夜市']},shopping:{quiet:['普吉老镇Thalang路'],lively:['江西冷购物中心','芭东夜市']},beach:{quiet:['奈涵海滩','自由海滩'],lively:['芭东海滩','卡塔海滩','卡伦海滩']},cafe:{quiet:['普吉老镇咖啡馆','奈涵海景咖啡馆'],lively:['芭东海滨咖啡馆']}}},
+    {match:/胡志明|西贡|ho chi minh/i,city:'胡志明市',data:{attraction:{quiet:['战争遗迹博物馆','统一宫','西贡中央邮局','玉皇殿'],lively:['滨城市场','阮惠步行街','金融塔观景台','范五老街']},park:{quiet:['陶丹公园','黎文八公园'],lively:['阮惠步行街']},food:{quiet:['第三郡本地餐馆街','滨城市场周边'],lively:['胡志明市街头美食区','范五老街夜市']},shopping:{quiet:['书街','东桂街精品店'],lively:['滨城市场','西贡中心']},beach:{quiet:['芹耶海岸（远郊）'],lively:['需前往头顿海滨']},cafe:{quiet:['第三郡公寓咖啡馆','书街咖啡馆'],lively:['阮惠街咖啡公寓']}}},
+    {match:/河内|hanoi/i,city:'河内',data:{attraction:{quiet:['文庙—国子监','越南妇女博物馆','火炉监狱','西湖镇国寺'],lively:['还剑湖','三十六行街','升龙皇城','火车街']},park:{quiet:['统一公园','西湖沿岸'],lively:['还剑湖步行区']},food:{quiet:['法式区咖啡馆街','西湖餐饮区'],lively:['同春市场','三十六行街小吃街']},shopping:{quiet:['Trang Tien Plaza','法式区精品店'],lively:['三十六行街','同春市场']},beach:{quiet:['西湖湖畔步道'],lively:['西湖水上活动区']},cafe:{quiet:['蛋咖啡老店','西湖咖啡馆'],lively:['火车街咖啡馆']}}},
+    {match:/岘港|da nang/i,city:'岘港',data:{attraction:{quiet:['五行山','山茶半岛','美溪海滩','会安古镇（近郊）'],lively:['巴拿山黄金桥','龙桥','占婆雕刻博物馆','汉市场']},park:{quiet:['山茶半岛自然保护区','东海公园'],lively:['巴拿山主题公园']},food:{quiet:['韩市场周边本地餐馆','山茶海鲜餐馆'],lively:['安上夜市','山茶夜市']},shopping:{quiet:['汉市场','韩市场'],lively:['Vincom Plaza','会安夜市']},beach:{quiet:['Non Nuoc海滩','山茶半岛海湾'],lively:['美溪海滩']},cafe:{quiet:['美溪海滨咖啡馆','会安庭院咖啡馆'],lively:['汉江沿岸咖啡馆']}}},
+    {match:/吉隆坡|kuala lumpur/i,city:'吉隆坡',data:{attraction:{quiet:['伊斯兰艺术博物馆','国家清真寺','吉隆坡城市画廊','湖滨公园'],lively:['双子塔','独立广场','茨厂街','黑风洞']},park:{quiet:['吉隆坡湖滨公园','KLCC公园'],lively:['KLCC公园喷泉广场']},food:{quiet:['亚罗街周边小馆','孟沙餐饮区'],lively:['亚罗街夜市','茨厂街美食区']},shopping:{quiet:['The Gardens Mall','Publika'],lively:['武吉免登','柏威年广场','中央市场']},beach:{quiet:['需前往波德申海岸'],lively:['需前往波德申海岸']},cafe:{quiet:['孟沙咖啡馆街','TTDI咖啡馆'],lively:['武吉免登咖啡馆']}}},
+    {match:/槟城|乔治市|penang|george town/i,city:'槟城',data:{attraction:{quiet:['槟城植物园','娘惹博物馆','升旗山','姓氏桥'],lively:['乔治市壁画街','极乐寺','康华利斯堡','张弼士故居']},park:{quiet:['槟城植物园','升旗山森林步道'],lively:['海滨长廊']},food:{quiet:['新关仔角熟食中心','亚依淡美食区'],lively:['汕头街夜市','槟城小吃街']},shopping:{quiet:['乔治市文创店','Hin Bus Depot'],lively:['乔治市壁画街周边','葛尼百利宫']},beach:{quiet:['巴都丁宜海滩'],lively:['峇都丁宜海滩']},cafe:{quiet:['乔治市老屋咖啡馆','Hin Bus Depot咖啡馆'],lively:['新关仔角咖啡馆']}}},
+    {match:/巴厘岛|bali|乌布|ubud/i,city:'巴厘岛',data:{attraction:{quiet:['德格拉朗梯田','蒂尔塔埃姆普尔圣泉寺','坎普罕山脊步道','乌布皇宫'],lively:['乌鲁瓦图寺','海神庙','库塔海滩','乌布猴林']},park:{quiet:['坎普罕山脊步道','西蒙卡瀑布'],lively:['乌布猴林']},food:{quiet:['乌布传统市场周边','沙努尔海滨餐饮区'],lively:['金巴兰海鲜烧烤','水明漾餐饮街']},shopping:{quiet:['乌布艺术市场','塞米亚克设计小店'],lively:['库塔购物街','乌布市场']},beach:{quiet:['沙努尔海滩','努沙杜瓦海滩'],lively:['库塔海滩','长谷海滩']},cafe:{quiet:['乌布丛林咖啡馆','沙努尔海景咖啡馆'],lively:['长谷咖啡馆街']}}},
+    {match:/伦敦|london/i,city:'伦敦',data:{attraction:{quiet:['大英博物馆','国家美术馆','圣保罗大教堂','海德公园'],lively:['伦敦塔桥','伦敦眼','白金汉宫','考文特花园']},park:{quiet:['摄政公园','肯辛顿花园'],lively:['海德公园']},food:{quiet:['博罗市场周边','苏豪区餐厅'],lively:['波特贝罗路市集','唐人街']},shopping:{quiet:['玛丽波恩高街','科芬园精品店'],lively:['牛津街','摄政街','哈罗德百货']},beach:{quiet:['布莱顿海滨（近郊）'],lively:['布莱顿海滨（近郊）']},cafe:{quiet:['肖尔迪奇独立咖啡馆','诺丁山咖啡馆'],lively:['苏豪区咖啡馆']}}},
+    {match:/阿姆斯特丹|amsterdam/i,city:'阿姆斯特丹',data:{attraction:{quiet:['梵高博物馆','国立博物馆','安妮之家','冯德尔公园'],lively:['运河带','水坝广场','约旦区','A’DAM观景台']},park:{quiet:['冯德尔公园','阿姆斯特丹森林'],lively:['阿姆斯特丹运河步道']},food:{quiet:['阿尔伯特市场周边','约旦区咖啡馆'],lively:['Foodhallen美食广场','九街区']},shopping:{quiet:['九街区','De Hallen'],lively:['Kalverstraat购物街','花市']},beach:{quiet:['Zandvoort海滩（近郊）'],lively:['Zandvoort海滩（近郊）']},cafe:{quiet:['约旦区运河咖啡馆','博物馆广场咖啡馆'],lively:['九街区咖啡馆']}}},
+    {match:/纽约|new york/i,city:'纽约',data:{attraction:{quiet:['大都会艺术博物馆','高线公园','纽约公共图书馆','中央公园'],lively:['时代广场','帝国大厦','布鲁克林大桥','自由女神像']},park:{quiet:['中央公园','布莱恩特公园'],lively:['高线公园','布鲁克林大桥公园']},food:{quiet:['切尔西市场','西村餐饮街'],lively:['唐人街','Smorgasburg周末市集']},shopping:{quiet:['SoHo精品店区','第五大道'],lively:['时代广场商圈','梅西百货']},beach:{quiet:['Rockaway Beach'],lively:['康尼岛海滩']},cafe:{quiet:['格林威治村咖啡馆','DUMBO咖啡馆'],lively:['威廉斯堡咖啡馆街']}}},
+    {match:/洛杉矶|los angeles/i,city:'洛杉矶',data:{attraction:{quiet:['盖蒂中心','格里菲斯天文台','盖蒂别墅','农夫市场'],lively:['好莱坞星光大道','圣莫尼卡码头','环球影城','威尼斯海滩']},park:{quiet:['格里菲斯公园','回声公园湖'],lively:['圣莫尼卡海滨步道']},food:{quiet:['Grand Central Market','韩国城餐饮街'],lively:['农夫市场','原始农夫市场']},shopping:{quiet:['The Grove','梅尔罗斯大道'],lively:['比佛利中心','罗迪欧大道']},beach:{quiet:['曼哈顿海滩','祖马海滩'],lively:['圣莫尼卡海滩','威尼斯海滩']},cafe:{quiet:['Silver Lake咖啡馆','艺术区咖啡馆'],lively:['西好莱坞咖啡馆']}}},
+    {match:/温哥华|vancouver/i,city:'温哥华',data:{attraction:{quiet:['温哥华美术馆','格兰维尔岛','伊丽莎白女王公园','人类学博物馆'],lively:['斯坦利公园','卡皮拉诺吊桥','加拿大广场','煤气镇']},park:{quiet:['伊丽莎白女王公园','范度森植物园'],lively:['斯坦利公园']},food:{quiet:['列治文夜市周边','基斯兰奴餐饮街'],lively:['格兰维尔岛公共市场','唐人街']},shopping:{quiet:['South Granville精品店'],lively:['Robson Street','太平洋中心']},beach:{quiet:['西班牙海滩','英吉利湾海滩'],lively:['基斯兰奴海滩']},cafe:{quiet:['Mount Pleasant咖啡馆','基斯兰奴咖啡馆'],lively:['煤气镇咖啡馆']}}},
+    {match:/迪拜|dubai/i,city:'迪拜',data:{attraction:{quiet:['未来博物馆','迪拜博物馆','奇迹花园','朱美拉清真寺'],lively:['哈利法塔','迪拜购物中心','迪拜相框','棕榈岛观景台']},park:{quiet:['扎比尔公园','迪拜奇迹花园'],lively:['海湾公园']},food:{quiet:['Al Seef老城区餐饮街','朱美拉海滨餐饮区'],lively:['迪拜码头餐饮区','老迪拜香料市集']},shopping:{quiet:['City Walk','Alserkal Avenue'],lively:['迪拜购物中心','阿联酋购物中心','黄金市集']},beach:{quiet:['风筝海滩','朱美拉公共海滩'],lively:['JBR海滩']},cafe:{quiet:['Alserkal Avenue咖啡馆','朱美拉咖啡馆'],lively:['迪拜码头海景咖啡馆']}}},
+    {match:/伊斯坦布尔|istanbul/i,city:'伊斯坦布尔',data:{attraction:{quiet:['地下水宫','伊斯坦布尔考古博物馆','苏莱曼清真寺','多尔玛巴赫切宫'],lively:['圣索菲亚大教堂','蓝色清真寺','加拉塔塔','大巴扎']},park:{quiet:['古尔哈内公园','贝尔格莱德森林'],lively:['艾米尔甘公园']},food:{quiet:['卡拉柯伊咖啡馆街','Kadıköy市场'],lively:['香料市场','独立大街餐饮区']},shopping:{quiet:['尼尚塔什精品店区','卡拉柯伊设计店'],lively:['大巴扎','独立大街']},beach:{quiet:['王子群岛海滨'],lively:['Caddebostan海滨']},cafe:{quiet:['Balat咖啡馆','卡拉柯伊咖啡馆'],lively:['Kadıköy咖啡馆街']}}},
+    {match:/巴塞罗那|barcelona/i,city:'巴塞罗那',data:{attraction:{quiet:['米罗基金会','巴塞罗那大教堂','圣保罗医院','古埃尔公园'],lively:['圣家堂','巴特罗之家','兰布拉大道','哥特区']},park:{quiet:['城堡公园','蒙锥克山花园'],lively:['古埃尔公园']},food:{quiet:['圣卡特琳娜市场','格拉西亚区餐馆'],lively:['博盖利亚市场','海鲜餐饮街']},shopping:{quiet:['格拉西亚大道精品店'],lively:['兰布拉大道','加泰罗尼亚广场商圈']},beach:{quiet:['博加特尔海滩'],lively:['巴塞罗内塔海滩']},cafe:{quiet:['埃桑普勒区咖啡馆','格拉西亚咖啡馆'],lively:['哥特区咖啡馆']}}},
+    {match:/里斯本|lisbon/i,city:'里斯本',data:{attraction:{quiet:['古尔本基安博物馆','热罗尼莫斯修道院','圣乔治城堡','爱德华七世公园'],lively:['贝伦塔','商业广场','阿尔法玛老城','LX Factory']},park:{quiet:['爱德华七世公园','蒙桑托森林公园'],lively:['河滨步道']},food:{quiet:['Time Out Market周边小馆','阿尔法玛餐馆'],lively:['粉红街餐饮区','Time Out Market']},shopping:{quiet:['自由大道精品店'],lively:['Baixa商业街','Chiado购物区']},beach:{quiet:['卡斯凯什海岸（近郊）'],lively:['卡卡维洛斯海滩（近郊）']},cafe:{quiet:['Chiado咖啡馆','阿尔法玛露台咖啡馆'],lively:['LX Factory咖啡馆']}}},
+    {match:/罗马|rome/i,city:'罗马',data:{attraction:{quiet:['博尔盖塞美术馆','卡比托利欧博物馆','圣天使堡','阿庇亚古道'],lively:['斗兽场','古罗马广场','特雷维喷泉','万神殿']},park:{quiet:['博尔盖塞别墅公园','橘园'],lively:['阿庇亚古道公园']},food:{quiet:['特拉斯提弗列小巷餐馆','Testaccio市场'],lively:['纳沃纳广场周边','Campo de’ Fiori市场']},shopping:{quiet:['Via del Governo Vecchio古着街'],lively:['Via del Corso','西班牙广场购物区']},beach:{quiet:['奥斯蒂亚海滩（近郊）'],lively:['奥斯蒂亚海滩（近郊）']},cafe:{quiet:['蒙蒂区咖啡馆','特拉斯提弗列咖啡馆'],lively:['万神殿周边咖啡馆']}}},
+    {match:/巴黎|paris/i,city:'巴黎',data:{attraction:{quiet:['橘园美术馆','罗丹美术馆','卢森堡公园','圣礼拜堂'],lively:['埃菲尔铁塔','卢浮宫','凯旋门','蒙马特高地']},park:{quiet:['卢森堡公园','蒙苏里公园'],lively:['杜乐丽花园']},food:{quiet:['圣日耳曼咖啡馆街','巴士底市场'],lively:['蒙马特餐饮街','圣马丁运河餐饮区']},shopping:{quiet:['玛黑区精品店','圣日耳曼德佩'],lively:['香榭丽舍大街','老佛爷百货']},beach:{quiet:['巴黎塞纳河畔步道'],lively:['巴黎塞纳河畔步道']},cafe:{quiet:['圣日耳曼咖啡馆','玛黑区咖啡馆'],lively:['蒙马特咖啡馆']}}},
+    {match:/开普敦|cape town/i,city:'开普敦',data:{attraction:{quiet:['Kirstenbosch植物园','波卡普彩色街区','罗本岛博物馆','康斯坦博西国家植物园'],lively:['桌山缆车','好望角','维多利亚港','狮头山']},park:{quiet:['Kirstenbosch植物园','Company’s Garden'],lively:['桌山国家公园']},food:{quiet:['伍德斯托克餐饮区','Constantia酒庄餐厅'],lively:['Old Biscuit Mill周末市集','维多利亚港餐饮区']},shopping:{quiet:['Gardens Centre','伍德斯托克设计店'],lively:['V&A Waterfront','Long Street']},beach:{quiet:['Clifton海滩','Llandudno海滩'],lively:['Camps Bay海滩','穆伊岑堡海滩']},cafe:{quiet:['Sea Point海滨咖啡馆','Gardens咖啡馆'],lively:['Kloof Street咖啡馆']}}}
+  );
   const categoryNames={cafe:'咖啡馆',beach:'海滩 / 海滨',attraction:'地标 / 景点',food:'美食 / 市集',shopping:'购物 / 街区',park:'公园 / 自然'};
   function cityCatalog(destination){return venueCatalog.find(x=>x.match.test(destination))||null;}
   function paceVibe(pace,category){return pace==='easy'?'quiet':pace==='packed'?'lively':(category==='cafe'||category==='park'?'quiet':'lively');}
@@ -1435,7 +1518,10 @@ a[href]:not(.brand){transition:color .25s ease,opacity .25s ease,text-decoration
   function getVenues(destination,category,vibe){
     const city=cityCatalog(destination);
     const list=city?.data?.[category]?.[vibe]||[];
-    return list.map(decodeVenue);
+    if(list.length)return list.map(decodeVenue);
+    const region=city?.city||destination;
+    const fallback={cafe:'咖啡馆',beach:'海滩 海滨',attraction:'必去景点 地标 博物馆',food:'当地美食 市集',shopping:'购物街区',park:'公园 自然景点'}[category]||'景点';
+    return ['在'+region+'搜索：'+fallback+'（'+(vibe==='quiet'?'安静 / 慢节奏':'热门 / 有活力')+'）'];
   }
   function venueOptions(destination,category,vibe,dayIndex){
     const list=getVenues(destination,category,vibe);
@@ -2166,5 +2252,17 @@ textarea:focus{border-color:#80aa8c;box-shadow:0 0 0 3px rgba(106,157,119,.13)}
 @media(max-width:640px){.travel-postcard-grid{grid-template-columns:1fr;gap:12px}.travel-postcard{aspect-ratio:1.75/1}#return-travel-home{right:12px;bottom:14px;padding:10px 13px}.trip-date-row{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.premium-reveal{transition:none!important;transform:none!important}#return-travel-home{transition:none}.travel-postcard img{transition:none}}
 </style>
-</body>
-</html>
+\n<script id="welcome-performance-runtime">
+(function(){
+  const overlay=document.getElementById('welcome-intro');
+  if(!overlay)return;
+  let closed=false;
+  const close=()=>{if(closed)return;closed=true;overlay.classList.add('is-leaving');window.setTimeout(()=>overlay.remove(),760);};
+  document.getElementById('welcome-enter')?.addEventListener('click',close,{once:true});
+  document.getElementById('welcome-skip')?.addEventListener('click',close,{once:true});
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.setTimeout(close,reduce?250:3200);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!closed)close();},{once:true});
+})();
+</script>\n</body>
+</html>\n
