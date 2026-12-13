@@ -263,6 +263,147 @@ main>section>h2:before{content:"✳";display:inline-grid;place-items:center;widt
 @media(prefers-reduced-motion:reduce){.world-photo-bg{transform:scale(1.02);will-change:auto}}
 
 </style>
+
+<style id="premium-feel-upgrade">
+/* ===== Premium Feel：仅叠加视觉与微交互，不改动原有内容/链接 ===== */
+:root{--premium-ease:cubic-bezier(.22,.72,.18,1);--premium-shadow:0 16px 44px rgba(25,55,43,.085)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-height,66px) + 18px)}
+/* 顶部柔和极光：低饱和、低透明度，不影响标题可读性 */
+#overview{isolation:isolate;overflow:visible}
+#overview::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-34px -8vw auto;height:clamp(300px,48vw,560px);opacity:.68;filter:blur(34px);background:radial-gradient(ellipse at 22% 30%,rgba(173,213,245,.34),transparent 48%),radial-gradient(ellipse at 76% 22%,rgba(202,184,245,.30),transparent 46%),radial-gradient(ellipse at 55% 80%,rgba(180,226,218,.22),transparent 52%);background-size:140% 140%;animation:premiumAurora 28s ease-in-out infinite alternate}
+@keyframes premiumAurora{0%{background-position:0% 20%;transform:translate3d(-1%,0,0) scale(1)}50%{background-position:55% 65%;transform:translate3d(1%,1%,0) scale(1.025)}100%{background-position:100% 35%;transform:translate3d(-.5%,0,0) scale(1.04)}}
+/* 现有吸顶导航增强：兼容 Safari，并保持在页面内容上方 */
+#immersive-nav{position:sticky;top:0;z-index:1200;background:rgba(250,252,248,.78);backdrop-filter:blur(10px) saturate(155%);-webkit-backdrop-filter:blur(10px) saturate(155%);isolation:isolate}
+/* 滚动渐显：覆盖签证卡片、行程卡片与百宝箱卡片 */
+.premium-reveal{opacity:0;transform:translate3d(0,22px,0);transition:opacity .68s var(--premium-ease),transform .68s var(--premium-ease);}
+.premium-reveal.premium-visible{opacity:1;transform:translate3d(0,0,0)}
+.premium-reveal[data-premium-delay="1"]{transition-delay:.06s}.premium-reveal[data-premium-delay="2"]{transition-delay:.12s}.premium-reveal[data-premium-delay="3"]{transition-delay:.18s}
+/* 与原有 reveal 同时存在时，避免两套动画互相覆盖 */
+.reveal-on-scroll.premium-reveal{transition:opacity .68s var(--premium-ease),transform .68s var(--premium-ease)}
+/* 卡片阴影扩散与按钮/箭头轻微反馈 */
+.card,.notice,.calc,.idea-card,.booking-card,.timeline-slot,.transport-card,.trip-image-card,.survival-card,.destination-controls,.visa-result,.whv-reference,.whv-more{transition:transform .32s var(--premium-ease),box-shadow .38s var(--premium-ease),border-color .32s ease}
+.card:hover,.idea-card:hover,.booking-card:hover,.timeline-slot:hover,.transport-card:hover,.trip-image-card:hover,.survival-card:hover{box-shadow:var(--premium-shadow);border-color:rgba(72,128,98,.22)}
+button,.button,#immersive-nav a.nav-link,.survival-alt a,.slot-actions a,.booking-card a{transition:transform .28s var(--premium-ease),box-shadow .32s var(--premium-ease),background-color .28s ease,color .28s ease,filter .28s ease}
+button:hover,.button:hover{transform:translate3d(0,-2px,0)}
+button:hover svg,.button:hover svg,button:hover .icon,.button:hover .icon{transform:translate3d(2px,0,0) scale(1.05)}
+button svg,.button svg,button .icon,.button .icon{transition:transform .28s var(--premium-ease)}
+a[href]:not(.brand){transition:color .25s ease,opacity .25s ease,text-decoration-color .25s ease}
+/* 预算数字 Count-up 的视觉 */
+[data-countup]{display:inline-block;font-variant-numeric:tabular-nums;white-space:pre}
+/* 动态结果淡入：签证切换、行程生成、测验结果 */
+.premium-state-enter{animation:premiumStateEnter .52s var(--premium-ease) both}
+@keyframes premiumStateEnter{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+/* 外部嵌入组件的骨架屏：仅对 iframe/embed/object 或显式标记的组件启用 */
+.external-widget-shell,.premium-widget-shell{position:relative;min-height:110px;overflow:hidden;border-radius:14px;background:linear-gradient(110deg,#eef2ef 8%,#f8faf8 18%,#eef2ef 33%);background-size:220% 100%;animation:premiumSkeleton 1.5s ease-in-out infinite}
+.external-widget-shell.is-loaded,.premium-widget-shell.is-loaded{min-height:0;background:transparent;animation:none}
+.external-widget-shell iframe,.external-widget-shell embed,.external-widget-shell object,.premium-widget-shell iframe,.premium-widget-shell embed,.premium-widget-shell object{display:block;position:relative;z-index:1;width:100%;border:0}
+@keyframes premiumSkeleton{0%{background-position:100% 0}100%{background-position:-100% 0}}
+@media(hover:hover) and (pointer:fine){.card:hover,.booking-card:hover,.timeline-slot:hover{transform:translate3d(0,-3px,0)}}
+@media(max-width:760px){#overview::before{filter:blur(25px);height:340px;animation-duration:36s}.premium-reveal{transform:translate3d(0,14px,0);transition-duration:.48s}.card:hover,.booking-card:hover,.timeline-slot:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.premium-reveal,.reveal-on-scroll{opacity:1!important;transform:none!important;transition:none!important}.premium-state-enter{animation:none!important}#overview::before{animation:none!important}.external-widget-shell,.premium-widget-shell{animation:none!important}button,.button,.card,.booking-card,.timeline-slot{transition:none!important}}
+</style>
+
+
+<style id="travel-discovery-and-soft-affiliate-upgrade">
+/* Travel discovery: optional, playful, flexible */
+.trip-invite-copy{color:#65756e;line-height:1.8;margin:-3px 0 16px;max-width:780px}
+.trip-mood-row{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 20px}
+.mood-chip{background:#f5f8f6!important;color:#426553!important;border:1px solid #dce9e0!important;border-radius:999px!important;padding:10px 14px!important;font-size:13px!important;box-shadow:none!important}
+.mood-chip:hover,.mood-chip.active{background:#e8f3ec!important;border-color:#9fc6ac!important;transform:translateY(-2px)}
+.idea-filter-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 10px;padding:13px 15px;background:linear-gradient(110deg,#f5f9f6,#f8f7fc);border:1px solid #e7eee9;border-radius:14px}
+.idea-filter-row label{font-size:13px;font-weight:750;color:#52685b}
+.idea-filter-row select{width:auto;min-width:190px;margin:0}
+.trip-reassurance{margin-top:10px;color:#849087}
+#tripEndDateField[hidden]{display:none!important}
+.idea-results-note{grid-column:1/-1;color:#748179;font-size:13px;padding:4px 2px}
+.idea-more-btn{grid-column:1/-1;justify-self:center;background:#f4f7f5!important;color:#426653!important;border:1px solid #dce8df!important;box-shadow:none!important}
+.idea-card{min-height:190px}
+.idea-card button{margin-top:9px}
+/* Optional companion resources: no giant sales banners */
+.survival-header{max-width:780px;margin:48px auto 18px;padding:22px 24px;border:1px solid #e7eee9;border-radius:20px;background:linear-gradient(120deg,rgba(246,250,247,.96),rgba(249,248,253,.96));text-align:left}
+.survival-header h2{font-size:clamp(21px,4vw,27px);letter-spacing:-.3px;color:#344b3e}
+.survival-header .survival-bridge{font-size:14px;margin-bottom:10px;color:#68786e}
+.survival-header p{font-size:13px}
+.survival-toolbox-fold{max-width:780px;margin:0 auto 30px;border:1px solid #e5ece7;border-radius:17px;background:#fff;overflow:hidden}
+.survival-toolbox-fold>summary{display:flex;align-items:center;gap:12px;padding:17px 19px;cursor:pointer;list-style:none;color:#3e5e4b;font-weight:800}
+.survival-toolbox-fold>summary::-webkit-details-marker{display:none}
+.survival-toolbox-fold>summary small{font-size:12px;color:#87938b;font-weight:500;margin-left:auto}
+.survival-toolbox-fold>summary>b{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#edf5ef;color:#497458;font-size:18px;transition:transform .25s}
+.survival-toolbox-fold[open]>summary>b{transform:rotate(45deg)}
+.survival-grid{padding:0 16px 14px;gap:10px}
+.survival-card{padding:15px 16px 13px;border-radius:13px;background:#fbfcfb!important;border:1px solid #e9efeb!important;box-shadow:none!important}
+.survival-card::before{height:2px!important;opacity:.45}
+.survival-card:hover{transform:translateY(-2px)!important;box-shadow:0 8px 20px rgba(34,65,46,.06)!important}
+.survival-title{font-size:15px!important;color:#405448!important}
+.survival-tag{font-size:10px!important;opacity:.75}
+.survival-desc{font-size:13px!important;color:#758078!important;margin:7px 0 10px!important}
+.survival-main-btn{display:inline-flex!important;width:auto!important;min-height:0!important;padding:7px 11px!important;border-radius:8px!important;background:#edf4ef!important;color:#45634f!important;box-shadow:none!important;font-size:12px!important;font-weight:700!important;animation:none!important}
+.survival-main-btn:hover{background:#e2eee5!important;transform:translateY(-1px)!important;box-shadow:none!important}
+.survival-alt{display:flex;flex-wrap:wrap;gap:7px 13px;margin-top:9px}
+.survival-alt a{font-size:12px!important;color:#6e8174!important;text-decoration:underline;text-underline-offset:3px}
+.survival-footnote{font-size:11px;color:#99a39c;margin:5px 16px 14px}
+@media(min-width:700px){.survival-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.survival-header{margin:34px 0 14px;padding:18px 16px}.survival-toolbox-fold>summary{flex-wrap:wrap}.survival-toolbox-fold>summary small{width:100%;margin:0}.idea-filter-row{align-items:flex-start;flex-direction:column}.idea-filter-row select{width:100%}.mood-chip{padding:9px 11px!important}}
+</style>
+
+<style id="soft-contextual-travel-tools">
+.klook-cta{background:linear-gradient(110deg,#f4f8f5,#f8f7fb)!important;color:#456451!important;border:1px solid #e2ebe5!important;box-shadow:none!important;padding:14px 18px!important}
+.klook-cta:hover{background:linear-gradient(110deg,#edf5ef,#f2f0fa)!important;box-shadow:0 7px 18px rgba(45,82,57,.07)!important}
+.klook-cta-kicker,.klook-cta-sub{color:#748379!important;opacity:1!important}
+.klook-cta strong{font-size:17px!important;color:#405b49!important}
+.booking-tools-fold,.day-one-essentials{margin-top:12px;border:1px solid #e7eee9;border-radius:12px;background:#fbfcfb;padding:11px 13px}
+.booking-tools-fold>summary,.day-one-essentials>summary{cursor:pointer;color:#526d5b;font-size:13px;font-weight:750;list-style:none}
+.booking-tools-fold>summary::-webkit-details-marker,.day-one-essentials>summary::-webkit-details-marker{display:none}
+.booking-tools-fold[open],.day-one-essentials[open]{padding-bottom:14px}
+.soft-trip-link{font-size:13px;color:#557b61;text-decoration:underline;text-underline-offset:3px;font-weight:650}
+.booking-tools-section>h3{color:#415c4a}
+@media(max-width:620px){.klook-cta{padding:13px 15px!important}.klook-cta strong{font-size:16px!important}}
+</style>
+
+<style id="travel-experience-refinement">
+/* 旅行规划第一步：像聊天一样开始，而不是像表格 */
+.trip-core-fields{margin:18px 0 12px;padding:20px;border:1px solid #e4e9e4;border-radius:20px;background:linear-gradient(135deg,rgba(246,250,247,.96),rgba(250,248,255,.92));}
+.trip-core-fields>label{display:block;font-size:15px;font-weight:750;margin-bottom:12px}
+.trip-date-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.trip-date-row label{font-size:14px;font-weight:700}
+.trip-date-hint{margin:12px 0 0;padding:10px 13px;border-radius:12px;background:rgba(255,255,255,.78);color:#567463;font-size:13px;line-height:1.6}
+.trip-more-options{margin:12px 0 16px;padding:0 14px;border:1px solid #e8e9e5;border-radius:15px;background:#fff}
+.trip-more-options>summary{padding:14px 2px;color:#53665b;font-weight:750;cursor:pointer;list-style:none}
+.trip-more-options>summary::-webkit-details-marker{display:none}
+.trip-more-options[open]{padding-bottom:14px}
+.trip-more-options .two{margin-top:4px}
+.idea-filter-row{display:grid;grid-template-columns:auto minmax(150px,1fr) minmax(180px,1.2fr);align-items:center;gap:10px}
+.idea-filter-row input[type=search]{width:100%;min-width:0}
+.idea-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.idea-results-note{grid-column:1/-1;padding:9px 12px;border-radius:12px;background:#f5f7f4;color:#64736a;font-size:13px}
+.mood-chip{transition:transform .2s ease,background .2s ease,border-color .2s ease}
+.mood-chip.active{background:#e9f3ec;border-color:#9eb9a5;color:#315d43}
+/* 百宝箱：弱化广告感，保留清晰透明的工具入口 */
+.survival-header{max-width:760px;margin:0 auto 18px;padding:24px 18px 20px;border-radius:22px;background:linear-gradient(135deg,#f5f8f5,#f7f6fb);}
+.survival-header h2{font-size:clamp(22px,4vw,28px);letter-spacing:0;color:#344b3d}
+.survival-header .survival-bridge{color:#68766d}
+.survival-toolbox-fold{max-width:900px;margin:0 auto;padding:0 18px;border:1px solid #e5e9e4;border-radius:18px;background:rgba(255,255,255,.78);box-shadow:0 8px 24px rgba(34,52,40,.045)}
+.survival-toolbox-fold>summary{display:flex;align-items:center;gap:12px;padding:17px 2px;cursor:pointer;list-style:none}
+.survival-toolbox-fold>summary::-webkit-details-marker{display:none}
+.survival-toolbox-fold>summary span{font-weight:800;color:#405748}
+.survival-toolbox-fold>summary small{margin-left:auto;color:#7c887f;font-size:12px}
+.survival-toolbox-fold>summary b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#eef3ee;color:#536b59;font-size:17px}
+.survival-toolbox-fold[open]>summary{border-bottom:1px solid #edf0ec}
+.survival-grid{padding:16px 0 8px;gap:12px}
+.survival-card{border:1px solid #e9ece8!important;border-radius:16px!important;background:#fff!important;box-shadow:none!important;padding:18px 17px!important}
+.survival-card::before{height:3px!important;background:#dce7dd!important}
+.survival-card:hover{transform:translateY(-2px)!important;box-shadow:0 8px 22px rgba(35,54,41,.07)!important}
+.survival-tag{background:#f3f5f2!important;color:#657268!important;font-weight:650!important}
+.survival-title{font-size:16px!important;color:#3f5145}
+.survival-desc{font-size:13px!important;color:#758078!important;margin-bottom:10px!important}
+.survival-main-btn{display:inline-flex!important;width:auto!important;min-height:0!important;justify-content:flex-start!important;padding:7px 0!important;border-radius:0!important;background:transparent!important;color:#456b52!important;box-shadow:none!important;text-decoration:underline!important;text-underline-offset:3px;font-size:13px!important;font-weight:750!important;animation:none!important}
+.survival-main-btn:hover{transform:translateX(3px)!important;filter:none!important;box-shadow:none!important;color:#294f37!important}
+.survival-alt{margin-top:8px!important;padding-top:8px!important;border-top:1px solid #f0f2ef!important}
+.survival-alt a{color:#77847a!important;font-size:12px!important}
+.survival-footnote{max-width:760px;margin:14px auto 0!important;padding:0 12px;color:#8a938b!important;text-align:left!important}
+@media(max-width:680px){.trip-date-row{grid-template-columns:1fr 1fr}.trip-date-row label:last-child{grid-column:1/-1}.idea-filter-row{grid-template-columns:1fr}.survival-toolbox-fold>summary{flex-wrap:wrap}.survival-toolbox-fold>summary small{margin-left:0;width:100%;order:3}.survival-toolbox-fold>summary b{margin-left:auto}}
+</style>
+
 </head>
 <body>
 <div class="status-strip" role="status"><span>🌍 全球出境游研发测试中</span><i aria-hidden="true">·</i><span>🏡 国内游排队开发中</span><nav aria-label="页面快捷导航" class="screen-reader-nav">
@@ -282,7 +423,7 @@ main>section>h2:before{content:"✳";display:inline-grid;place-items:center;widt
   <span class="world-photo-caption">世界地标写实合成全景图 · 图片已内嵌于网页 <a href="https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&amp;search=world%20landmarks" target="_blank" rel="noopener noreferrer">浏览真实地标照片</a></span>
 </section>
 <div class="live-badge"><span aria-hidden="true" class="live-dot"></span>数据实时维护中</div>
-<a class="klook-cta" href="https://klook.tpx.lt/o7QtY3pG" rel="noopener noreferrer" target="_blank"><span class="klook-cta-kicker">旅行优惠 · 门票 · 一日游 · 当地体验</span><strong>点击这里搜索全球特价门票与行程</strong><span class="klook-cta-sub">打开 Klook，查找目的地门票、交通票券和特色行程</span></a>
+<a class="klook-cta" href="https://klook.tpx.lt/o7QtY3pG" rel="noopener noreferrer" target="_blank"><span class="klook-cta-kicker">旅行灵感补充 · 可选</span><strong>想把某个体验提前安排好？</strong><span class="klook-cta-sub">可以顺手比较目的地门票、交通票券和当地活动；不需要现在预订。</span></a>
 <div class="notice"><b>资料基准日：2026 年 12 月 12 日。</b><br/>签证政策、名额、费用、工资标准和申请窗口可能随时变化。本文是信息整理与准备清单，不是移民法律意见；提交申请前必须逐项查看官方网页及你的个人签证条件。</div>
 <div class="grid mode-cards">
 <div class="card"><span class="pill">🌴 旅行主线</span><h3>🌴 旅游签证：纯玩不踩坑攻略</h3><p>快速了解入境要求、签证材料、旅行预算与停留安排；再用导游式规划器生成目的地灵感、每日路线、住宿区域和机场交通。</p><a href="#travel-guide">开始规划旅行 →</a></div>
@@ -307,37 +448,61 @@ main>section>h2:before{content:"✳";display:inline-grid;place-items:center;widt
 </section>
 <section class="travel-guide" id="travel-guide">
 <h2>旅游模式｜目的地推荐与导游式行程规划</h2>
-<p class="lead">可以告诉我们你想去哪里，也可以先选旅行偏好。系统会整理目的地灵感、每日行程、住宿区域建议，以及机场到住宿的多种交通路线。所有交通方式由你自己选择。</p>
+<p class="lead">可以告诉我们你想去哪里，也可以先选旅行偏好。生成后可为上午、下午、晚上分别选择具体咖啡馆、海滩、景点、美食或街区，并按安静 / 热闹氛围筛选；每段之间会提供路线距离、预计耗时查询和交通方式选择。</p>
 <div class="card">
-<h3>第一步：告诉我们你的旅行想法</h3>
-<div class="two">
-<label>想去的国家/城市/景点（可留空让系统推荐）<input id="tripDestination" placeholder="例如：日本东京、意大利、想看海的地方"/></label>
-<label>从哪里出发 / 抵达机场<input id="tripAirport" placeholder="例如：成田国际机场 NRT"/></label>
-<label>酒店名称 / 地址（用于机场导航，可稍后填写）<input id="tripHotelAddress" placeholder="例如：巴黎歌剧院附近酒店或具体地址"/></label>
-<label>旅行天数<input id="tripDays" max="30" min="1" type="number" value="5"/></label>
-<label>出发日期<input id="tripStartDate" type="date"/></label>
-<label>返程日期<input id="tripEndDate" type="date"/></label>
-<label>住宿预算（每晚，金额和币种）<input id="tripHotelBudget" placeholder="例如：¥500–800 / 晚"/></label>
-<label>机票偏好<select id="tripFlightPreference"><option value="不限">不限｜优先综合性价比</option><option value="直飞">尽量直飞</option><option value="少转机">少转机</option><option value="低价优先">低价优先</option><option value="行李额度优先">行李额度优先</option></select></label>
-<label>酒店偏好<select id="tripHotelPreference"><option value="交通方便">交通方便</option><option value="经济型">经济型 / 青旅</option><option value="舒适型">舒适型</option><option value="高档酒店">高档酒店</option><option value="亲子友好">亲子友好</option></select></label>
-<label>同行人数<select id="tripPeople"><option>1 人</option><option selected="">2 人</option><option>3 人</option><option>4 人</option><option>5 人及以上</option></select></label>
-<label>旅行节奏<select id="tripPace"><option value="easy">轻松慢游</option><option selected="" value="balanced">经典均衡</option><option value="packed">特种兵打卡</option></select></label>
+<h3>第一步：先说说，你想过怎样的几天？ ✨</h3>
+<p class="trip-invite-copy">不用做旅行功课，也不用把每一项都填满。告诉我一个想去的地方、一种向往的感觉，或只是大概几天；剩下的我陪你慢慢拼出来。</p>
+<div class="trip-mood-row" aria-label="旅行灵感快捷选择">
+  <button type="button" class="mood-chip" data-mood="sea">🌊 想看海、吹海风</button>
+  <button type="button" class="mood-chip" data-mood="city">🌃 城市漫游与夜生活</button>
+  <button type="button" class="mood-chip" data-mood="nature">🏞️ 逃进自然里</button>
+  <button type="button" class="mood-chip" data-mood="food">🍜 为了美食出发</button>
+  <button type="button" class="mood-chip" data-mood="culture">🏛️ 历史与文化探索</button>
+  <button type="button" class="mood-chip" data-mood="budget">💸 预算友好地玩</button>
+  <button type="button" class="mood-chip" data-mood="family">👨‍👩‍👧 亲子 / 轻松一点</button>
+  <button type="button" class="mood-chip" data-mood="romance">🌅 浪漫 / 慢旅行</button>
+  <button type="button" class="mood-chip" data-mood="adventure">🧗 想来点冒险</button>
 </div>
+<div class="trip-core-fields">
+<label>脑海里有目的地了吗？（没有也没关系）<input id="tripDestination" placeholder="例如：日本、东京、想看海的地方"/></label>
+<div class="trip-date-row"><label>计划玩几天？<input id="tripDays" max="30" min="1" placeholder="比如 5 天；不确定可以留空" type="number"/></label>
+<label>大概什么时候出发？<input id="tripStartDate" type="date"/></label>
+<label id="tripEndDateField">返程日期<input id="tripEndDate" type="date"/></label></div>
+<p id="tripDateHint" class="trip-date-hint" aria-live="polite">选好天数和出发日期，我会自动帮你算返程；也可以直接选返程日期。</p>
+</div>
+<details class="trip-more-options"><summary>再告诉我一点点细节（全部可选，能让行程更像你）</summary>
+<div class="two">
+
+<label>从哪里出发 / 抵达机场（可稍后填写）<input id="tripAirport" placeholder="例如：成田国际机场 NRT"/></label>
+<label>酒店名称 / 地址（可稍后填写，用于机场导航）<input id="tripHotelAddress" placeholder="例如：巴黎歌剧院附近酒店或具体地址"/></label>
+
+
+
+<label>住宿预算（可选，每晚金额和币种）<input id="tripHotelBudget" placeholder="例如：¥500–800 / 晚"/></label>
+<label>机票偏好（可选）<select id="tripFlightPreference"><option value="不限">不限｜优先综合性价比</option><option value="直飞">尽量直飞</option><option value="少转机">少转机</option><option value="低价优先">低价优先</option><option value="行李额度优先">行李额度优先</option></select></label>
+<label>酒店偏好（可选）<select id="tripHotelPreference"><option value="交通方便">交通方便</option><option value="经济型">经济型 / 青旅</option><option value="舒适型">舒适型</option><option value="高档酒店">高档酒店</option><option value="亲子友好">亲子友好</option></select></label>
+<label>同行人数<select id="tripPeople"><option>1 人</option><option selected="">2 人</option><option>3 人</option><option>4 人</option><option>5 人及以上</option></select></label>
+<label>旅行节奏（可选，不想选就交给我）<select id="tripPace"><option selected="" value="auto">先不设限｜根据你的描述灵活安排</option><option value="easy">慢慢来｜留白、咖啡和散步</option><option value="balanced">松弛与探索兼顾</option><option value="packed">多看看｜一天多探索一些</option><option value="food">美食优先｜围绕吃喝安排</option><option value="photo">拍照与打卡｜留时间等光线</option><option value="nature">户外自然｜步道、海岸与风景</option><option value="free">按我写下的感觉自由安排</option></select></label>
+</div>
+</details>
+<label>如果你有特别想要的旅行氛围，也可以告诉我（可选）<small>例如：不想赶行程、想多逛当地市场、喜欢设计感小店、希望避开人潮、每天留一点独处时间。</small><textarea id="tripVibeNote" placeholder="用自己的话描述就好，不用选固定标签" rows="2"></textarea></label>
 <label>旅行心愿单（每行一个，最多采用前 3 项）<small>例如：埃菲尔铁塔夜景、卢浮宫、塞纳河游船。系统会尽量安排在中间天数的下午。</small><textarea id="tripWishlist" placeholder="写下这趟旅行最想完成的 1–3 件事" rows="3"></textarea></label>
-<p><b>你喜欢的旅行内容（可多选）</b></p>
+<p><b>这趟旅行，你最想把时间花在哪？（可多选，也可以不选）</b></p>
 <div class="interest-list">
-<label><input checked="" name="tripInterest" type="checkbox" value="culture"/> 历史文化 / 博物馆</label>
-<label><input checked="" name="tripInterest" type="checkbox" value="food"/> 美食 / 夜市</label>
+<label><input name="tripInterest" type="checkbox" value="culture"/> 历史文化 / 博物馆</label>
+<label><input name="tripInterest" type="checkbox" value="food"/> 美食 / 夜市</label>
 <label><input name="tripInterest" type="checkbox" value="nature"/> 自然风景 / 徒步</label>
 <label><input name="tripInterest" type="checkbox" value="shopping"/> 购物 / 潮流</label>
 <label><input name="tripInterest" type="checkbox" value="family"/> 亲子 / 轻松体验</label>
 <label><input name="tripInterest" type="checkbox" value="photo"/> 网红景点 / 拍照</label>
 </div>
-<div class="button-row"><button id="recommendTrip" type="button">推荐我去哪里</button><button class="primary-action" id="buildTrip" type="button">生成我的行程</button></div>
+<div class="idea-filter-row"><label for="ideaMoodFilter">先按旅行感觉找灵感</label><select id="ideaMoodFilter"><option value="all">什么风格都可以</option><option value="sea">海岛 / 海滨</option><option value="city">城市 / 夜生活</option><option value="nature">自然 / 户外</option><option value="food">美食 / 市集</option><option value="culture">历史 / 艺术</option><option value="budget">预算友好</option><option value="family">亲子 / 轻松</option><option value="romance">浪漫 / 慢旅行</option><option value="adventure">冒险 / 探索</option></select><input id="ideaSearch" type="search" placeholder="也可以搜国家、城市或关键词" aria-label="搜索目的地灵感"/></div>
+<div class="button-row"><button id="recommendTrip" type="button">✨ 帮我找旅行灵感</button><button class="primary-action" id="buildTrip" type="button">🧭 按我的感觉生成行程</button></div>
+<p class="smallprint trip-reassurance">目的地、日期、住宿地址都可以稍后再补。先从一个念头开始就好。</p>
 <div aria-live="polite" class="idea-grid" id="destinationIdeas"></div>
 </div>
 <div aria-live="polite" id="tripResults">
-<div class="notice">填写目的地或点击“推荐我去哪里”，再生成行程。你可以随时修改输入并重新生成。</div>
+<div class="notice">先选一个心动的目的地，或告诉我你想要的感觉；也可以什么都不填，先看看灵感。</div>
 </div>
 <div class="notice smallprint"><b>价格与实时性说明：</b>此工具不会伪造实时车费、班次或酒店价格。地图链接用于查询当日路线和预计时间；票价/车费如未有可核实数据，会明确标为“需查询”，并提供可自行填写的预算栏。酒店区域是选址建议，不代表已核验房态或已预订。</div>
 </section>
@@ -792,22 +957,39 @@ main>section>h2:before{content:"✳";display:inline-grid;place-items:center;widt
       .survival-main-btn { animation: none; }
       .survival-card, .survival-main-btn { transition: none; }
     }
-  </style>
+  
+/* 具体地点与日程时间轴升级 */
+.slot-pickers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0 7px}
+.slot-pickers label{font-size:12px;color:#68766e;font-weight:700}
+.slot-pickers select{display:block;margin-top:4px;font-size:13px;min-width:0;background:#f8faf7}
+.slot-time{display:inline-block;padding:1px 9px;border-radius:999px;background:#edf4ef;color:#365f4e;font-size:12px;font-weight:800}
+.slot-note{font-size:12px;color:#7b867f;margin:5px 0}
+.slot-actions{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:7px}.venue-custom-details{margin-top:8px;padding:7px 9px;background:#fafbf9;border:1px solid #e7ece7;box-shadow:none}.venue-custom-details>summary{font-size:12px;color:#68766e}.venue-custom-row{display:flex;gap:7px;margin-top:8px}.venue-custom-input{flex:1;min-width:0;font-size:13px;padding:7px 9px}.venue-custom-apply{font-size:12px;padding:6px 10px;white-space:nowrap}
+.slot-actions>a{font-size:13px;text-decoration:none;font-weight:700}
+.transfer-card{display:flex;align-items:center;gap:12px;margin:8px 4px 8px 18px;padding:11px 13px;border:1px dashed #b8cbbd;border-radius:12px;background:linear-gradient(100deg,#f2f7f3,#fff)}
+.transfer-icon{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#e1eee5;color:#28634c;font-size:19px;font-weight:900}
+.transfer-copy{display:flex;flex:1;min-width:0;flex-direction:column;line-height:1.5}
+.transfer-copy b{font-size:12px;color:#35654f}.transfer-copy span{font-size:13px;font-weight:750;overflow-wrap:anywhere}.transfer-copy small{font-size:11px;color:#78847c}
+.transfer-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.transfer-actions>a{font-size:12px;font-weight:700;text-decoration:none}.transfer-mode-label{font-size:11px;color:#68766e;font-weight:700}.transfer-mode{display:inline-block;width:auto;margin-left:5px;padding:4px 7px;font-size:12px}
+@media(max-width:620px){.venue-custom-row{flex-direction:column}.slot-pickers{grid-template-columns:1fr}.transfer-card{margin-left:5px;align-items:flex-start;flex-wrap:wrap}.transfer-actions{width:100%;padding-left:46px}}
+</style>
 <header class="survival-header">
-<p class="survival-bridge">行程规划好了？接下来把机票、住宿、网络和落地交通安排妥当，让出发前的准备一步到位 👇</p>
-<h2>🌍 出国必备：旅行者生存百宝箱</h2>
-<p>机票、住宿、流量、接送机到当地玩乐，一站式搞定出国大小事。</p>
+<p class="survival-bridge">旅行里总有些小事：机票怎么比、落地怎么上网、行李放哪儿。把常用入口放在这里，等你刚好需要时再来找；不需要的话，安心跳过就好。</p>
+<h2>🧳 旅途中，顺手能找到的小帮手</h2>
+<p>不是购物清单，也不是必做任务。只是把可能用得到的工具放在身边，选择权一直在你手里。</p>
 </header>
+<details class="survival-toolbox-fold">
+<summary><span>需要时，打开我的旅行小抽屉</span><small>按旅程阶段整理 · 只挑你用得上的</small><b>＋</b></summary>
 <div class="survival-grid">
 <!-- 1 机票 -->
 <article class="survival-card" style="--card-color:#ff7957;--tag-bg:#fff0e9;--tag-color:#e65d37;">
 <div class="survival-top">
-<h3 class="survival-title">✈️ 机票：搞定说走就走的底气</h3>
-<span class="survival-tag">🔥 省钱必看</span>
+<h3 class="survival-title">✈️ 机票：先看看怎么去</h3>
+<span class="survival-tag">出发前可查</span>
 </div>
-<p class="survival-desc">别急着下单，先比比价，争取把路费省下来。</p>
+<p class="survival-desc">先比较航班时间、行李额度和退改规则，找到适合自己出发节奏的选择。</p>
 <a class="survival-main-btn" href="https://t.ctrip.cn/eEZVsYy" rel="noopener noreferrer" style="--btn-bg:linear-gradient(110deg,#ff704d,#ffad50)" target="_blank">
-        ✈️ 挖一挖全网最低价机票
+        看看有哪些航班选择
       </a>
 <div class="survival-alt">
 <a href="https://intui.tpx.lt/59UVtl4X" rel="noopener noreferrer" target="_blank">查查特价包机/小众航线</a>
@@ -816,12 +998,12 @@ main>section>h2:before{content:"✳";display:inline-grid;place-items:center;widt
 <!-- 2 住宿 -->
 <article class="survival-card" style="--card-color:#e8a34d;--tag-bg:#fff5df;--tag-color:#a66b1d;">
 <div class="survival-top">
-<h3 class="survival-title">🏨 住宿：今晚睡个好觉</h3>
-<span class="survival-tag">🛏️ 盲盒避坑</span>
+<h3 class="survival-title">🏨 住宿：找个适合自己的落脚点</h3>
+<span class="survival-tag">住宿参考</span>
 </div>
-<p class="survival-desc">高性价比酒店和民宿，提前预订更从容。</p>
+<p class="survival-desc">按预算、交通位置和取消政策慢慢挑，先收藏也可以。</p>
 <a class="survival-main-btn" href="https://t.ctrip.cn/z2eOu7C" rel="noopener noreferrer" style="--btn-bg:linear-gradient(110deg,#e6a044,#f2bd62)" target="_blank">
-        🏨 帮我找个性价比最高的窝
+        找找合适的落脚点
       </a>
 <div class="survival-alt">
 <a href="https://economybookings.tpx.lt/JgHvejh9" rel="noopener noreferrer" target="_blank">打工人经济型住宿</a>
@@ -830,12 +1012,12 @@ main>section>h2:before{content:"✳";display:inline-grid;place-items:center;widt
 <!-- 3 流量卡 -->
 <article class="survival-card" style="--card-color:#42b9a1;--tag-bg:#e6faf5;--tag-color:#168b75;">
 <div class="survival-top">
-<h3 class="survival-title">📱 流量卡：落地不失联</h3>
-<span class="survival-tag">🎁 新人羊毛</span>
+<h3 class="survival-title">📱 流量卡：让落地联网更简单</h3>
+<span class="survival-tag">网络准备</span>
 </div>
-<p class="survival-desc">落地就能联网，报平安、查地图、发朋友圈。</p>
+<p class="survival-desc">出发前确认手机是否支持 eSIM，以及目的地的网络覆盖和流量需求。</p>
 <a class="survival-main-btn" href="https://yesim.tpx.lt/EUoODoz5" rel="noopener noreferrer" style="--btn-bg:linear-gradient(110deg,#26ad96,#50c9b0)" target="_blank">
-        📱 领 20% 羊毛券，买全球 eSIM
+        看看目的地上网方案
       </a>
 <div class="survival-alt sim-dual-options">
 <a href="https://yesim.tpx.lt/EUoODoz5" rel="noopener noreferrer" target="_blank">📲 eSIM 虚拟卡（秒发邮箱，免物流）</a>
@@ -850,12 +1032,12 @@ main>section>h2:before{content:"✳";display:inline-grid;place-items:center;widt
 <!-- 4 接送机 -->
 <article class="survival-card" style="--card-color:#5b9ce8;--tag-bg:#eaf3ff;--tag-color:#3475c4;">
 <div class="survival-top">
-<h3 class="survival-title">🚕 接送机：拒绝落地抓瞎被宰</h3>
-<span class="survival-tag">🧳 落地不慌</span>
+<h3 class="survival-title">🚕 接送机：抵达后怎么去酒店</h3>
+<span class="survival-tag">落地交通</span>
 </div>
-<p class="survival-desc">提前安排机场接送，拖着行李也能轻松抵达。</p>
+<p class="survival-desc">夜间抵达、多人同行或行李较多时，可以提前比较接送机与公共交通。</p>
 <a class="survival-main-btn" href="https://kiwitaxi.tpx.lt/jbmsGg3y" rel="noopener noreferrer" style="--btn-bg:linear-gradient(110deg,#438de0,#68b6f2)" target="_blank">
-        🚕 预订靠谱老司机接机
+        比较一下落地交通
       </a>
 <div class="survival-alt">
 <a href="https://tpx.lt/7fTqcC5G" rel="noopener noreferrer" target="_blank">Welcome Pickups 保姆级接机</a>
@@ -865,12 +1047,12 @@ main>section>h2:before{content:"✳";display:inline-grid;place-items:center;widt
 <!-- 5 租车 -->
 <article class="survival-card" style="--card-color:#8c79d9;--tag-bg:#f0edff;--tag-color:#6d58bd;">
 <div class="survival-top">
-<h3 class="survival-title">🚗 租车：把方向盘握在自己手里</h3>
-<span class="survival-tag">😎 老司机带路</span>
+<h3 class="survival-title">🚗 租车：适合想自由探索的行程</h3>
+<span class="survival-tag">自驾出行</span>
 </div>
-<p class="survival-desc">深度游、自驾旅行或工作旅行，出行更自由。</p>
+<p class="survival-desc">如果目的地公共交通不便，或计划探索郊区，可以比较租车条件与保险。</p>
 <a class="survival-main-btn" href="https://localrent.tpx.lt/Jacgn7Op" rel="noopener noreferrer" style="--btn-bg:linear-gradient(110deg,#806bd0,#a08be9)" target="_blank">
-        🚗 找一台便宜好开的自驾神车
+        看看当地自驾是否方便
       </a>
 <div class="survival-alt">
 <a href="https://qeeq.tpx.lt/D79wSWDL" rel="noopener noreferrer" target="_blank">QEEQ 中文友好租车</a>
@@ -881,12 +1063,12 @@ main>section>h2:before{content:"✳";display:inline-grid;place-items:center;widt
 <!-- 6 玩乐门票 -->
 <article class="survival-card" style="--card-color:#e56b9d;--tag-bg:#fff0f6;--tag-color:#c34d7e;">
 <div class="survival-top">
-<h3 class="survival-title">🎫 玩乐门票：别把时间浪费在排队上</h3>
-<span class="survival-tag">🎢 沉浸式体验</span>
+<h3 class="survival-title">🎫 玩乐门票：把想去的地方先收藏</h3>
+<span class="survival-tag">当地体验</span>
 </div>
-<p class="survival-desc">景点门票、一日游和当地体验，提前安排更省心。</p>
+<p class="survival-desc">热门景点可能需要预约；先确认开放日期、入场时段和退改规则。</p>
 <a class="survival-main-btn" href="https://klook.tpx.lt/sIs76y7S" rel="noopener noreferrer" style="--btn-bg:linear-gradient(110deg,#df6092,#f18bb2)" target="_blank">
-        🎫 提前买票，免排队直接进
+        找找想去的体验
       </a>
 <div class="survival-alt">
 <a href="https://kkday.tpx.lt/35PZSgNM" rel="noopener noreferrer" target="_blank">KKday 亚太神仙玩法</a>
@@ -898,32 +1080,31 @@ main>section>h2:before{content:"✳";display:inline-grid;place-items:center;widt
 <!-- 7 行李寄存 -->
 <article class="survival-card" style="--card-color:#35aaa9;--tag-bg:#e7f8f7;--tag-color:#168180;">
 <div class="survival-top">
-<h3 class="survival-title">🧳 行李寄存：退房后还能撒欢玩</h3>
-<span class="survival-tag">🛅 隐藏痛点</span>
+<h3 class="survival-title">🧳 行李寄存：轻装逛城市</h3>
+<span class="survival-tag">行李安排</span>
 </div>
-<p class="survival-desc">不用拖着行李逛街，轻装上阵多玩几个地方。</p>
+<p class="survival-desc">退房后或转车间隙，如果不方便带行李，可以看看附近寄存点。</p>
 <a class="survival-main-btn" href="https://radicalstorage.tpx.lt/qLfJU5u2" rel="noopener noreferrer" style="--btn-bg:linear-gradient(110deg,#299e9e,#50c4bc)" target="_blank">
-        🧳 一键找附近的行李寄存点
+        看看附近能否寄存行李
       </a>
 </article>
 <!-- 8 延误索赔 -->
 <article class="survival-card" style="--card-color:#d6a13b;--tag-bg:#fff6df;--tag-color:#a87916;">
 <div class="survival-top">
-<h3 class="survival-title">⚖️ 延误索赔：别忘了维护自己的权益</h3>
-<span class="survival-tag">🎁 意外之财</span>
+<h3 class="survival-title">⚖️ 航班变动：了解自己的权益</h3>
+<span class="survival-tag">出行保障</span>
 </div>
-<p class="survival-desc">航班延误或取消？先查询适用规则和索赔资格。</p>
+<p class="survival-desc">遇到延误或取消时，先保留通知和票据，再核对航司政策及适用规则。</p>
 <a class="survival-main-btn" href="https://airhelp.tpx.lt/W0UFx5hW" rel="noopener noreferrer" style="--btn-bg:linear-gradient(110deg,#d39a2e,#edbd54)" target="_blank">
-        ⚖️ 航班延误？查查你能拿多少赔偿
+        了解航班变动时的处理方式
       </a>
 <div class="survival-alt">
 <a href="https://compensair.tpx.lt/aZPph6hb" rel="noopener noreferrer" target="_blank">Compensair 索赔专家</a>
 </div>
 </article>
 </div>
-<p class="survival-footnote">
-    温馨提示：部分链接可能包含推广或联盟追踪参数。实际价格、优惠资格、服务范围及退款条件，以各平台页面显示为准。
-  </p>
+<p class="survival-footnote">透明说明：部分入口为联盟推广链接，你通过它们预订时，网站可能获得佣金。它们不是必需消费，也不代表一定最划算；建议自行比较价格、评价和取消规则。</p>
+</details>
 </section>
 <footer class="footer">
 <p>🌍 旅行任意门｜全球签证与一站式落地规划</p>
@@ -1104,15 +1285,52 @@ main>section>h2:before{content:"✳";display:inline-grid;place-items:center;widt
 /* 目的地推荐与行程生成：时间轴、心愿单、地图导航与商业入口 */
 (function(){
   const presets=[
-    {name:'日本东京',country:'日本',days:5,interests:['culture','food','shopping','photo'],pace:'balanced',description:'城市文化、美食、购物与经典地标结合。'},
-    {name:'日本京都 / 大阪',country:'日本',days:5,interests:['culture','food','photo'],pace:'easy',description:'寺社古迹、街区散步与关西美食。'},
-    {name:'韩国首尔',country:'韩国',days:4,interests:['food','shopping','culture'],pace:'balanced',description:'城市漫游、咖啡馆、购物和韩式料理。'},
-    {name:'泰国曼谷',country:'泰国',days:5,interests:['food','culture','shopping'],pace:'balanced',description:'寺庙、市集、美食与城市体验。'},
-    {name:'新加坡',country:'新加坡',days:4,interests:['food','family','photo'],pace:'easy',description:'城市花园、滨海景观和多元美食。'},
-    {name:'意大利罗马',country:'意大利',days:5,interests:['culture','food','photo'],pace:'balanced',description:'古罗马遗迹、艺术建筑和意式餐饮。'},
-    {name:'法国巴黎',country:'法国',days:5,interests:['culture','food','shopping','photo'],pace:'balanced',description:'博物馆、街区、美食和城市地标。'},
-    {name:'澳大利亚悉尼',country:'澳大利亚',days:5,interests:['nature','food','photo'],pace:'easy',description:'海港、海岸步道、城市景观与咖啡文化。'},
-    {name:'新西兰奥克兰',country:'新西兰',days:5,interests:['nature','food'],pace:'easy',description:'海湾、火山地貌、城市周边自然风景。'}
+    {name:'日本东京',country:'日本',days:5,interests:['culture','food','shopping','photo'],moods:['city','food','culture'],description:'城市文化、美食、购物与经典地标结合。'},
+    {name:'日本京都 / 大阪',country:'日本',days:5,interests:['culture','food','photo'],moods:['culture','food','romance'],description:'寺社古迹、街区散步与关西美食。'},
+    {name:'韩国首尔',country:'韩国',days:4,interests:['food','shopping','culture'],moods:['city','food'],description:'城市漫游、咖啡馆、购物和韩式料理。'},
+    {name:'泰国曼谷',country:'泰国',days:5,interests:['food','culture','shopping'],moods:['city','food','budget'],description:'寺庙、市集、美食与城市体验。'},
+    {name:'新加坡',country:'新加坡',days:4,interests:['food','family','photo'],moods:['city','food','family'],description:'城市花园、滨海景观和多元美食。'},
+    {name:'意大利罗马',country:'意大利',days:5,interests:['culture','food','photo'],moods:['culture','food','romance'],description:'古罗马遗迹、艺术建筑和意式餐饮。'},
+    {name:'法国巴黎',country:'法国',days:5,interests:['culture','food','shopping','photo'],moods:['city','culture','romance'],description:'博物馆、街区、美食和城市地标。'},
+    {name:'澳大利亚悉尼',country:'澳大利亚',days:5,interests:['nature','food','photo'],moods:['sea','nature','city'],description:'海港、海岸步道、城市景观与咖啡文化。'},
+    {name:'新西兰奥克兰',country:'新西兰',days:5,interests:['nature','food'],moods:['nature','sea'],description:'海湾、火山地貌、城市周边自然风景。'},
+    {name:'印度尼西亚巴厘岛',country:'印度尼西亚',days:6,interests:['nature','photo','food'],moods:['sea','nature','romance'],description:'海滩、梯田、瑜伽与慢节奏度假。'},
+    {name:'越南岘港',country:'越南',days:5,interests:['nature','food','photo'],moods:['sea','food','budget'],description:'海岸线、山茶半岛与越南街头美食。'},
+    {name:'越南河内',country:'越南',days:4,interests:['culture','food'],moods:['city','food','budget'],description:'老城区、咖啡文化与街头小吃。'},
+    {name:'马来西亚吉隆坡',country:'马来西亚',days:4,interests:['food','shopping','culture'],moods:['city','food','budget'],description:'多元文化、美食街与城市天际线。'},
+    {name:'菲律宾宿务',country:'菲律宾',days:6,interests:['nature','photo'],moods:['sea','nature'],description:'海岛跳岛、浮潜与阳光海岸。'},
+    {name:'土耳其伊斯坦布尔',country:'土耳其',days:5,interests:['culture','food','photo'],moods:['culture','city','food'],description:'横跨欧亚的历史街区、集市与海峡风光。'},
+    {name:'葡萄牙里斯本',country:'葡萄牙',days:5,interests:['culture','food','photo'],moods:['city','culture','romance'],description:'电车街巷、海风、观景台与葡式料理。'},
+    {name:'西班牙巴塞罗那',country:'西班牙',days:5,interests:['culture','food','photo'],moods:['city','culture','sea'],description:'建筑艺术、海滨散步与热闹街区。'},
+    {name:'希腊圣托里尼',country:'希腊',days:5,interests:['photo','nature'],moods:['sea','romance'],description:'蓝白建筑、海景日落与岛屿慢游。'},
+    {name:'瑞士因特拉肯',country:'瑞士',days:5,interests:['nature','photo'],moods:['nature','romance'],description:'阿尔卑斯山景、湖泊与户外体验。'},
+    {name:'捷克布拉格',country:'捷克',days:4,interests:['culture','photo'],moods:['culture','romance','budget'],description:'中世纪老城、桥梁与古典建筑。'},
+    {name:'美国纽约',country:'美国',days:6,interests:['culture','food','shopping'],moods:['city','food'],description:'博物馆、百老汇、街区与多元美食。'},
+    {name:'加拿大温哥华',country:'加拿大',days:5,interests:['nature','food'],moods:['nature','city','sea'],description:'海湾、公园、山景与舒适城市生活。'},
+    {name:'墨西哥坎昆',country:'墨西哥',days:6,interests:['nature','photo'],moods:['sea','romance'],description:'加勒比海、海滩度假与玛雅遗址。'},
+    {name:'摩洛哥马拉喀什',country:'摩洛哥',days:5,interests:['culture','photo','food'],moods:['culture','food'],description:'古城集市、庭院建筑与沙漠风情。'},
+    {name:'南非开普敦',country:'南非',days:6,interests:['nature','food','photo'],moods:['nature','sea','city'],description:'海岸公路、桌山、葡萄园与城市风光。'},
+    {name:'澳大利亚墨尔本',country:'澳大利亚',days:5,interests:['food','culture','shopping'],moods:['city','food'],description:'咖啡文化、艺术街区与海岸小旅行。'},
+    {name:'日本冲绳',country:'日本',days:5,interests:['nature','photo'],moods:['sea','nature','family'],description:'海岛公路、清澈海水与轻松度假。'},
+    {name:'中国台湾台北',country:'中国台湾',days:4,interests:['food','culture','shopping'],moods:['city','food','budget'],description:'夜市、美食、温泉与城市周边小旅行。'},
+    {name:'阿联酋迪拜',country:'阿联酋',days:5,interests:['shopping','photo','family'],moods:['city','family'],description:'现代建筑、沙漠体验与购物休闲。'},
+    {name:'日本北海道',country:'日本',days:6,interests:['nature','food','photo'],moods:['nature','food','romance'],description:'四季风景、温泉、美食与自然路线。'},
+    {name:'日本福冈',country:'日本',days:4,interests:['food','culture','shopping'],moods:['city','food','budget'],description:'屋台夜食、海滨散步与轻松的九州城市生活。'},
+    {name:'中国香港',country:'中国香港',days:4,interests:['food','shopping','photo'],moods:['city','food'],description:'茶餐厅、山海城市景观、街区探索与购物。'},
+    {name:'马来西亚槟城',country:'马来西亚',days:4,interests:['food','culture','photo'],moods:['food','culture','budget'],description:'乔治市壁画、南洋老建筑与街头美食。'},
+    {name:'斯里兰卡',country:'斯里兰卡',days:8,interests:['nature','culture','photo'],moods:['nature','culture','sea'],description:'茶园、古城、海岸线与野生自然体验。'},
+    {name:'马尔代夫',country:'马尔代夫',days:6,interests:['nature','photo'],moods:['sea','romance'],description:'海岛度假、浮潜、日落与纯粹放空。'},
+    {name:'尼泊尔加德满都',country:'尼泊尔',days:6,interests:['nature','culture'],moods:['nature','culture','budget'],description:'古城寺庙、喜马拉雅山景与徒步文化。'},
+    {name:'英国伦敦',country:'英国',days:6,interests:['culture','food','shopping'],moods:['city','culture'],description:'博物馆、剧院、市集与多元街区漫游。'},
+    {name:'荷兰阿姆斯特丹',country:'荷兰',days:4,interests:['culture','photo','food'],moods:['city','culture','romance'],description:'运河、艺术馆、自行车街区与咖啡馆。'},
+    {name:'奥地利维也纳',country:'奥地利',days:5,interests:['culture','food'],moods:['culture','romance'],description:'古典音乐、宫殿建筑、咖啡馆与优雅街区。'},
+    {name:'挪威卑尔根',country:'挪威',days:5,interests:['nature','photo'],moods:['nature','sea','romance'],description:'峡湾、彩色港口、山间缆车与北欧风景。'},
+    {name:'克罗地亚杜布罗夫尼克',country:'克罗地亚',days:5,interests:['culture','nature','photo'],moods:['sea','culture','romance'],description:'亚得里亚海古城、城墙漫步与海岸风光。'},
+    {name:'美国洛杉矶',country:'美国',days:6,interests:['shopping','food','photo'],moods:['city','sea'],description:'海滩、公路文化、电影地标与多元美食。'},
+    {name:'加拿大多伦多',country:'加拿大',days:5,interests:['food','culture','shopping'],moods:['city','food'],description:'多元文化街区、湖滨步道与城市美食。'},
+    {name:'智利巴塔哥尼亚',country:'智利',days:8,interests:['nature','photo'],moods:['nature'],description:'冰川、群山、徒步路线与辽阔荒野。'},
+    {name:'埃及开罗',country:'埃及',days:5,interests:['culture','photo'],moods:['culture','adventure'],description:'古文明遗迹、博物馆与尼罗河城市风景。'},
+    {name:'阿曼马斯喀特',country:'阿曼',days:5,interests:['culture','nature','photo'],moods:['culture','nature','sea'],description:'海岸山脉、传统市集、清真寺与沙漠风光。'}
   ];
   const interestNames={culture:'历史文化 / 博物馆',food:'美食 / 夜市',nature:'自然风景 / 徒步',shopping:'购物 / 潮流',family:'亲子 / 轻松体验',photo:'网红景点 / 拍照'};
   const ideas=document.getElementById('destinationIdeas');
@@ -1120,12 +1338,23 @@ main>section>h2:before{content:"✳";display:inline-grid;place-items:center;widt
   const getInterests=()=>Array.from(document.querySelectorAll('input[name="tripInterest"]:checked')).map(x=>x.value);
   const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const enc=value=>encodeURIComponent(String(value??''));
-  function showIdeas(){
+  let ideaPage=0;
+  let ideaOrder=[];
+  function showIdeas(reset=false){
     if(!ideas)return;
+    if(reset){ideaPage=0;ideaOrder=[];}
     const selected=getInterests();
-    const ranked=presets.map(p=>({...p,score:p.interests.filter(x=>selected.includes(x)).length}));
-    ranked.sort((a,b)=>b.score-a.score);
-    ideas.innerHTML=ranked.slice(0,4).map(p=>'<article class="idea-card"><b>'+escapeHtml(p.name)+'</b><p>'+escapeHtml(p.description)+'</p><span class="pill">'+p.days+' 天参考</span><button type="button" data-destination="'+escapeHtml(p.name)+'">选这个目的地</button></article>').join('');
+    const mood=document.getElementById('ideaMoodFilter')?.value||'all';
+    const query=(document.getElementById('ideaSearch')?.value||'').trim().toLowerCase();
+    let pool=presets.filter(p=>(mood==='all'||p.moods.includes(mood))&&(!query||(p.name+' '+p.country+' '+p.description).toLowerCase().includes(query)));
+    if(!pool.length){ideas.innerHTML='<div class="idea-results-note">暂时没有完全匹配的目的地。试试换个关键词，或清空搜索看看更多灵感。</div>';return;}
+    const ranked=pool.map(p=>({...p,score:p.interests.filter(x=>selected.includes(x)).length}));
+    ranked.sort((a,b)=>b.score-a.score || (ideaOrder.indexOf(a.name)-ideaOrder.indexOf(b.name)));
+    if(!ideaOrder.length)ideaOrder=ranked.map(p=>p.name);
+    const pageSize=12, start=(ideaPage*pageSize)%ranked.length;
+    const batch=ranked.slice(start,start+pageSize).concat(start+pageSize>ranked.length?ranked.slice(0,(start+pageSize)%ranked.length):[]);
+    ideas.innerHTML='<div class="idea-results-note">为你打开 '+ranked.length+' 个目的地灵感 · 先挑喜欢的，不用现在决定</div>'+batch.map(p=>'<article class="idea-card"><b>'+escapeHtml(p.name)+'</b><p>'+escapeHtml(p.description)+'</p><span class="pill">'+p.days+' 天参考</span><button type="button" data-destination="'+escapeHtml(p.name)+'">把它加入我的计划 →</button></article>').join('');
+    const more=document.createElement('button');more.type='button';more.className='idea-more-btn';more.textContent=ranked.length>pageSize?'再看看其他目的地灵感 ↻':'换一组灵感看看 ↻';more.addEventListener('click',()=>{ideaPage++;if(ideaPage*pageSize>=ranked.length){ideaPage=0;ideaOrder=ranked.map(p=>p.name).sort(()=>Math.random()-.5);}showIdeas();});ideas.appendChild(more);
   }
   ideas?.addEventListener('click',event=>{
     const button=event.target.closest('button[data-destination]');
@@ -1134,7 +1363,10 @@ main>section>h2:before{content:"✳";display:inline-grid;place-items:center;widt
     if(input)input.value=button.dataset.destination;
     buildTripPlan();
   });
-  document.getElementById('recommendTrip')?.addEventListener('click',showIdeas);
+  document.getElementById('recommendTrip')?.addEventListener('click',()=>showIdeas(true));
+  document.getElementById('ideaMoodFilter')?.addEventListener('change',()=>showIdeas(true));
+  document.getElementById('ideaSearch')?.addEventListener('input',()=>showIdeas(true));
+  document.querySelectorAll('.mood-chip').forEach(btn=>btn.addEventListener('click',()=>{const mood=btn.dataset.mood;const filter=document.getElementById('ideaMoodFilter');if(filter)filter.value=mood;document.querySelectorAll('.mood-chip').forEach(x=>x.classList.toggle('active',x===btn));showIdeas(true);}));
   function mapHref(provider,from,to,mode){
     const origin=enc(from),dest=enc(to);
     if(provider==='amap')return 'https://uri.amap.com/navigation?from='+origin+'&to='+dest+'&mode='+(mode==='driving'?'car':mode==='walking'?'walk':'bus')+'&src=travel-planner';
@@ -1149,68 +1381,178 @@ main>section>h2:before{content:"✳";display:inline-grid;place-items:center;widt
   }
   function mapUrl(destination){return 'https://www.google.com/maps/search/?api=1&query='+enc(destination);}
   function tripSearchUrl(query){return 'https://www.google.com/search?q='+enc(query);}
-  function showIdeasIfEmpty(){if(ideas&&!ideas.innerHTML)showIdeas();}
-  function paceLabel(value){return value==='easy'?'轻松慢游':value==='packed'?'紧凑打卡':'经典均衡';}
-  function splitWishlist(raw){return String(raw||'').split(/[\n,，、;；]+/).map(x=>x.trim()).filter(Boolean).slice(0,3);}
-  function dailyPlan(destination,days,pace,interests,wishes,airport,hotel){
-    const themes=[];
-    if(interests.includes('culture'))themes.push('文化街区与代表性博物馆');
-    if(interests.includes('food'))themes.push('当地美食、市集与特色餐厅');
-    if(interests.includes('nature'))themes.push('自然景观、公园或轻徒步');
-    if(interests.includes('shopping'))themes.push('购物街区与特色商店');
-    if(interests.includes('family'))themes.push('适合放慢节奏的亲子体验');
-    if(interests.includes('photo'))themes.push('城市地标与拍照打卡点');
-    if(!themes.length)themes.push('城市经典地标与当地生活体验');
-    const count=Math.max(1,Math.min(30,days));
-    const wishSlots=[];
-    if(wishes.length){
-      if(count<=2){wishes.forEach((_,j)=>wishSlots.push({day:0,wish:wishes[j]}));}
-      else wishes.forEach((wish,j)=>wishSlots.push({day:Math.min(count-2,Math.max(1,Math.round((j+1)*(count-1)/(wishes.length+1)))),wish}));
+  const daysInput=document.getElementById('tripDays'),startInput=document.getElementById('tripStartDate'),endField=document.getElementById('tripEndDateField'),endInput=document.getElementById('tripEndDate');
+  function syncTripDates(){
+    const n=Number(daysInput?.value)||0, start=startInput?.value||'';
+    const hasDuration=n>0;
+    if(endField)endField.hidden=hasDuration&&!!start;
+    if(startInput)startInput.max='';
+    if(endInput){
+      if(hasDuration&&start){
+        const d=new Date(start+'T00:00:00Z');
+        d.setUTCDate(d.getUTCDate()+Math.min(30,Math.max(1,n)));
+        endInput.value=d.toISOString().slice(0,10);
+        endInput.dataset.auto='true';
+      }else if(endInput.dataset.auto==='true'){
+        endInput.value='';delete endInput.dataset.auto;
+      }
+      if(start)endInput.min=start;else endInput.removeAttribute('min');
     }
+    const hint=document.getElementById('tripDateHint');
+    if(hint){
+      if(hasDuration&&start&&endInput?.value){hint.textContent='✨ 已帮你算好：'+start+' 出发，'+endInput.value+' 返程。';}
+      else if(hasDuration){hint.textContent='先选出发日期，我就能自动帮你算出返程日期。';}
+      else{hint.textContent='还没决定玩几天？没关系，直接选择出发和返程日期也可以。';}
+    }
+  }
+  daysInput?.addEventListener('input',syncTripDates);startInput?.addEventListener('change',syncTripDates);syncTripDates();
+  function showIdeasIfEmpty(){if(ideas&&!ideas.innerHTML)showIdeas(true);}
+  function paceLabel(value){return ({easy:'慢慢来',packed:'多看看',auto:'智能搭配',balanced:'松弛与探索兼顾',food:'美食优先',photo:'拍照与打卡',nature:'户外与自然',free:'按我的描述安排'})[value]||'自由安排';}
+  function splitWishlist(raw){return String(raw||'').split(/[\n,，、;；]+/).map(x=>x.trim()).filter(Boolean).slice(0,3);}
+  const venueCatalog=[
+    {match:/东京|tokyo/i,city:'东京',data:{
+      cafe:{quiet:['%E5%92%96%E5%95%A1%E5%BA%97%20%E6%B8%85%E6%BE%84%E7%99%BD%E6%B2%B3','%E8%97%8F%E5%89%8D%E5%92%96%E5%95%A1%E5%BA%97','%E4%B8%AD%E7%9B%AE%E9%BB%91%E5%AE%89%E9%9D%99%E5%92%96%E5%95%A1%E9%A6%86'],lively:['%E6%B8%8B%E8%B0%B7%20%20STREAMER%20COFFEE','%E8%A1%A8%E5%8F%82%E9%81%93%20%20BLUE%20BOTTLE%20COFFEE','%E6%96%B0%E5%AE%BF%E5%92%96%E5%95%A1%E8%A1%97%E5%8C%BA']},
+      beach:{quiet:['%E5%8F%B0%E5%9C%BA%E6%B5%B7%E6%BB%A8%E5%85%AC%E5%9B%AD','%E8%91%9B%E8%A5%BF%E8%87%A8%E6%B5%B7%E5%85%AC%E5%9B%AD'],lively:['%E3%81%8A%E5%8F%B0%E5%A0%B4%E6%B5%B7%E6%BB%A8%E5%85%AC%E5%9B%AD','%E7%94%B1%E6%AF%94%E6%BB%A8%E5%85%AC%E5%9B%AD']},
+      attraction:{quiet:['%E6%96%B0%E5%AE%BF%E5%BE%A1%E8%8B%91','%E6%98%8E%E6%B2%BB%E7%A5%9E%E5%AE%AE','%E6%9D%B1%E4%BA%AC%E5%9C%8B%E7%AB%8B%E5%8D%9A%E7%89%A9%E9%A4%A8'],lively:['%E6%B7%B1%E5%A4%A7%E5%AF%BA','%E6%B7%B1%E5%A4%9C%E7%9A%84%E6%B8%8B%E8%B0%B7%E5%8D%81%E5%AD%97%E8%B7%AF%E5%8F%A3','%E6%B5%85%E8%8D%89%E5%AF%BA']},
+      food:{quiet:['%E7%AF%89%E5%9C%B0%E5%A0%B4%E5%A4%96%E5%B8%82%E5%A0%B4','%E7%A5%9E%E6%A5%BD%E5%9D%82%E6%97%A5%E6%96%99%E7%90%86%E8%A1%97'],lively:['%E6%96%B0%E5%AE%BF%E6%AD%8C%E8%88%9E%E4%BC%8E%E7%94%BA','%E6%B8%8B%E8%B0%B7%E6%A8%AA%E4%B8%81%E5%AD%97%E8%B7%AF','%E6%9C%88%E5%B3%B6%E3%82%82%E3%82%93%E3%81%98%E3%82%83%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%88']},
+      shopping:{quiet:['%E4%B8%B8%E3%81%AE%E5%86%85','%E6%97%A5%E6%9C%AC%E6%A9%8B'],lively:['%E7%A7%8B%E8%91%89%E5%8E%9F','%E6%B8%8B%E8%B0%B7%E3%82%B9%E3%82%AF%E3%83%A9%E3%83%B3%E3%83%96%E3%83%AB%E4%BA%A4%E5%B7%AE%E7%82%B9','%E5%8E%9F%E5%AE%BF%E7%AB%B9%E4%B8%8B%E9%80%9A']},
+      park:{quiet:['%E4%BB%A3%E3%80%85%E6%9C%A8%E5%85%AC%E5%9C%92','%E6%96%B0%E5%AE%BF%E5%BE%A1%E8%8B%91'],lively:['%E4%B8%8A%E9%87%8E%E5%85%AC%E5%9C%92','%E4%BA%95%E3%81%AE%E9%A0%AD%E6%81%A9%E8%B3%9C%E5%85%AC%E5%9C%92']}}},
+    {match:/巴黎|paris/i,city:'巴黎',data:{cafe:{quiet:['Café de Flore','Les Deux Magots','Coutume Café'],lively:['Fragments','Boot Café','Café Kitsuné Palais Royal']},beach:{quiet:['Paris Plages Bassin de la Villette','Parc Rives de Seine'],lively:['Paris Plages Parc Rives de Seine','Canal Saint-Martin']},attraction:{quiet:['Musée de l’Orangerie','Musée Rodin','Sainte-Chapelle'],lively:['埃菲尔铁塔','卢浮宫','凯旋门']},food:{quiet:['Le Marais 法式小餐馆街区','Rue Mouffetard 美食街'],lively:['Rue Montorgueil 美食街','Bouillon Chartier']},shopping:{quiet:['Le Bon Marché','Galeries Lafayette Haussmann'],lively:['香榭丽舍大街','Forum des Halles']},park:{quiet:['卢森堡公园','罗丹博物馆花园'],lively:['杜乐丽花园','战神广场']}}},
+    {match:/首尔|seoul/i,city:'首尔',data:{cafe:{quiet:['延南洞独立咖啡馆街','圣水洞低调咖啡馆','北村韩屋村茶馆'],lively:['圣水洞咖啡街','弘大咖啡街','益善洞咖啡馆']},beach:{quiet:['纛岛汉江公园','望远汉江公园'],lively:['汝矣岛汉江公园','盘浦汉江公园']},attraction:{quiet:['昌德宫','国立中央博物馆','北村韩屋村'],lively:['景福宫','N首尔塔','东大门设计广场']},food:{quiet:['望远市场','广藏市场外围小店'],lively:['广藏市场','弘大美食街','明洞美食街']},shopping:{quiet:['圣水洞选物店','汉南洞买手店'],lively:['明洞购物街','弘大购物街']},park:{quiet:['首尔林','南山公园'],lively:['汝矣岛汉江公园','奥林匹克公园']}}},
+    {match:/曼谷|bangkok/i,city:'曼谷',data:{cafe:{quiet:['Factory Coffee','Roots at Sathon','The Mustang Blu'],lively:['After You Dessert Café','Thonglor 咖啡街','Siam 咖啡馆']},beach:{quiet:['邦盛海滩（Bang Saen）','บางกระเจ้า绿肺'],lively:['芭提雅海滩（需跨城）','湄南河滨水区']},attraction:{quiet:['卧佛寺','曼谷国家博物馆','郑王庙'],lively:['大皇宫','暹罗天地 ICONSIAM','考山路']},food:{quiet:['Or Tor Kor 市场','素坤逸巷弄餐馆'],lively:['耀华力路唐人街','恰图恰周末市场','水门市场']},shopping:{quiet:['EmQuartier','Central Embassy'],lively:['暹罗百丽宫','Terminal 21','MBK Center']},park:{quiet:['伦披尼公园','Benjakitti Forest Park'],lively:['Benchasiri 公园','Chatuchak 公园']}}},
+    {match:/新加坡|singapore/i,city:'新加坡',data:{cafe:{quiet:['Tiong Bahru Bakery','Nylon Coffee Roasters','PPP Coffee'],lively:['Chye Seng Huat Hardware','Atlas Coffeehouse','Arab Street 咖啡街']},beach:{quiet:['东海岸公园','西乐索海滩'],lively:['圣淘沙西乐索海滩','巴拉湾海滩']},attraction:{quiet:['国家美术馆','亚洲文明博物馆','福康宁公园'],lively:['滨海湾花园','鱼尾狮公园','滨海湾金沙空中花园']},food:{quiet:['老巴刹周边熟食中心','中峇鲁市场'],lively:['麦士威熟食中心','牛车水美食街','纽顿熟食中心']},shopping:{quiet:['Joo Chiat 复古店街','Design Orchard'],lively:['乌节路','滨海湾金沙购物商城']},park:{quiet:['植物园','麦里芝蓄水池公园'],lively:['滨海湾花园','福康宁公园']}}},
+    {match:/罗马|rome/i,city:'罗马',data:{cafe:{quiet:['Sant’Eustachio Il Caffè','Caffè Greco','Roscioli Caffè'],lively:['Tazza d’Oro','Campo de’ Fiori 咖啡馆街']},beach:{quiet:['奥斯蒂亚海滩','Capocotta 海滩'],lively:['Fregene 海滩','Santa Marinella 海滩']},attraction:{quiet:['博尔盖塞美术馆','卡比托利欧博物馆','圣天使城堡'],lively:['罗马斗兽场','特雷维喷泉','万神殿']},food:{quiet:['Testaccio 餐饮区','犹太区餐馆街'],lively:['Campo de’ Fiori','Trastevere 夜生活区']},shopping:{quiet:['Via del Governo Vecchio','Via Cola di Rienzo'],lively:['Via del Corso','西班牙广场购物区']},park:{quiet:['博尔盖塞别墅公园','橘园'],lively:['人民广场周边','卡拉卡拉浴场公园']}}},
+    {match:/悉尼|sydney/i,city:'悉尼',data:{cafe:{quiet:['Single O Surry Hills','The Grounds of Alexandria','Edition Coffee Roasters'],lively:['中心商务区咖啡馆街','Bondi 咖啡馆街','Newtown 咖啡馆街']},beach:{quiet:['Shelly Beach','Gordon’s Bay','Bronte Beach'],lively:['Bondi Beach','Manly Beach','Coogee Beach']},attraction:{quiet:['新南威尔士美术馆','皇家植物园','悉尼天文台'],lively:['悉尼歌剧院','海港大桥','达令港']},food:{quiet:['Barangaroo 餐饮区','Surry Hills 餐馆街'],lively:['悉尼鱼市场','唐人街','The Rocks 周末市集']},shopping:{quiet:['Paddington 精品店街','The Strand Arcade'],lively:['Pitt Street Mall','Queen Victoria Building']},park:{quiet:['皇家植物园','百年纪念公园'],lively:['海德公园','Barangaroo Reserve']}}},
+    {match:/奥克兰|auckland/i,city:'奥克兰',data:{cafe:{quiet:['Daily Bread','Ozone Coffee Roasters','Bestie Café'],lively:['Commercial Bay 咖啡馆','Ponsonby 咖啡街']},beach:{quiet:['Mission Bay Beach','Takapuna Beach'],lively:['Piha Beach（远郊）','周边海滨步道']},attraction:{quiet:['奥克兰博物馆','奥克兰美术馆','Wintergardens'],lively:['天空塔','Viaduct Harbour','Waiheke Island']},food:{quiet:['Parnell 餐饮街','Wynyard Quarter'],lively:['Britomart 餐饮区','Commercial Bay','Ponsonby Road']},shopping:{quiet:['Parnell 精品店','Commercial Bay'],lively:['Queen Street','Newmarket']},park:{quiet:['奥克兰植物园','Cornwall Park'],lively:['奥克兰海滨公园','Albert Park']}}},
+    {match:/京都|大阪|kyoto|osaka/i,city:'京都 / 大阪',data:{cafe:{quiet:['京都：%E5%85%AB%E5%9D%82%E8%8C%B6%E5%B1%8B','京都：%E5%92%96%E5%95%A1%E5%BA%97%20%E5%B0%8F%E5%B7%9D','大阪：Brooklyn Roasting Company'],lively:['京都：%E6%B2%B3%E5%8E%9F%E7%94%BA%E5%92%96%E5%95%A1%E8%A1%97','大阪：心斋桥咖啡街']},beach:{quiet:['大阪：二色滨海水浴场','京都：天桥立海滩'],lively:['大阪：须磨海岸（跨城）','大阪：舞洲海滨公园']},attraction:{quiet:['京都：南禅寺','京都：银阁寺','大阪：大阪生活今昔馆'],lively:['京都：伏见稻荷大社','大阪：大阪城','大阪：道顿堀']},food:{quiet:['京都：锦市场周边小巷','大阪：黑门市场外围'],lively:['大阪：道顿堀美食街','大阪：新世界串炸街','京都：祇园餐饮街']},shopping:{quiet:['京都：寺町通','大阪：中崎町'],lively:['大阪：心斋桥筋商店街','大阪：难波','京都：四条河原町']},park:{quiet:['京都：京都御苑','大阪：中之岛公园'],lively:['大阪：大阪城公园','京都：鸭川河岸']}}}
+  ];
+  const categoryNames={cafe:'咖啡馆',beach:'海滩 / 海滨',attraction:'地标 / 景点',food:'美食 / 市集',shopping:'购物 / 街区',park:'公园 / 自然'};
+  function cityCatalog(destination){return venueCatalog.find(x=>x.match.test(destination))||null;}
+  function paceVibe(pace,category){return pace==='easy'?'quiet':pace==='packed'?'lively':(category==='cafe'||category==='park'?'quiet':'lively');}
+  function decodeVenue(v){try{return decodeURIComponent(v)}catch(e){return v}}
+  function getVenues(destination,category,vibe){
+    const city=cityCatalog(destination);
+    const list=city?.data?.[category]?.[vibe]||[];
+    return list.map(decodeVenue);
+  }
+  function venueOptions(destination,category,vibe,dayIndex){
+    const list=getVenues(destination,category,vibe);
+    const city=cityCatalog(destination)?.city||destination;
+    const rotated=list.length?list.map((_,i)=>list[(i+dayIndex)%list.length]):[];
+    if(!rotated.length)rotated.push('在地图中搜索 '+city+' '+categoryNames[category]+'（'+(vibe==='quiet'?'安静':'热闹')+'）');
+    return rotated;
+  }
+  function mapsSearch(city,category,vibe){return 'https://www.google.com/maps/search/?api=1&query='+enc(city+' '+categoryNames[category]+' '+(vibe==='quiet'?'安静 氛围':'热闹 氛围'));}
+  function directionsSearch(from,to,mode='transit'){return 'https://www.google.com/maps/dir/?api=1&origin='+enc(from)+'&destination='+enc(to)+'&travelmode='+mode;}
+  function slotHtml(destination,dayIndex,slotIndex,category,pace,dayWishes){
+    const vibe=paceVibe(pace,category),venues=venueOptions(destination,category,vibe,dayIndex+slotIndex);
+    const periods=pace==='easy'?[['09:30–12:00','☀️ 上午 · 慢慢开始'],['14:00–17:00','🌤️ 下午 · 留足休息'],['18:30–20:30','🌙 晚上 · 轻松活动']]:pace==='packed'?[['08:00–11:00','☀️ 上午 · 早点出发'],['11:30–15:00','🌤️ 下午 · 集中探索'],['15:30–19:00','🌙 傍晚 · 延长游览']]:[['09:00–12:00','☀️ 上午'],['13:30–16:30','🌤️ 下午'],['18:00–20:30','🌙 晚上']];
+    const [time,label]=periods[slotIndex];
+    const catOpts=Object.entries(categoryNames).map(([k,v])=>'<option value="'+k+'" '+(k===category?'selected':'')+'>'+v+'</option>').join('');
+    const venueOpts=venues.map((v,i)=>'<option value="'+escapeHtml(v)+'" '+(i===0?'selected':'')+'>'+escapeHtml(v)+'</option>').join('');
+    const wishes=slotIndex===1&&dayWishes.length?'<div class="wish-item">💖 心愿打卡：'+dayWishes.map(escapeHtml).join('、')+'</div>':'';
+    const search=mapsSearch(destination,category,vibe);
+    return '<section class="timeline-slot" data-city="'+escapeHtml(destination)+'" data-day="'+dayIndex+'" data-slot="'+slotIndex+'">'+
+      '<b>'+label+'　<span class="slot-time">'+time+'</span></b>'+
+      '<div class="slot-pickers"><label>想去的类型<select class="venue-category">'+catOpts+'</select></label><label>场所氛围<select class="venue-vibe"><option value="quiet" '+(vibe==='quiet'?'selected':'')+'>安静 / 慢节奏</option><option value="lively" '+(vibe==='lively'?'selected':'')+'>热闹 / 有活力</option></select></label><label class="venue-choice-label">具体地点<select class="venue-choice">'+venueOpts+'</select></label></div>'+
+      '<p class="slot-note">按'+(vibe==='quiet'?'安静、舒缓':'热闹、有活力')+'的氛围筛选；可以随时切换类型、氛围和地点。</p>'+wishes+
+      '<div class="slot-actions"><a class="venue-search-link" href="'+search+'" target="_blank" rel="noopener noreferrer">🔎 查看全城'+categoryNames[category]+'选项</a> '+mapMenu(destination,venues[0],'transit','导航到此地点')+'</div><details class="venue-custom-details"><summary>我想去其他地点（手动输入）</summary><div class="venue-custom-row"><input class="venue-custom-input" placeholder="粘贴地图上找到的店名或景点名称"><button type="button" class="venue-custom-apply">设为这一站</button></div></details></section>';
+  }
+  function transferHtml(from,to){
+    if(!from||!to)return '';
+    return '<div class="transfer-card" data-from-slot="'+(arguments[2]??0)+'" data-to-slot="'+(arguments[3]??1)+'" data-from="'+escapeHtml(from)+'" data-to="'+escapeHtml(to)+'"><div class="transfer-icon">↘</div><div class="transfer-copy"><b>下一站交通</b><span>'+escapeHtml(from)+' → '+escapeHtml(to)+'</span><small>距离与预计耗时由地图按实时路线计算，避免用直线距离或猜测时间误导。</small></div><div class="transfer-actions"><label class="transfer-mode-label">交通方式<select class="transfer-mode"><option value="transit">🚇 公共交通</option><option value="driving">🚕 驾车 / 打车</option><option value="walking">🚶 步行</option></select></label><a class="transfer-google" href="'+directionsSearch(from,to,'transit')+'" target="_blank" rel="noopener noreferrer">查看距离 / 耗时</a> '+mapMenu(from,to,'transit','换地图导航')+'</div></div>';
+  }
+  function dailyPlan(destination,days,pace,interests,wishes,airport,hotel){
+    const count=Math.max(1,Math.min(30,days));
+    const categoryFor=(day,slot)=>{
+      if(slot===0)return interests.includes('food')?'cafe':interests.includes('culture')?'attraction':'park';
+      if(slot===1)return interests.includes('nature')?'beach':interests.includes('culture')?'attraction':interests.includes('shopping')?'shopping':'food';
+      return interests.includes('food')?'food':interests.includes('shopping')?'shopping':'park';
+    };
     const wishesByDay={};
-    wishSlots.forEach(x=>(wishesByDay[x.day]||(wishesByDay[x.day]=[])).push(x.wish));
+    if(wishes.length)wishes.forEach((w,j)=>{const d=count<=2?0:Math.min(count-2,Math.max(1,Math.round((j+1)*(count-1)/(wishes.length+1))));(wishesByDay[d]||(wishesByDay[d]=[])).push(w)});
     return Array.from({length:count},(_,i)=>{
-      const themeA=themes[i%themes.length];
-      const themeB=themes[(i+1)%themes.length];
-      const morning=(pace==='easy'?'慢慢出发，':'')+'安排'+themeA;
-      const afternoon=(pace==='packed'?'继续探索':'体验')+themeB;
-      const evening=interests.includes('food')?'当地晚餐与夜间散步':'自由活动，按体力调整';
-      const wishHtml=(wishesByDay[i]||[]).map(w=>'<div class="wish-item">💖 心愿打卡：<span>'+escapeHtml(w)+'</span></div>').join('');
-      const dayOneExtras=i===0?
-        '<div class="day-one-essentials"><h4>📲 出行网络｜eSIM 与实体 SIM 双选</h4>'+
-        '<p><a class="button primary-action" href="https://yesim.tpx.lt/EUoODoz5" target="_blank" rel="noopener noreferrer">📲 eSIM 虚拟卡（秒发邮箱，免物流）</a> '+
-        '<a class="button" href="https://klook.tpx.lt/5uLJYDBG" target="_blank" rel="noopener noreferrer">💳 实体 SIM 卡（可邮寄/落地自提）</a></p>'+
-        '<p class="smallprint">经常打电话选实体卡，落地即用选 eSIM 👇</p></div>':'';
-      const hotelButton=i===0?'<p><a class="button primary-action" href="https://t.ctrip.cn/z2eOu7C" target="_blank" rel="noopener noreferrer">🏨 预订酒店 / 查看住宿</a></p>':'';
-      const swapText=themeB+'（可点击换一个建议）';
-      return '<article class="trip-day"><h4>第 '+(i+1)+' 天｜'+(i===0?'抵达与城市初探':i===count-1&&count>1?'收尾与返程准备':'城市探索')+'</h4>'+
-        '<section class="timeline-slot"><b>☀️ 上午</b><p>'+escapeHtml(morning)+'。</p><span class="location-text">'+escapeHtml(themeA)+'</span> '+mapMenu(destination,destination+' '+themeA,'transit','导航')+
-        '<button type="button" class="swap-location" data-swap-text="'+escapeHtml(themeA)+'" data-alternatives="'+escapeHtml([themeB,'当地代表性地标与街区','城市公园与特色建筑'].join('|'))+'">🔄 换一个</button></section>'+
-        '<section class="timeline-slot"><b>🌤️ 下午</b><p>'+escapeHtml(afternoon)+'。</p>'+wishHtml+
-        '<span class="location-text">'+escapeHtml(swapText)+'</span> '+mapMenu(destination,destination+' '+themeB,'transit','导航')+
-        '<button type="button" class="swap-location" data-swap-text="'+escapeHtml(themeB)+'" data-alternatives="'+escapeHtml([themeA,'特色市场与当地生活街区','艺术空间与城市漫步路线'].join('|'))+'">🔄 换一个</button>'+dayOneExtras+'</section>'+
-        '<section class="timeline-slot"><b>🌙 晚上</b><p>'+escapeHtml(evening)+'。</p>'+
-        '<span class="location-text">'+escapeHtml(interests.includes('food')?'当地餐饮街区与夜间活动':'住宿周边轻松散步')+'</span> '+mapMenu(destination,destination+' 夜间餐饮与散步','walking','导航')+hotelButton+'</section>'+
-        '<p><a href="'+mapUrl(destination)+'" target="_blank" rel="noopener noreferrer">在 Google 地图查看目的地 →</a></p></article>';
+      const categories=[0,1,2].map(slot=>categoryFor(i,slot));
+      const slots=categories.map((cat,j)=>slotHtml(destination,i,j,cat,pace,wishesByDay[i]||[]));
+      const first=venueOptions(destination,categories[0],paceVibe(pace,categories[0]),i)[0];
+      const second=venueOptions(destination,categories[1],paceVibe(pace,categories[1]),i+1)[0];
+      const third=venueOptions(destination,categories[2],paceVibe(pace,categories[2]),i+2)[0];
+      const title=i===0?'抵达与城市初探':i===count-1&&count>1?'收尾与返程准备':'城市探索';
+      const dayOneExtras=i===0?'<details class="day-one-essentials"><summary>📲 落地上网还没准备？这里有 eSIM / 实体 SIM 参考</summary><p><a class="soft-trip-link" href="https://yesim.tpx.lt/EUoODoz5" target="_blank" rel="noopener noreferrer">比较 eSIM 虚拟卡</a>　<a class="soft-trip-link" href="https://klook.tpx.lt/5uLJYDBG" target="_blank" rel="noopener noreferrer">看看实体 SIM 卡</a></p><p class="smallprint">经常打电话可考虑实体卡；希望落地即用可比较 eSIM。按手机兼容性和目的地覆盖选择即可。</p></details>':'';
+      const hotelButton=i===0?'<p class="smallprint">住宿还没定？<a class="soft-trip-link" href="https://t.ctrip.cn/z2eOu7C" target="_blank" rel="noopener noreferrer">可以在这里比较一下住宿选择</a>，也可以之后再决定。</p>':'';
+      return '<article class="trip-day"><h4>第 '+(i+1)+' 天｜'+title+'</h4>'+slots[0]+transferHtml(first,second,0,1)+slots[1]+transferHtml(second,third,1,2)+slots[2]+dayOneExtras+hotelButton+'<p><a href="'+mapUrl(destination)+'" target="_blank" rel="noopener noreferrer">在 Google 地图查看目的地 →</a></p></article>';
     }).join('');
+  }
+  function refreshSlot(slot){
+    if(!slot)return;
+    const city=slot.dataset.city,category=slot.querySelector('.venue-category')?.value||'attraction',vibe=slot.querySelector('.venue-vibe')?.value||'quiet';
+    const day=Number(slot.dataset.day)||0,slotIndex=Number(slot.dataset.slot)||0;
+    const list=venueOptions(city,category,vibe,day+slotIndex);
+    const choice=slot.querySelector('.venue-choice');
+    if(choice)choice.innerHTML=list.map((v,i)=>'<option value="'+escapeHtml(v)+'" '+(i===0?'selected':'')+'>'+escapeHtml(v)+'</option>').join('');
+    const search=slot.querySelector('.venue-search-link');
+    if(search){search.href=mapsSearch(city,category,vibe);search.textContent='🔎 查看全城'+categoryNames[category]+'选项';}
+    const nav=slot.querySelector('.map-nav-wrap');
+    if(nav){const trigger=nav.querySelector('[data-map-toggle]');if(trigger)trigger.textContent='📍 导航到此地点 ▾';nav.outerHTML=mapMenu(city,list[0],'transit','导航到此地点');}
+    const previous=slot.previousElementSibling;
+    const next=slot.nextElementSibling;
+    if(previous?.classList.contains('transfer-card'))updateTransfer(previous);
+    if(next?.classList.contains('transfer-card'))updateTransfer(next);
+  }
+  function updateTransfer(card){
+    const day=card.closest('.trip-day');
+    const slots=Array.from(day?.querySelectorAll('.timeline-slot')||[]);
+    const fromSlot=slots.find(x=>Number(x.dataset.slot)===Number(card.dataset.fromSlot));
+    const toSlot=slots.find(x=>Number(x.dataset.slot)===Number(card.dataset.toSlot));
+    const from=fromSlot?.querySelector('.venue-choice')?.value||card.dataset.from;
+    const to=toSlot?.querySelector('.venue-choice')?.value||card.dataset.to;
+    card.dataset.from=from;card.dataset.to=to;
+    const span=card.querySelector('.transfer-copy span');if(span)span.textContent=from+' → '+to;
+    const mode=card.querySelector('.transfer-mode')?.value||'transit';
+    const link=card.querySelector('.transfer-google');if(link)link.href=directionsSearch(from,to,mode);
+    const wrap=card.querySelector('.map-nav-wrap');if(wrap)wrap.outerHTML=mapMenu(from,to,mode,'换地图导航');
   }
   function buildTripPlan(){
     if(!results)return;
     const destination=document.getElementById('tripDestination')?.value.trim()||'待选择目的地';
     const airport=document.getElementById('tripAirport')?.value.trim()||'抵达机场';
     const hotel=document.getElementById('tripHotelAddress')?.value.trim()||destination+' 酒店/住宿地址（请在地图中确认）';
-    const days=Math.max(1,Math.min(30,Number(document.getElementById('tripDays')?.value)||5));
+    const rawDays=Number(document.getElementById('tripDays')?.value)||0;
+    const dateStartForDays=document.getElementById('tripStartDate')?.value||'';
+    const dateEndForDays=document.getElementById('tripEndDate')?.value||'';
+    const dateSpanDays=dateStartForDays&&dateEndForDays?Math.max(1,Math.round((new Date(dateEndForDays+'T00:00:00Z')-new Date(dateStartForDays+'T00:00:00Z'))/86400000)):5;
+    const days=Math.max(1,Math.min(30,rawDays||dateSpanDays));
     const hotelBudget=document.getElementById('tripHotelBudget')?.value.trim()||'按预算筛选';
     const startDate=document.getElementById('tripStartDate')?.value||'';
-    const endDate=document.getElementById('tripEndDate')?.value||'';
+    const manualEndDate=document.getElementById('tripEndDate')?.value||'';
+    const endDate=rawDays&&startDate?(()=>{const d=new Date(startDate+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10);})():manualEndDate;
+    if(rawDays&&!startDate){results.innerHTML='<div class="notice danger">你已经填写旅行天数啦，再选一个出发日期，我就能自动帮你算出返程日期。</div>';return;}
+    if(!rawDays&&startDate&&!manualEndDate){results.innerHTML='<div class="notice danger">如果暂时不填写旅行天数，请补充返程日期；也可以填写天数，让我自动计算。</div>';return;}
     if(startDate&&endDate&&endDate<startDate){results.innerHTML='<div class="notice danger">返程日期不能早于出发日期，请调整日期后重新生成行程。</div>';return;}
     const startDateLabel=startDate||'待选择日期';
     const endDateLabel=endDate||'待选择日期';
     const flightPreference=document.getElementById('tripFlightPreference')?.value||'不限';
     const hotelPreference=document.getElementById('tripHotelPreference')?.value||'交通方便';
     const people=document.getElementById('tripPeople')?.value||'2 人';
-    const pace=document.getElementById('tripPace')?.value||'balanced';
-    const interests=getInterests();
+    const chosenPace=document.getElementById('tripPace')?.value||'auto';
+    const vibeNote=document.getElementById('tripVibeNote')?.value.trim()||'';
+    let interests=getInterests();
+    const inferred=[
+      [/美食|夜市|餐厅|吃喝|咖啡|甜品/,'food'],
+      [/拍照|摄影|日落|出片|网红/,'photo'],
+      [/徒步|自然|户外|山野|森林|海岸/,'nature'],
+      [/购物|买买买|潮流|逛街/,'shopping'],
+      [/博物馆|历史|建筑|艺术|文化/,'culture'],
+      [/亲子|带娃|孩子|家庭/,'family']
+    ];
+    inferred.forEach(([pattern,key])=>{if(pattern.test(vibeNote)&&!interests.includes(key))interests.push(key);});
+    let inferredPace='';
+    if(/慢慢|不赶|留白|放松|度假|悠闲/.test(vibeNote))inferredPace='easy';
+    else if(/紧凑|特种兵|多打卡|多去几个|不想浪费时间/.test(vibeNote))inferredPace='packed';
+    else if(/美食|夜市|吃喝/.test(vibeNote))inferredPace='food';
+    else if(/拍照|摄影|日落|出片/.test(vibeNote))inferredPace='photo';
+    else if(/徒步|自然|户外|山野/.test(vibeNote))inferredPace='nature';
+    const pace=chosenPace==='auto'?(inferredPace||(days>=8?'easy':'balanced')):chosenPace;
     const wishes=splitWishlist(document.getElementById('tripWishlist')?.value);
     const interestText=interests.length?interests.map(x=>interestNames[x]).join('、'):'经典城市体验';
     const preset=presets.find(p=>destination.toLowerCase().includes(p.name.toLowerCase())||p.name.toLowerCase().includes(destination.toLowerCase()));
@@ -1228,18 +1570,46 @@ main>section>h2:before{content:"✳";display:inline-grid;place-items:center;widt
       '<article class="transport-card"><h4>🚇 地铁 / 公交</h4><p>适合预算有限、行李较少且抵达时间合适的旅客。</p>'+mapMenu(airport,hotel,'transit','查看公共交通')+'</article>'+
       '<article class="transport-card"><h4>🚶 步行</h4><p>仅在距离短、道路安全且行李适合步行时考虑。</p>'+mapMenu(airport,hotel,'walking','查看步行路线')+'</article>'+
       '</div><p class="smallprint">后三种方式会打开地图平台选择菜单；实际路线、票价与可用交通方式以当地地图和运营方为准。</p></section>'+
-      '<section class="card"><h3>🏨 住宿区域怎么选</h3><p>'+escapeHtml(stayArea)+'</p><p><a href="'+staySearch+'" target="_blank" rel="noopener noreferrer">搜索 '+escapeHtml(destination)+' 推荐住宿区域</a></p><p><a href="'+hotelSearch+'" target="_blank" rel="noopener noreferrer">按预算查询酒店与房价</a></p><p><a class="button primary-action" href="https://t.ctrip.cn/z2eOu7C" target="_blank" rel="noopener noreferrer">🏨 打开酒店预订入口</a></p><p class="smallprint">请核对税费、押金、取消政策、入住时间和真实评价。</p></section>'+
-      '<section class="card"><h3>🛒 把这趟旅行变成可预订的计划</h3><p>先把日期、预算和偏好选好，再分别比较机票、酒店和当地体验。下面的入口会带你去查询/预订；当前网页不读取实时库存或实时成交价，也不会替你下单。</p><div class="booking-grid">'+
+      '<section class="card"><h3>🏨 住宿区域怎么选</h3><p>'+escapeHtml(stayArea)+'</p><p><a href="'+staySearch+'" target="_blank" rel="noopener noreferrer">搜索 '+escapeHtml(destination)+' 推荐住宿区域</a></p><p><a href="'+hotelSearch+'" target="_blank" rel="noopener noreferrer">按预算查询酒店与房价</a></p><p><a class="button primary-action" href="https://t.ctrip.cn/z2eOu7C" target="_blank" rel="noopener noreferrer">🏨 比较住宿选择（可选）</a></p><p class="smallprint">请核对税费、押金、取消政策、入住时间和真实评价。</p></section>'+
+      '<section class="card booking-tools-section"><h3>🧳 行前准备｜需要时再看看</h3><p>你的路线已经有了。如果接下来想安排交通、住宿或体验，可以在这里比较几个入口；现在不买也没关系。</p><details class="booking-tools-fold"><summary>打开机票、住宿与当地体验工具（可选）</summary><div class="booking-grid">'+
       '<article class="booking-card"><h4>✈️ 机票推荐</h4><p>路线：'+escapeHtml(document.getElementById('tripAirport')?.value.trim()||'选择出发城市')+' → '+escapeHtml(destination)+'<br>日期：'+escapeHtml(startDateLabel)+' 至 '+escapeHtml(endDateLabel)+'<br>偏好：'+escapeHtml(flightPreference)+'</p><p class="booking-meta">购买前比较直飞/转机、行李、退改签和抵达机场。</p><a class="button primary-action" href="https://t.ctrip.cn/eEZVsYy" target="_blank" rel="noopener noreferrer">携程查询机票</a> <a href="'+tripSearchUrl('Google Flights flights from '+(document.getElementById('tripAirport')?.value.trim()||'')+' to '+destination+' '+startDateLabel+' '+endDateLabel)+'" target="_blank" rel="noopener noreferrer">比价查看航班</a></article>'+
       '<article class="booking-card"><h4>🏨 酒店推荐</h4><p>区域：'+escapeHtml(stayArea)+'<br>入住：'+escapeHtml(startDateLabel)+'<br>预算：'+escapeHtml(hotelBudget)+'<br>偏好：'+escapeHtml(hotelPreference)+'</p><p class="booking-meta">优先选可免费取消、交通便利、评价稳定的住宿。</p><a class="button primary-action" href="https://t.ctrip.cn/z2eOu7C" target="_blank" rel="noopener noreferrer">携程查询酒店</a> <a href="'+tripSearchUrl(destination+' '+hotelPreference+' hotel '+startDateLabel+' '+endDateLabel+' '+hotelBudget)+'" target="_blank" rel="noopener noreferrer">比较住宿选择</a></article>'+
       '<article class="booking-card"><h4>🎟️ 景点门票 / 一日游</h4><p>按你的心愿单和兴趣安排当地体验，建议先确认开放日期、入场时段和取消政策。</p><p class="booking-meta">目的地：'+escapeHtml(destination)+'；人数：'+escapeHtml(people)+'</p><a class="button primary-action" href="https://klook.tpx.lt/o7QtY3pG" target="_blank" rel="noopener noreferrer">Klook 查询门票与体验</a> <a href="'+tripSearchUrl(destination+' tours attraction tickets '+startDateLabel)+'" target="_blank" rel="noopener noreferrer">搜索当地体验</a></article>'+
       '<article class="booking-card"><h4>🚐 机场接送 / 当地交通</h4><p>根据抵达机场、酒店地址和抵达时间比较接机、网约车、铁路与公共交通。</p><p class="booking-meta">接机服务需要另行核对航班号、接机点、等候时间和车型。</p><a class="button" href="https://kiwitaxi.tpx.lt/jbmsGg3y" target="_blank" rel="noopener noreferrer">查询机场接送</a></article>'+
-      '</div><p class="smallprint">你可以先生成计划、收藏日期和预算，等确定要出行时再购买；无需在生成行程时就买机票或酒店。</p></section>'+
+      '</div></details><p class="smallprint">先保存计划，等日期、预算和心情都确定后再预订。无需在生成行程时购买任何服务。</p></section>'+
       '<section class="card"><h3>🗺️ 地图与景点查询</h3><p><a href="'+mapUrl(destination)+'" target="_blank" rel="noopener noreferrer">在 Google 地图打开目的地</a></p><p><a href="'+tripSearchUrl(destination+' 必去景点')+'" target="_blank" rel="noopener noreferrer">搜索当地热门景点</a></p><p><a href="'+tripSearchUrl(destination+' 当地美食 推荐')+'" target="_blank" rel="noopener noreferrer">搜索当地美食推荐</a></p></section>';
     results.scrollIntoView({behavior:'smooth',block:'start'});
   }
   /* 事件委托：重新生成内容后仍有效；只改当前地点，不重绘整张行程 */
+  results?.addEventListener('change',event=>{
+    if(event.target.matches('.transfer-mode')){const card=event.target.closest('.transfer-card');if(card)updateTransfer(card);return;}
+    const slot=event.target.closest('.timeline-slot');
+    if(!slot)return;
+    if(event.target.matches('.venue-category,.venue-vibe'))refreshSlot(slot);
+    if(event.target.matches('.venue-choice')){
+      const day=slot.closest('.trip-day');
+      day?.querySelectorAll('.transfer-card').forEach(updateTransfer);
+      const nav=slot.querySelector('.map-nav-wrap');
+      if(nav)nav.outerHTML=mapMenu(slot.dataset.city,event.target.value,'transit','导航到此地点');
+    }
+  });
   results?.addEventListener('click',event=>{
+    const applyVenue=event.target.closest('button.venue-custom-apply');
+    if(applyVenue){
+      const slot=applyVenue.closest('.timeline-slot');
+      const input=slot?.querySelector('.venue-custom-input');
+      const choice=slot?.querySelector('.venue-choice');
+      const value=input?.value.trim();
+      if(slot&&choice&&value){
+        let option=Array.from(choice.options).find(o=>o.value===value);
+        if(!option){option=document.createElement('option');option.value=value;option.textContent=value;choice.appendChild(option);}
+        choice.value=value;
+        const day=slot.closest('.trip-day');day?.querySelectorAll('.transfer-card').forEach(updateTransfer);
+        const nav=slot.querySelector('.map-nav-wrap');if(nav)nav.outerHTML=mapMenu(slot.dataset.city,value,'transit','导航到此地点');
+        input.value='';
+      }
+      return;
+    }
     const swap=event.target.closest('button.swap-location');
     if(swap){
       const slot=swap.closest('.timeline-slot');
@@ -1618,5 +1988,132 @@ main>section>h2:before{content:"✳";display:inline-grid;place-items:center;widt
 })();
 
 </script>
+
+<script id="premium-feel-runtime">
+/* Premium Feel runtime：只监听现有区域与新增节点，不接管原业务逻辑。 */
+(function(){
+  'use strict';
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealSelector='main>header,main>section,.mode-cards>.card,.card,.idea-card,.booking-card,.timeline-slot,.transport-card,.trip-image-card,.survival-card,.whv-reference,.whv-more';
+  let revealObserver=null;
+  if('IntersectionObserver' in window&&!reduce){
+    revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add('premium-visible');revealObserver.unobserve(entry.target);}
+    }),{threshold:.06,rootMargin:'0px 0px -24px 0px'});
+  }
+  function observeReveal(root){
+    if(!root||root.nodeType!==1)return;
+    const list=[];
+    if(root.matches&&root.matches(revealSelector))list.push(root);
+    if(root.querySelectorAll)list.push(...root.querySelectorAll(revealSelector));
+    list.forEach((el,i)=>{
+      if(el.dataset.premiumReveal==='1')return;
+      el.dataset.premiumReveal='1';el.classList.add('premium-reveal');
+      if(!revealObserver||reduce){el.classList.add('premium-visible');return;}
+      if(el.matches('.survival-card,.booking-card,.idea-card'))el.dataset.premiumDelay=String(i%4);
+      revealObserver.observe(el);
+    });
+  }
+  function enterState(el){
+    if(!el||el.nodeType!==1)return;
+    const children=Array.from(el.children||[]);
+    const targets=children.length?children:[el];
+    targets.forEach(node=>{
+      if(node.dataset&&node.dataset.premiumState==='1')return;
+      if(node.dataset)node.dataset.premiumState='1';
+      node.classList.remove('premium-state-enter');
+      if(reduce)return;
+      void node.offsetWidth;
+      node.classList.add('premium-state-enter');
+    });
+    observeReveal(el);
+  }
+  /* 数字从 0 缓动到目标值；仅包装结果区域中的纯文本数字，不改原始业务值。 */
+  function countUpText(root){
+    if(!root||!root.isConnected)return;
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
+      acceptNode(node){
+        if(!node.nodeValue||!/[0-9]/.test(node.nodeValue))return NodeFilter.FILTER_REJECT;
+        const p=node.parentElement;
+        if(!p||p.closest('[data-countup],script,style,button,a,select,option'))return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+    nodes.forEach(node=>{
+      const raw=node.nodeValue;
+      const re=/-?\d[\d,]*(?:\.\d+)?/g;
+      let match,last=0,changed=false;
+      const frag=document.createDocumentFragment();
+      while((match=re.exec(raw))){
+        const value=Number(match[0].replace(/,/g,''));
+        if(!Number.isFinite(value))continue;
+        frag.appendChild(document.createTextNode(raw.slice(last,match.index)));
+        const span=document.createElement('span');span.dataset.countup='1';span.dataset.target=String(value);span.textContent='0';
+        frag.appendChild(span);last=match.index+match[0].length;changed=true;
+      }
+      if(changed){frag.appendChild(document.createTextNode(raw.slice(last)));node.parentNode.replaceChild(frag,node);}
+    });
+    root.querySelectorAll('[data-countup]:not([data-countup-done])').forEach(el=>{
+      el.dataset.countupDone='1';
+      const target=Number(el.dataset.target)||0;
+      if(reduce){el.textContent=target.toLocaleString('zh-CN',{maximumFractionDigits:2});return;}
+      const start=performance.now(),duration=1050;
+      function frame(now){
+        const t=Math.min(1,(now-start)/duration),ease=1-Math.pow(1-t,3),value=target*ease;
+        el.textContent=value.toLocaleString('zh-CN',{maximumFractionDigits:2});
+        if(t<1)requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+  function setupExternalWidgets(root){
+    if(!root||root.nodeType!==1)return;
+    const widgets=[];
+    if(root.matches&&root.matches('iframe,embed,object,[data-external-widget]'))widgets.push(root);
+    if(root.querySelectorAll)widgets.push(...root.querySelectorAll('iframe,embed,object,[data-external-widget]'));
+    widgets.forEach(widget=>{
+      if(widget.dataset.premiumWidgetReady==='1')return;
+      widget.dataset.premiumWidgetReady='1';
+      const shell=widget.closest('.external-widget-shell,.premium-widget-shell')||widget.parentElement;
+      if(!shell)return;
+      shell.classList.add('external-widget-shell');
+      const loaded=()=>shell.classList.add('is-loaded');
+      widget.addEventListener('load',loaded,{once:true});
+      if(widget.tagName==='IFRAME'&&widget.getAttribute('src'))window.setTimeout(()=>{if(widget.contentWindow)shell.classList.add('is-loaded');},12000);
+      if(widget.tagName!=='IFRAME'&&!widget.getAttribute('src'))loaded();
+    });
+  }
+  function runInitial(){
+    document.querySelectorAll(revealSelector).forEach((el,i)=>{
+      if(el.dataset.premiumReveal==='1')return;
+      el.dataset.premiumReveal='1';el.classList.add('premium-reveal');
+      if(!revealObserver||reduce)el.classList.add('premium-visible');
+      else{if(el.matches('.survival-card,.booking-card,.idea-card'))el.dataset.premiumDelay=String(i%4);revealObserver.observe(el);}
+    });
+    setupExternalWidgets(document.body);
+  }
+  runInitial();
+  const stateRoots=['visaResult','tripResults','quizResult','budgetOutput'].map(id=>document.getElementById(id)).filter(Boolean);
+  stateRoots.forEach(root=>{
+    const observer=new MutationObserver(()=>{
+      if(root.id==='budgetOutput')countUpText(root);
+      else if(root.id==='tripResults'){
+        enterState(root);
+        root.querySelectorAll('.trip-meta').forEach(meta=>countUpText(meta));
+      }else enterState(root);
+      setupExternalWidgets(root);
+    });
+    observer.observe(root,{childList:true,subtree:true,characterData:true});
+  });
+  /* 页面生成器/签证切换触发的节点动态加入渐显观察。 */
+  const dynamicObserver=new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{
+    if(node.nodeType===1){observeReveal(node);setupExternalWidgets(node);}
+  })));
+  dynamicObserver.observe(document.body,{childList:true,subtree:true});
+  const budget=document.getElementById('budgetOutput');if(budget&&budget.textContent.trim())countUpText(budget);
+})();
+</script>
+
 </body>
 </html>
