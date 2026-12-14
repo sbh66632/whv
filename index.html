@@ -2822,7 +2822,9 @@ const search=exp.querySelector('[data-new-search]'),area=exp.querySelector('[dat
 function detailHtml(g,mode,cat){const deepData=DEEP[g.id]||{};const poi=poiFor(g,cat);const cityLabel=aliases[g.city]||g.city;const photoKey=Object.keys(photoIds).find(k=>g.city.includes(k))||'云南';const selectedCat=cats.find(x=>x[0]===cat)?.[1]||'徒步路线';const categoryContent=poi.length?'<div class="new-guide-poi-grid">'+poi.map((p,i)=>'<label class="new-guide-poi"><input type="checkbox" data-new-poi value="'+esc(p.name)+'"><span class="new-guide-poi-body"><b>'+esc(p.name)+'</b><p>'+esc(p.desc)+'</p><span class="new-guide-poi-meta"><span>📍 '+esc(p.area||g.city)+'</span><span>⏱ '+esc(p.duration||'1–2 小时')+'</span></span><span class="new-guide-poi-links"><a href="'+mapSearch(cityLabel,p.name,mode!=='domestic')+'" target="_blank" rel="noopener noreferrer">地图查看 ↗</a><a href="https://www.google.com/search?q='+encodeURIComponent(p.name+' '+g.city+' 近期评价 开放时间')+'" target="_blank" rel="noopener noreferrer">查近期评价 ↗</a></span><small>'+esc(p.tip||'出发前核对开放时间与交通。')+'</small></span></label>').join('')+'</div>':'<div class="new-guide-empty">这个目的地目前没有足够可靠的独立「'+selectedCat+'」地点数据。不会拿其他类别凑数；可以先换一个分类。</div>';
 const dayPlans=baseItinerary(g).map((d,i)=>'<article class="new-guide-day"><h5>DAY '+(i+1)+' · '+esc(d[0])+'</h5><p>'+esc(d[1])+'</p><p><b>建议住宿：</b>'+esc(d[2]||'目的地交通便利区域')+'</p><p><b>路线逻辑：</b>'+esc(d[3]||'按区域游览，减少折返。')+'</p></article>').join('');
 const sites=(g.sites||[]).map(esc).join('、');const season=esc(g.season||'春秋季，具体看当地气候');const budget=esc(deepData.budget||g.budget||'按季节和住宿等级浮动');
-return '<div class="new-guide-detail-hero"><div class="new-guide-detail-hero-main"><span class="new-guide-kicker" style="color:#c9e6d2">DESTINATION FIELD GUIDE</span><h3>'+esc(g.city)+'</h3><p>'+esc(g.country)+' · '+(mode==='domestic'?'国内目的地':'海外目的地')+' · '+(g.days||3)+' 天参考行程</p><p>从地点选择到每日路线，把旅行计划拆成可以真正执行的步骤。</p><div class="new-guide-action-row"><button type="button" class="new-guide-action" data-generate-full>📖 一键生成完整攻略</button><button type="button" class="new-guide-action secondary" data-send-planner>加入原行程生成器</button></div><div class="new-guide-weather-status" data-detail-weather>正在将当地天气融入页面背景…</div></div><div class="new-guide-stat"><div><b>'+season+'</b><small>建议季节</small></div><div><b>'+Number(g.days||3)+' 天</b><small>建议游玩时长</small></div><div><b>'+budget+'</b><small>每人每日预算参考</small></div><div><b>'+esc(g.region==='国内'?'国内交通':'当地交通')+'</b><small>交通方式按目的地核对</small></div></div></div>'+
+const heroPhotos=photoIds[photoKey]||photoIds['云南'];const heroDay='https://images.unsplash.com/'+heroPhotos[0]+'?auto=format&fit=crop&w=1800&q=84';const heroNight='https://images.unsplash.com/'+(heroPhotos[1]||heroPhotos[0])+'?auto=format&fit=crop&w=1800&q=84';
+const immersiveHero='<section class="city-immersive-hero" data-city-hero data-scene="day" style="--city-hero-fallback:linear-gradient(120deg,#153e3a 0%,#317b79 48%,#f0a66c 100%)"><img class="city-immersive-image" data-scene-image data-day-src="'+heroDay+'" data-night-src="'+heroNight+'" src="'+heroDay+'" alt="'+esc(g.city)+' 城市风光" fetchpriority="high"><div class="city-immersive-shade"></div><div class="city-immersive-content"><span class="city-immersive-kicker">OPEN THE DOOR · '+(mode==='domestic'?'CHINA JOURNEY':'WORLD JOURNEY')+'</span><div class="city-immersive-eyebrow">现在，走进这座城市</div><h2>'+esc(g.city)+'</h2><p>'+esc(g.country)+' · '+(g.days||3)+' 天灵感路线</p><div class="city-immersive-actions"><button type="button" class="city-scene-button is-active" data-scene-mode="day">☀️ 白天漫游</button><button type="button" class="city-scene-button" data-scene-mode="night">🌙 夜色探索</button><a class="city-scene-button city-scene-map" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(g.city+' '+g.country)+'" target="_blank" rel="noopener noreferrer">📍 探索地图 ↗</a></div><div class="city-immersive-foot"><span>✦ 真实目的地照片 · 场景可切换</span><span data-scene-caption>DAYTIME · 城市漫游</span></div></div><div class="city-immersive-scroll">向下探索 <span>↓</span></div></section>';
+return immersiveHero+'<div class="new-guide-detail-hero"><div class="new-guide-detail-hero-main"><span class="new-guide-kicker" style="color:#c9e6d2">DESTINATION FIELD GUIDE</span><h3>'+esc(g.city)+'</h3><p>'+esc(g.country)+' · '+(mode==='domestic'?'国内目的地':'海外目的地')+' · '+(g.days||3)+' 天参考行程</p><p>从地点选择到每日路线，把旅行计划拆成可以真正执行的步骤。</p><div class="new-guide-action-row"><button type="button" class="new-guide-action" data-generate-full>📖 一键生成完整攻略</button><button type="button" class="new-guide-action secondary" data-send-planner>加入原行程生成器</button></div><div class="new-guide-weather-status" data-detail-weather>正在将当地天气融入页面背景…</div><div class="weather-live-card" data-weather-card aria-live="polite"><div class="weather-live-icon" aria-hidden="true">🌤️</div><div class="weather-live-copy"><b>正在获取当地实时天气…</b><small>选择目的地后自动查询天气</small></div><div class="weather-live-temp">--°</div></div></div><div class="new-guide-stat"><div><b>'+season+'</b><small>建议季节</small></div><div><b>'+Number(g.days||3)+' 天</b><small>建议游玩时长</small></div><div><b>'+budget+'</b><small>每人每日预算参考</small></div><div><b>'+esc(g.region==='国内'?'国内交通':'当地交通')+'</b><small>交通方式按目的地核对</small></div></div></div>'+
 '<section class="new-guide-section"><h4>01 · 先选择你想体验的内容</h4><p class="new-guide-copy">当前只显示所选类别，不会把徒步、美食、打卡混在同一个列表里。</p>'+categoriesHtml(g,cat)+'<div data-new-poi-results>'+categoryContent+'</div><div class="new-guide-action-row"><button type="button" class="new-guide-action" data-build-selected>把选中的地点加入我的路线</button><span class="new-guide-weather-status" data-select-feedback>已选择 0 个地点</span></div></section>'+
 '<section class="new-guide-section"><h4>02 · '+esc(g.city)+' 每日旅行攻略</h4><p class="new-guide-copy">以下按区域和交通顺序编排。若你勾选了地点，会优先用你自己的选择重新组织路线。</p><div class="new-guide-controls"><label>计划旅行天数<input type="number" min="1" max="30" value="'+Number(g.days||3)+'" data-guide-days></label><label>&nbsp;<button type="button" class="new-guide-action secondary" data-rebuild-days>按天数调整攻略</button></label></div><div class="new-guide-plan" data-new-plan>'+dayPlans+'</div></section>'+
 '<section class="new-guide-section"><h4>03 · 真正出发前要知道的事</h4><div class="new-guide-guide-sections"><div class="new-guide-info"><b>🏨 住宿区域</b><p>'+esc(deepData.stay||'优先选择交通枢纽或景点集中区域，预订前查看近期评价、噪声、交通和行李接驳。')+'</p></div><div class="new-guide-info"><b>🚇 交通安排</b><p>'+esc(deepData.transport||g.transport||'以公共交通和正规接驳为主，景点间耗时以地图实时导航为准。')+'</p></div><div class="new-guide-info"><b>⚠️ 避坑提醒</b><p>'+esc(deepData.pitfalls||g.tips||'核对开放时间、预约、门票和天气；警惕无明码标价消费。')+'</p></div><div class="new-guide-info"><b>🍜 当地美食</b><p>'+esc(g.food||'出发前结合近期本地评价选择餐饮。')+'</p></div><div class="new-guide-info"><b>📍 核心地标</b><p>'+sites+'</p></div><div class="new-guide-info"><b>💰 预算说明</b><p>'+budget+'。仅作行程规划参考，不含出发地往返大交通；节假日和旺季波动较大。</p></div></div></section>'+
@@ -3078,6 +3080,158 @@ html body[data-travel-mode="global"] #overseas-guide {
   }, true);
   document.addEventListener('DOMContentLoaded', enforce, {once:true});
   enforce();
+})();
+</script>
+
+
+<style id="real-destination-weather-background-fix">
+/* 目的地照片作为真正的全页底图；内容层保持可读 */
+html{background:#e8eee9!important}
+body{background:transparent!important}
+#destination-photo-atmosphere{position:fixed!important;inset:0!important;z-index:0!important;display:block!important;opacity:0!important;overflow:hidden!important;pointer-events:none!important;transition:opacity .8s ease!important}
+#destination-photo-atmosphere.is-visible{opacity:1!important}
+#destination-photo-atmosphere img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;filter:blur(2px) saturate(.92)!important;transform:scale(1.04)!important;opacity:0!important;transition:opacity .8s ease!important}
+#destination-photo-atmosphere img:first-child{display:block!important;opacity:.42!important}
+#destination-photo-atmosphere img:not(:first-child){display:none!important}
+#destination-photo-atmosphere img.is-loaded{opacity:.42!important}
+#destination-photo-atmosphere:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(247,250,246,.78),rgba(247,250,246,.66) 48%,rgba(247,250,246,.78))!important}
+#weather-atmosphere{position:fixed!important;inset:0!important;z-index:1!important;display:block!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important;transition:opacity .6s ease!important}
+body[class*="weather-"] #weather-atmosphere{opacity:1!important}
+#weather-atmosphere span{display:none!important}
+#weather-atmosphere:before,#weather-atmosphere:after{content:"";position:absolute;inset:-30%;pointer-events:none;opacity:0}
+body.weather-sunny #weather-atmosphere:before,body.weather-clear #weather-atmosphere:before{opacity:1;background:radial-gradient(ellipse at 78% 12%,rgba(255,205,105,.34),transparent 35%),linear-gradient(135deg,rgba(255,237,180,.12),transparent 60%);animation:weatherGlow 8s ease-in-out infinite alternate}
+body.weather-cloudy #weather-atmosphere:before,body.weather-fog #weather-atmosphere:before{opacity:.9;background:linear-gradient(110deg,rgba(91,111,125,.12),rgba(207,218,224,.22),rgba(91,111,125,.12));animation:weatherCloud 18s ease-in-out infinite alternate}
+body.weather-rainy #weather-atmosphere:before,body.weather-drizzle #weather-atmosphere:before,body.weather-thunder #weather-atmosphere:before{opacity:.85;background:repeating-linear-gradient(105deg,transparent 0 17px,rgba(67,113,151,.22) 18px 20px,transparent 21px 35px);animation:weatherRain .55s linear infinite}
+body.weather-snowy #weather-atmosphere:before{opacity:.9;background-image:radial-gradient(circle,rgba(255,255,255,.95) 1.5px,transparent 2.5px),radial-gradient(circle,rgba(255,255,255,.8) 2px,transparent 3px);background-size:46px 52px,79px 86px;background-position:0 0,22px 30px;animation:weatherSnow 8s linear infinite}
+body.weather-thunder #weather-atmosphere:after{opacity:0;background:rgba(220,232,255,.42);animation:weatherFlash 6s infinite}
+body.weather-sunny #destination-photo-atmosphere:after,body.weather-clear #destination-photo-atmosphere:after{background:linear-gradient(110deg,rgba(255,247,224,.58),rgba(255,249,233,.46),rgba(255,247,224,.62))!important}
+body.weather-rainy #destination-photo-atmosphere:after,body.weather-drizzle #destination-photo-atmosphere:after,body.weather-thunder #destination-photo-atmosphere:after{background:linear-gradient(110deg,rgba(49,73,91,.48),rgba(77,101,119,.34),rgba(49,73,91,.48))!important}
+body.weather-snowy #destination-photo-atmosphere:after{background:linear-gradient(110deg,rgba(225,239,248,.58),rgba(239,246,250,.48),rgba(225,239,248,.58))!important}
+body.weather-cloudy #destination-photo-atmosphere:after,body.weather-fog #destination-photo-atmosphere:after{background:linear-gradient(110deg,rgba(205,216,222,.65),rgba(229,235,237,.55),rgba(205,216,222,.65))!important}
+nav,.status-strip,main,.footer{position:relative!important;z-index:2!important}
+@keyframes weatherGlow{from{transform:translateX(-2%) scale(1)}to{transform:translateX(2%) scale(1.06)}}
+@keyframes weatherCloud{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+@keyframes weatherRain{from{transform:translateY(-30px)}to{transform:translateY(30px)}}
+@keyframes weatherSnow{from{background-position:0 -20px,22px 0}to{background-position:0 420px,22px 500px}}
+@keyframes weatherFlash{0%,88%,100%{opacity:0}90%,93%{opacity:.55}92%,95%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#weather-atmosphere:before,#weather-atmosphere:after{animation:none!important}}
+/* Weather card visibility fix: show the real icon and live status inside destination details. */
+.new-guide-detail .weather-live-card[data-weather-card]{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2!important;}
+.new-guide-detail .weather-live-icon{display:block!important;visibility:visible!important;font-size:34px!important;line-height:1!important;}
+.new-guide-detail .weather-live-copy,.new-guide-detail .weather-live-temp{display:block!important;visibility:visible!important;}
+.new-guide-detail .weather-live-copy small{display:block!important;}
+@media(max-width:620px){.new-guide-detail .weather-live-card[data-weather-card]{gap:10px;padding:12px!important}.new-guide-detail .weather-live-icon{font-size:30px!important}}
+</style>
+<script id="real-destination-weather-runtime-fix">
+(function(){
+'use strict';
+const PHOTO={
+ '北京':'photo-1508804185872-d7badad00f7d','上海':'photo-1477959858617-67f85cf4f1df','西安':'photo-1508804185872-d7badad00f7d','成都':'photo-1470770841072-f978cf4d019e','重庆':'photo-1519501025264-65ba15a82390','杭州':'photo-1470770841072-f978cf4d019e','三亚':'photo-1518837695005-2083093ee35b','云南':'photo-1464822759023-fed622ff2c3b','新疆':'photo-1464822759023-fed622ff2c3b','川西':'photo-1464822759023-fed622ff2c3b','天津':'photo-1477959858617-67f85cf4f1df','宁波':'photo-1500530855697-b586d89ba3ee','无锡':'photo-1470770841072-f978cf4d019e','济南':'photo-1508804185872-d7badad00f7d','沈阳':'photo-1519681393784-d120267933ba','南昌':'photo-1500530855697-b586d89ba3ee','合肥':'photo-1470770841072-f978cf4d019e',
+ '东京':'photo-1503899036084-c55cdd92da26','京都':'photo-1493976040374-85c8e12f0c0e','大阪':'photo-1503899036084-c55cdd92da26','首尔':'photo-1538485399081-7c897e4c8f4a','济州岛':'photo-1500530855697-b586d89ba3ee','曼谷':'photo-1528181304800-259b08848526','清迈':'photo-1528181304800-259b08848526','普吉':'photo-1518837695005-2083093ee35b','新加坡':'photo-1525625293386-3f8f99389edd','巴黎':'photo-1502602898657-3e91760cbb34','罗马':'photo-1515542622106-78bda8ba0e5b','悉尼':'photo-1506973035872-a4ec16b8e8d9','纽约':'photo-1501594907352-04cda38ebc29','洛杉矶':'photo-1518391846015-55a9cc003b25','旧金山':'photo-1501594907352-04cda38ebc29','拉斯维加斯':'photo-1477959858617-67f85cf4f1df','西雅图':'photo-1500530855697-b586d89ba3ee','柏林':'photo-1467269204594-9661b134dd2b','慕尼黑':'photo-1467269204594-9661b134dd2b','汉堡':'photo-1467269204594-9661b134dd2b','法兰克福':'photo-1467269204594-9661b134dd2b'
+};
+const ID_CITY={
+ 'yunnan':'昆明','hainan':'三亚','xinjiang':'乌鲁木齐','western-sichuan':'康定',
+ 'japan-tokyo':'东京','japan-kyoto':'京都','japan-osaka':'大阪','korea-seoul':'首尔','korea-jeju':'济州岛','thailand-bangkok':'曼谷','thailand-chiangmai':'清迈','thailand-phuket':'普吉','singapore':'新加坡','australia-sydney':'悉尼','france-paris':'巴黎','italy-rome':'罗马','usa-new-york':'纽约','germany-berlin':'柏林','canada-vancouver':'温哥华','uk-london':'伦敦','spain-barcelona':'巴塞罗那','portugal-lisbon':'里斯本','netherlands-amsterdam':'阿姆斯特丹','turkey-istanbul':'伊斯坦布尔','uae-dubai':'迪拜','vietnam-hanoi':'河内','malaysia-kuala-lumpur':'吉隆坡','indonesia-bali':'巴厘岛','philippines-cebu':'宿务','india-delhi':'新德里','hong-kong':'香港'
+};
+const COUNTRY={
+ 'japan':'Japan','korea':'South Korea','thailand':'Thailand','singapore':'Singapore','australia':'Australia','france':'France','italy':'Italy','usa':'United States','germany':'Germany','canada':'Canada','uk':'United Kingdom','spain':'Spain','portugal':'Portugal','netherlands':'Netherlands','turkey':'Turkey','uae':'United Arab Emirates','vietnam':'Vietnam','malaysia':'Malaysia','indonesia':'Indonesia','philippines':'Philippines','india':'India','hong-kong':'Hong Kong'
+};
+const ALIAS={'北京':'Beijing','上海':'Shanghai','西安':'Xi\'an','成都':'Chengdu','重庆':'Chongqing','杭州':'Hangzhou','天津':'Tianjin','宁波':'Ningbo','无锡':'Wuxi','济南':'Jinan','沈阳':'Shenyang','南昌':'Nanchang','合肥':'Hefei','广州':'Guangzhou','深圳':'Shenzhen','南京':'Nanjing','苏州':'Suzhou','青岛':'Qingdao','大连':'Dalian','哈尔滨':'Harbin','长沙':'Changsha','武汉':'Wuhan','桂林':'Guilin','张家界':'Zhangjiajie','昆明':'Kunming','乌鲁木齐':'Urumqi','康定':'Kangding','济州岛':'Jeju City','巴厘岛':'Denpasar','香港':'Hong Kong','新德里':'New Delhi','纽约':'New York','旧金山':'San Francisco','拉斯维加斯':'Las Vegas','西雅图':'Seattle','洛杉矶':'Los Angeles','慕尼黑':'Munich','汉堡':'Hamburg','法兰克福':'Frankfurt','伦敦':'London','温哥华':'Vancouver','巴塞罗那':'Barcelona','里斯本':'Lisbon','阿姆斯特丹':'Amsterdam','伊斯坦布尔':'Istanbul','迪拜':'Dubai','河内':'Hanoi','吉隆坡':'Kuala Lumpur','宿务':'Cebu','罗马':'Rome','巴黎':'Paris','悉尼':'Sydney'};
+const WEATHER_CLASSES=['weather-sunny','weather-clear','weather-cloudy','weather-fog','weather-drizzle','weather-rainy','weather-snowy','weather-thunder'];
+function weatherType(code){if(code===0)return ['晴朗','☀️','sunny'];if(code===1)return ['大致晴朗','🌤️','clear'];if(code===2||code===3)return ['多云','☁️','cloudy'];if(code===45||code===48)return ['有雾','🌫️','fog'];if([51,53,55,56,57].includes(code))return ['毛毛雨','🌦️','drizzle'];if([61,63,65,66,67,80,81,82].includes(code))return ['下雨','🌧️','rainy'];if([71,73,75,77,85,86].includes(code))return ['下雪','❄️','snowy'];if([95,96,99].includes(code))return ['雷暴','⛈️','thunder'];return ['多云','☁️','cloudy'];}
+function cityFor(id,detail){if(ID_CITY[id])return ID_CITY[id];const t=(detail?.innerText||'');for(const city of Object.keys(PHOTO)){if(t.includes(city))return city;}return id==='domestic'?'北京':'Tokyo';}
+function countryFor(id,detail){for(const [key,val] of Object.entries(COUNTRY)){if(id.startsWith(key+'-')||id===key)return val;}if(id.startsWith('china-')||detail?.innerText?.includes('国内'))return 'China';return '';}
+function setPhoto(city){const host=document.getElementById('destination-photo-atmosphere');if(!host)return;const img=host.querySelector('img');if(!img)return;const key=Object.keys(PHOTO).find(k=>city.includes(k));const photo=PHOTO[key]||PHOTO['云南'];img.onload=()=>{img.classList.add('is-loaded');host.classList.add('is-visible');};img.onerror=()=>{host.classList.remove('is-visible');};img.classList.remove('is-loaded');img.src='https://images.unsplash.com/'+photo+'?auto=format&fit=crop&w=2000&q=82';host.dataset.destination=city;host.classList.add('is-visible');}
+async function applyWeather(detail){if(!detail)return;const id=detail.dataset.guideId||'';if(!id)return;const city=cityFor(id,detail);const domesticNames=['北京','上海','西安','成都','重庆','杭州','三亚','云南','新疆','川西','天津','宁波','无锡','济南','沈阳','南昌','合肥','广州','深圳','南京','苏州','青岛','大连','哈尔滨','长沙','武汉','桂林','张家界'];const country=countryFor(id,detail)||(domesticNames.some(n=>city.includes(n))?'China':'');const status=detail.querySelector('[data-detail-weather]');
+ setPhoto(city);
+ document.body.classList.remove(...WEATHER_CLASSES);document.body.dataset.weatherCity=city;
+ if(status)status.textContent='正在查询 '+city+' 实时天气…';
+ const runKey=id+'|'+city;detail.dataset.weatherRequest=runKey;
+ try{
+  const query=ALIAS[city]||city;const geoUrl='https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(query)+'&count=10&language=en&format=json';
+  const gr=await fetch(geoUrl,{mode:'cors'});if(!gr.ok)throw Error('地理位置查询失败');const gj=await gr.json();let places=gj.results||[];
+  let place=places.find(x=>country&&String(x.country||'').toLowerCase().includes(country.toLowerCase()));
+  if(!place&&country==='China')place=places.find(x=>x.country_code==='CN');
+  if(!place)place=places[0];if(!place)throw Error('没有匹配到城市坐标');
+  const wr=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+place.latitude+'&longitude='+place.longitude+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&timezone=auto',{mode:'cors'});
+  if(!wr.ok)throw Error('天气服务暂不可用');const wj=await wr.json();if(detail.dataset.weatherRequest!==runKey)return;const c=wj.current||{};const meta=weatherType(Number(c.weather_code));
+  document.body.classList.remove(...WEATHER_CLASSES);document.body.classList.add('weather-'+meta[2]);
+  document.body.dataset.weatherCity=city;document.body.dataset.weatherTemp=Math.round(c.temperature_2m)+'°';
+  const text=city+' 当前天气：'+meta[0]+' · '+Math.round(c.temperature_2m)+'°C · 体感 '+Math.round(c.apparent_temperature??c.temperature_2m)+'°C · 湿度 '+(c.relative_humidity_2m??'--')+'% · 风速 '+(c.wind_speed_10m??'--')+' km/h';
+  if(status)status.textContent=text+'（当地实时数据）';
+  const card=detail.querySelector('[data-weather-card]');if(card){card.hidden=false;card.style.display='flex';const icon=card.querySelector('.weather-live-icon'),copy=card.querySelector('.weather-live-copy b'),small=card.querySelector('.weather-live-copy small'),temp=card.querySelector('.weather-live-temp');if(icon)icon.textContent=meta[1];if(copy)copy.textContent=city+' 当前天气：'+meta[0];if(small)small.textContent=text;if(temp)temp.textContent=Math.round(c.temperature_2m)+'°';}
+ }catch(err){if(detail.dataset.weatherRequest!==runKey)return;document.body.classList.remove(...WEATHER_CLASSES);if(status)status.textContent='暂时无法获取 '+city+' 的实时天气；目的地背景照片仍会显示。请检查网络后重试。';console.warn('[旅行任意门天气]',city,err);}
+}
+function activeDetails(){return Array.from(document.querySelectorAll('.new-guide-detail[data-guide-id]')).find(el=>!el.hidden&&el.offsetParent!==null);}
+function refresh(){const d=activeDetails();if(d&&d.dataset.weatherApplied!==d.dataset.guideId){d.dataset.weatherApplied=d.dataset.guideId;applyWeather(d);}else if(d&&!d.dataset.weatherRequest){applyWeather(d);}}
+function onGuideClick(e){const card=e.target.closest&&e.target.closest('[data-new-guide],[data-show-guide],[data-visual-guide]');if(!card)return;setTimeout(()=>{const d=activeDetails();if(d){d.dataset.weatherApplied=d.dataset.guideId;applyWeather(d);}},120);}
+document.addEventListener('click',onGuideClick,true);
+const observer=new MutationObserver(records=>{for(const r of records){if(r.type==='attributes'&&r.attributeName==='data-guide-id'){const d=r.target;if(d.dataset.guideId){d.dataset.weatherApplied=d.dataset.guideId;applyWeather(d);}}}});
+document.querySelectorAll('.new-guide-detail').forEach(el=>observer.observe(el,{attributes:true,attributeFilter:['data-guide-id']}));
+document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.new-guide-detail').forEach(el=>observer.observe(el,{attributes:true,attributeFilter:['data-guide-id']}));refresh();},{once:true});
+})();
+</script>
+
+
+<style id="city-immersive-experience-v1">
+/* 目的地沉浸式首屏：独立于天气接口和全页背景，保证进入城市立即可见 */
+.new-guide-detail .city-immersive-hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(330px,48vw,540px);margin:0 0 22px;overflow:hidden;border-radius:26px;background:var(--city-hero-fallback,#183f3a);box-shadow:0 18px 44px rgba(13,35,28,.22);color:#fff}
+.new-guide-detail .city-immersive-image{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 48%!important;display:block!important;opacity:1!important;visibility:visible!important;filter:none!important;transform:scale(1.001)!important;z-index:-2!important;transition:opacity .35s ease,transform 1.2s ease!important}
+.new-guide-detail .city-immersive-hero:hover .city-immersive-image{transform:scale(1.035)!important}
+.new-guide-detail .city-immersive-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,22,23,.78),rgba(4,22,23,.35) 55%,rgba(4,22,23,.05)),linear-gradient(0deg,rgba(2,16,19,.56),transparent 62%);pointer-events:none}
+.new-guide-detail .city-immersive-content{position:relative;z-index:1;width:100%;padding:clamp(22px,4vw,42px);max-width:780px}
+.new-guide-detail .city-immersive-kicker{display:inline-flex;align-items:center;padding:6px 10px;border:1px solid rgba(255,255,255,.38);border-radius:999px;background:rgba(255,255,255,.12);font-size:10px;letter-spacing:.16em;font-weight:800;color:#fff}
+.new-guide-detail .city-immersive-eyebrow{margin-top:18px;font-size:13px;letter-spacing:.12em;color:rgba(255,255,255,.86)}
+.new-guide-detail .city-immersive-content h2{margin:5px 0 0!important;color:#fff!important;font-size:clamp(44px,8vw,82px)!important;line-height:1.04!important;letter-spacing:.02em;text-shadow:0 3px 24px rgba(0,0,0,.25)}
+.new-guide-detail .city-immersive-content>p{margin:10px 0 20px;color:rgba(255,255,255,.9);font-size:14px}
+.new-guide-detail .city-immersive-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.new-guide-detail .city-scene-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:9px 14px;border:1px solid rgba(255,255,255,.52);border-radius:999px;background:rgba(10,28,28,.28);color:#fff!important;text-decoration:none!important;font-size:12px;font-weight:800;cursor:pointer;backdrop-filter:blur(9px);transition:background .2s ease,transform .2s ease,border-color .2s ease}
+.new-guide-detail .city-scene-button:hover{transform:translateY(-2px);background:rgba(255,255,255,.2)}
+.new-guide-detail .city-scene-button.is-active{background:#fff;color:#1c493d!important;border-color:#fff}
+.new-guide-detail .city-immersive-foot{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-top:24px;color:rgba(255,255,255,.82);font-size:11px}
+.new-guide-detail .city-immersive-scroll{position:absolute;right:24px;bottom:22px;display:flex;gap:8px;align-items:center;color:rgba(255,255,255,.78);font-size:11px;letter-spacing:.08em}
+.new-guide-detail .city-immersive-scroll span{font-size:18px;animation:cityScrollHint 1.5s ease-in-out infinite}
+@keyframes cityScrollHint{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.new-guide-detail .city-immersive-hero[data-scene="night"] .city-immersive-shade{background:linear-gradient(90deg,rgba(5,10,31,.82),rgba(5,10,31,.42) 58%,rgba(5,10,31,.14)),linear-gradient(0deg,rgba(5,8,26,.68),transparent 65%)}
+.new-guide-detail .city-immersive-hero[data-image-failed="true"] .city-immersive-image{display:none!important}
+.new-guide-detail .city-immersive-hero[data-image-failed="true"]:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,transparent 48%,rgba(5,22,25,.35) 49%),linear-gradient(180deg,transparent 50%,rgba(4,19,22,.48)),var(--city-hero-fallback);}
+.new-guide-detail .city-immersive-hero[data-image-failed="true"]:after{content:"";position:absolute;right:7%;bottom:0;width:45%;height:68%;opacity:.38;background:linear-gradient(90deg,transparent 0 5%,#102c32 5% 13%,transparent 13% 18%,#102c32 18% 34%,transparent 34% 40%,#102c32 40% 54%,transparent 54% 60%,#102c32 60% 78%,transparent 78%);clip-path:polygon(0 100%,0 42%,9% 42%,9% 20%,16% 20%,16% 55%,26% 55%,26% 9%,35% 9%,35% 43%,46% 43%,46% 30%,56% 30%,56% 62%,66% 62%,66% 0,77% 0,77% 42%,87% 42%,87% 23%,94% 23%,94% 100%)}
+@media(max-width:600px){.new-guide-detail .city-immersive-hero{min-height:390px;border-radius:19px}.new-guide-detail .city-immersive-content{padding:22px 18px 36px}.new-guide-detail .city-immersive-content h2{font-size:54px!important}.new-guide-detail .city-immersive-actions{gap:7px}.new-guide-detail .city-scene-button{min-height:38px;padding:8px 11px;font-size:11px}.new-guide-detail .city-immersive-scroll{display:none}.new-guide-detail .city-immersive-foot{margin-top:18px}}
+@media(prefers-reduced-motion:reduce){.new-guide-detail .city-immersive-image,.new-guide-detail .city-immersive-scroll span{transition:none!important;animation:none!important}}
+</style>
+<script id="city-immersive-experience-runtime-v1">
+(function(){
+ 'use strict';
+ function setScene(hero,scene){
+   if(!hero)return;
+   var img=hero.querySelector('[data-scene-image]');
+   var src=scene==='night'?(img&&img.dataset.nightSrc):(img&&img.dataset.daySrc);
+   hero.dataset.scene=scene;
+   hero.querySelectorAll('[data-scene-mode]').forEach(function(btn){btn.classList.toggle('is-active',btn.dataset.sceneMode===scene);});
+   var caption=hero.querySelector('[data-scene-caption]');
+   if(caption)caption.textContent=scene==='night'?'NIGHT VIEW · 城市夜色':'DAYTIME · 城市漫游';
+   if(img&&src&&img.src!==src){hero.removeAttribute('data-image-failed');img.src=src;}
+ }
+ document.addEventListener('click',function(e){
+   var btn=e.target.closest&&e.target.closest('[data-scene-mode]');
+   if(!btn)return;
+   var hero=btn.closest('[data-city-hero]');
+   setScene(hero,btn.dataset.sceneMode);
+ });
+ document.addEventListener('error',function(e){
+   var img=e.target;
+   if(img&&img.matches&&img.matches('[data-scene-image]')){
+     var hero=img.closest('[data-city-hero]');
+     if(hero)hero.dataset.imageFailed='true';
+   }
+ },true);
+ document.addEventListener('load',function(e){
+   var img=e.target;
+   if(img&&img.matches&&img.matches('[data-scene-image]')){
+     var hero=img.closest('[data-city-hero]');
+     if(hero)hero.removeAttribute('data-image-failed');
+   }
+ },true);
 })();
 </script>
 
